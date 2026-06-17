@@ -1,0 +1,301 @@
+{% extends "base.html" %}
+
+{% block title %}OpEx Calculator{% endblock %}
+
+{% block content %}
+<div class="container">
+  <div class="page-header">
+    <h1>Operating Expense Calculator</h1>
+    <p>Select instruments and enter lab parameters to calculate annual reagent and consumable quantities.</p>
+  </div>
+
+  <form method="POST" action="{{ url_for('calculator.calculate') }}" id="calc-form">
+
+    <!-- ── Step 1: Instrument Selection ─────────────────────────────── -->
+    <div class="card mb-2">
+      <div class="card-header">
+        <h2>Step 1 — Select Instruments</h2>
+        <span class="badge badge-gray" id="selected-count">0 selected</span>
+      </div>
+      <div class="card-body">
+        <div class="instrument-grid">
+          {% set icons = {
+            'XN': '🔬', 'XN-30': '🧫', 'A1C': '🩺',
+            'DC-1 PPA': '🔭', 'SP-50': '🤖',
+            'GloCyte': '🧬', 'SENTiFIT': '🧪'
+          } %}
+          {% for inst in instruments %}
+          <label class="instrument-card">
+            <input type="checkbox" name="instruments" value="{{ inst.code }}"
+                   onchange="updateSelection()">
+            <div class="instrument-card-inner">
+              <span class="instrument-icon">{{ icons.get(inst.code, '🔬') }}</span>
+              <div class="instrument-name">{{ inst.code }}</div>
+              <div class="instrument-category">{{ inst.category }}</div>
+            </div>
+          </label>
+          {% endfor %}
+        </div>
+
+        {# ── Hemostasis link ── #}
+        <div style="margin-top:1rem;padding:.75rem 1rem;background:var(--light);border-radius:var(--radius);border:1px solid var(--border);display:flex;align-items:center;justify-content:space-between">
+          <div>
+            <span style="font-size:1.2rem">🩸</span>
+            <strong style="margin-left:.5rem">Hemostasis / Coagulation Analysers</strong>
+            <span class="text-muted text-sm" style="margin-left:.5rem">CN-3000 / CN-6500 / CN-3500 / CS-5100 / CS-2500</span>
+          </div>
+          <a href="/coag/full" class="btn btn-primary btn-sm">Hemostasis Calculator →</a>
+        </div>
+    <div class="card mb-2">
+      <div class="card-header"><h2>Step 2 — Core Lab Parameters</h2></div>
+      <div class="card-body">
+
+        <div class="section-label">Volume &amp; Schedule</div>
+        <div class="form-grid mb-2">
+          <div class="form-group">
+            <label>Daily CBC/Test Volume</label>
+            <input type="number" name="daily_volume" class="form-control" 
+                   placeholder="e.g. 200" min="0" step="1" required>
+            <span class="form-hint">Total samples processed per operating day</span>
+          </div>
+          <div class="form-group">
+            <label>Days per Week</label>
+            <select name="days_per_week" class="form-control">
+              <option value="5">5 days</option>
+              <option value="6">6 days</option>
+              <option value="7">7 days (including Sunday)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Repeat Rate (%)</label>
+            <input type="number" name="repeat_rate" class="form-control"
+                   min="0" max="100" step="0.5" value="3" placeholder="3">
+            <span class="form-hint">Samples repeated due to QC flags</span>
+          </div>
+          <div class="form-group">
+            <label>Startup/Shutdown Cycles per Day</label>
+            <select name="startup_shutdown_cycles" class="form-control">
+              <option value="1">1 cycle (standard)</option>
+              <option value="2">2 cycles</option>
+              <option value="3">3 cycles</option>
+            </select>
+            <span class="form-hint">Drives CELLCLEAN Auto + startup/shutdown DCL volumes</span>
+          </div>
+          <div class="form-group">
+            <label>QC Runs per Day</label>
+            <input type="number" name="controls_per_day" class="form-control"
+                   min="0" max="10" step="1" value="2" placeholder="2">
+            <span class="form-hint">Number of QC sessions per day — each uses 2 QC samples (default: 2)</span>
+          </div>
+        </div>
+
+        <div class="divider"></div>
+        <div class="section-label">Test Mix (must total ≤ 100%)</div>
+        <div class="form-grid-3 mb-2">
+          <div class="form-group">
+            <label>CBC Only (%)</label>
+            <input type="number" name="pct_cbc_only" class="form-control"
+                   min="0" max="100" step="1" value="0" placeholder="0">
+            <span class="form-hint">CBC without differential</span>
+          </div>
+          <div class="form-group">
+            <label>CBC + Diff (%)</label>
+            <input type="number" name="pct_cbc_diff" class="form-control"
+                   min="0" max="100" step="1" value="60" placeholder="60">
+            <span class="form-hint">Full 5-part differential</span>
+          </div>
+          <div class="form-group">
+            <label>CBC + Diff + Ret (%)</label>
+            <input type="number" name="pct_cbc_diff_ret" class="form-control"
+                   min="0" max="100" step="1" value="10" placeholder="10">
+            <span class="form-hint">Adds reticulocyte count</span>
+          </div>
+          <div class="form-group">
+            <label>PLT-F (%)</label>
+            <input type="number" name="pct_plt_f" class="form-control"
+                   min="0" max="100" step="1" value="30" placeholder="30">
+            <span class="form-hint">Fluorescent platelet count</span>
+          </div>
+          <div class="form-group">
+            <label>WPC (%)</label>
+            <input type="number" name="pct_wpc" class="form-control"
+                   min="0" max="100" step="1" value="5" placeholder="5">
+            <span class="form-hint">White platelet count channel</span>
+          </div>
+          <div class="form-group">
+            <label>Low WBC Mode (%)</label>
+            <input type="number" name="pct_low_wbc" class="form-control"
+                   min="0" max="100" step="1" value="2" placeholder="2">
+            <span class="form-hint">Low leukocyte count mode</span>
+          </div>
+        </div>
+
+        <div class="divider"></div>
+        <div class="section-label">Body Fluid &amp; HPC (monthly inputs)</div>
+        <div class="form-grid mb-2">
+          <div class="form-group">
+            <label>Body Fluid Tests / Month</label>
+            <input type="number" name="bf_monthly" class="form-control" 
+                   placeholder="0" min="0" step="1" value="0">
+          </div>
+          <div class="form-group">
+            <label>HPC Tests / Month</label>
+            <input type="number" name="hpc_monthly" class="form-control" 
+                   placeholder="0" min="0" step="1" value="0">
+          </div>
+        </div>
+
+        <div class="divider"></div>
+        <div class="section-label">Slide Review (SP-50 &amp; DC-1)</div>
+        <div class="form-grid mb-2">
+          <div class="form-group">
+            <div class="slider-group">
+              <div class="slider-header">
+                <label>Slide Review Rate (%)</label>
+                <span class="slider-value" id="pct_review_rate-val">10%</span>
+              </div>
+              <input type="range" name="pct_review_rate" id="pct_review_rate-slider"
+                     min="0" max="100" step="1" value="10"
+                     oninput="document.getElementById('pct_review_rate-val').textContent=this.value+'%'">
+              <span class="form-hint">% of CBCs flagged for morphology review</span>
+            </div>
+          </div>
+          <div class="form-group">
+            <div class="checkbox-group">
+              <input type="checkbox" name="sp50_present" id="sp50_present">
+              <label for="sp50_present">SP-50 Sample Processor installed</label>
+            </div>
+            <div class="checkbox-group mt-1">
+              <input type="checkbox" name="sp50_double_stain" id="sp50_double_stain">
+              <label for="sp50_double_stain">Use double-stain method</label>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ── Step 3: Instrument-Specific Inputs ────────────────────────── -->
+    <div class="card mb-2" id="instrument-specific" style="display:none">
+      <div class="card-header"><h2>Step 3 — Instrument-Specific Inputs</h2></div>
+      <div class="card-body">
+
+        <!-- A1C -->
+        <div id="section-A1C" class="instrument-section" style="display:none">
+          <div class="section-label">A1C / HbA1c Analyzer</div>
+          <div class="form-grid mb-2">
+            <div class="form-group">
+              <label>A1C Tests per Day</label>
+              <input type="number" name="a1c_daily" class="form-control" placeholder="0" min="0" step="1" value="0">
+            </div>
+          </div>
+        </div>
+
+        <!-- GloCyte -->
+        <div id="section-GloCyte" class="instrument-section" style="display:none">
+          <div class="section-label">GloCyte CSF Analyzer</div>
+          <div class="form-grid mb-2">
+            <div class="form-group">
+              <label>CSF Tests / Month</label>
+              <input type="number" name="glocyte_csf_monthly" class="form-control" placeholder="0" min="0" step="1" value="0">
+            </div>
+            <div class="form-group">
+              <label>Operating Days / Month</label>
+              <input type="number" name="glocyte_days_per_month" class="form-control" placeholder="22" min="0" step="1" value="22">
+            </div>
+            <div class="form-group">
+              <label>QC Sessions per Day</label>
+              <select name="glocyte_qc_per_day" class="form-control">
+                <option value="1">1</option>
+                <option value="2" selected>2 (default)</option>
+                <option value="3">3</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Background Checks per Day</label>
+              <select name="glocyte_bg_check_per_day" class="form-control">
+                <option value="0" selected>0</option>
+                <option value="1">1</option>
+                <option value="2">2</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- SENTiFIT -->
+        <div id="section-SENTiFIT" class="instrument-section" style="display:none">
+          <div class="section-label">SENTiFIT FOB Analyzer</div>
+          <div class="form-grid mb-2">
+            <div class="form-group">
+              <label>FOB Tests per Day</label>
+              <input type="number" name="sentifit_daily" class="form-control" placeholder="0" min="0" step="1" value="0">
+            </div>
+            <div class="form-group">
+              <label>Analyzer Model</label>
+              <select name="sentifit_model" class="form-control">
+                <option value="800">SENTiFIT 800 (high throughput)</option>
+                <option value="270">SENTiFIT 270 (standard)</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- DC-1 PPA — uses review rate from Step 2 -->
+        <div id="section-DC-1 PPA" class="instrument-section" style="display:none">
+          <div class="section-label">DC-1 PPA Digital Morphology</div>
+          <p class="text-sm text-muted">
+            DC-1 uses the <strong>Slide Review Rate</strong> set in Step 2 to calculate annual digital review count.
+            No additional inputs required.
+          </p>
+        </div>
+
+        <!-- SP-50 — uses review rate from Step 2 -->
+        <div id="section-SP-50" class="instrument-section" style="display:none">
+          <div class="section-label">SP-50 Sample Processor</div>
+          <p class="text-sm text-muted">
+            SP-50 consumes reagents proportional to the number of slides processed per day,
+            derived from the <strong>Slide Review Rate</strong> set in Step 2.
+            Enable SP-50 presence and stain mode in Step 2.
+          </p>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ── Submit ──────────────────────────────────────────────────── -->
+    <div class="flex justify-between items-center mt-2">
+      <p class="text-sm text-muted">All calculations include plain-English explanations of each formula.</p>
+      <button type="submit" class="btn btn-orange" style="font-size:15px; padding:.6rem 2rem;">
+        Calculate Annual Quantities →
+      </button>
+    </div>
+
+  </form>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+  function updateSelection() {
+    const checked = document.querySelectorAll('input[name=instruments]:checked');
+    document.getElementById('selected-count').textContent = checked.length + ' selected';
+
+    const instruments_specific = document.getElementById('instrument-specific');
+    const sections = document.querySelectorAll('.instrument-section');
+
+    // Hide all sections first
+    sections.forEach(s => s.style.display = 'none');
+
+    let anySpecific = false;
+    checked.forEach(cb => {
+      const sec = document.getElementById('section-' + cb.value);
+      if (sec) {
+        sec.style.display = 'block';
+        anySpecific = true;
+      }
+    });
+
+    instruments_specific.style.display = anySpecific ? 'block' : 'none';
+  }
+</script>
+{% endblock %}

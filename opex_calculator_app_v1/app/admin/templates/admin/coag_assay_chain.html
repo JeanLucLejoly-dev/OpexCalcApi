@@ -1,0 +1,366 @@
+{% extends "base.html" %}
+{% block title %}{{ assay_name }} — Coag Assay Chain{% endblock %}
+{% block content %}
+<style>
+  .chain-section{background:#fff;border:1px solid var(--border);border-radius:var(--radius);margin-bottom:1.25rem;overflow:hidden}
+  .chain-section h3{background:var(--navy);color:#fff;padding:.55rem 1rem;font-size:.85rem;font-weight:600;letter-spacing:.04em;margin:0;display:flex;align-items:center;gap:.5rem}
+  .chain-section h3 .badge{background:rgba(255,255,255,.2);padding:.1rem .45rem;border-radius:99px;font-size:.75rem;font-weight:500}
+  .chain-section .section-body{padding:.75rem 1rem}
+  .proto-card{border:1px solid var(--border);border-radius:var(--radius);margin-bottom:.75rem;overflow:hidden}
+  .proto-card.is-default{border-color:var(--blue);border-width:2px}
+  .proto-card-header{background:var(--light);padding:.45rem .8rem;display:flex;align-items:center;gap:.6rem;font-size:.8rem;font-weight:600}
+  .proto-card-body{padding:.6rem .8rem}
+  .kv{display:grid;grid-template-columns:max-content 1fr;gap:.2rem .75rem;font-size:.8rem;align-items:baseline}
+  .kv dt{color:var(--muted);white-space:nowrap}
+  .kv dd{font-family:'DM Mono',monospace;color:var(--text)}
+  .sku-chip{display:inline-block;background:var(--light);border:1px solid var(--border);border-radius:4px;padding:.05rem .4rem;font-family:'DM Mono',monospace;font-size:.75rem;color:var(--blue)}
+  .mat-chip{display:inline-block;background:#fff8e1;border:1px solid #f9c84a;border-radius:4px;padding:.05rem .4rem;font-family:'DM Mono',monospace;font-size:.75rem;color:#7a5a00}
+  .tag{display:inline-block;padding:.1rem .45rem;border-radius:99px;font-size:.72rem;font-weight:600;line-height:1.4}
+  .tag-default{background:#dbeafe;color:#1d4ed8}
+  .tag-batch{background:#fef3c7;color:#92400e}
+  .tag-daily{background:#d1fae5;color:#065f46}
+  .analyser-list{font-size:.72rem;color:var(--muted);margin-top:.2rem}
+  .mini-table{width:100%;border-collapse:collapse;font-size:.8rem}
+  .mini-table th{background:var(--light);padding:.35rem .6rem;text-align:left;font-weight:600;border-bottom:2px solid var(--border);white-space:nowrap}
+  .mini-table td{padding:.3rem .6rem;border-bottom:1px solid var(--border);vertical-align:top}
+  .mini-table tr:last-child td{border-bottom:none}
+  .stab-bar{height:8px;border-radius:4px;background:#e2e8f0;overflow:hidden;margin-top:.3rem}
+  .stab-fill{height:100%;border-radius:4px}
+  .sidebar-link{display:block;padding:.3rem .7rem;font-size:.8rem;color:var(--text);text-decoration:none;border-radius:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .sidebar-link:hover{background:var(--light)}
+  .sidebar-link.active{background:var(--blue);color:#fff;font-weight:600}
+  .empty-note{color:var(--muted);font-size:.8rem;font-style:italic;padding:.5rem 0}
+</style>
+
+<div class="container" style="max-width:1200px">
+
+  <!-- Header -->
+  <div style="display:flex;align-items:center;gap:1rem;margin-bottom:1.25rem">
+    <a href="{{ url_for('admin.coag_assay_chain_index') }}"
+       style="color:var(--muted);text-decoration:none;font-size:.8rem">← All assays</a>
+    <h2 style="margin:0">{{ assay_name }}</h2>
+    <a href="{{ url_for('admin.coag_er_diagram') }}"
+       class="btn btn-outline btn-sm" style="font-size:.78rem;margin-left:auto">📊 ER Diagram</a>
+  </div>
+
+  <div style="display:grid;grid-template-columns:200px 1fr;gap:1.25rem;align-items:start">
+
+    <!-- Sidebar: assay list -->
+    <div style="background:#fff;border:1px solid var(--border);border-radius:var(--radius);
+                padding:.5rem;max-height:80vh;overflow-y:auto;position:sticky;top:1rem">
+      <div style="font-size:.7rem;font-weight:700;color:var(--muted);padding:.3rem .7rem .5rem;
+                  text-transform:uppercase;letter-spacing:.06em">Assays</div>
+      {% for name in all_assay_names %}
+      <a href="{{ url_for('admin.coag_assay_chain', assay_name=name) }}"
+         class="sidebar-link {% if name == assay_name %}active{% endif %}">{{ name }}</a>
+      {% endfor %}
+    </div>
+
+    <!-- Main content -->
+    <div>
+
+      <!-- ── STEP 1: Protocols ─────────────────────────────────────────────── -->
+      <div class="chain-section">
+        <h3>
+          <span>Step 1 — CoagProtocol</span>
+          <span class="badge">{{ proto_data|length }} variant(s)</span>
+        </h3>
+        <div class="section-body">
+          <p style="font-size:.78rem;color:var(--muted);margin-bottom:.75rem">
+            Seeded from <strong>Test Protocols (Coag)</strong>.
+            The <strong>Default</strong> protocol is used by the engine unless
+            <code>ReagentSize</code> is overridden in the Salesforce bundle.
+          </p>
+          {% for pd in proto_data %}
+          {% set p = pd.protocol %}
+          <div class="proto-card {% if p.is_default %}is-default{% endif %}">
+            <div class="proto-card-header">
+              <span>{{ p.protocol_name or '—' }}</span>
+              {% if p.is_default %}
+              <span class="tag tag-default">DEFAULT</span>
+              {% endif %}
+              {% if p.replications and p.replications > 1 %}
+              <span class="tag" style="background:#fce7f3;color:#9d174d">rep×{{ p.replications }}</span>
+              {% endif %}
+              {% if p.source_row %}
+              <span style="color:var(--muted);font-weight:400;font-size:.72rem;margin-left:auto">TP row {{ p.source_row }}</span>
+              {% endif %}
+              <a href="{{ url_for('admin.coag_protocol_edit', id=p.id) }}"
+                 style="font-size:.72rem;color:var(--blue);font-weight:400;margin-left:.5rem;text-decoration:none">Edit</a>
+            </div>
+            <div class="proto-card-body">
+              <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:.75rem">
+
+                <!-- R1 -->
+                <div>
+                  <div style="font-size:.7rem;font-weight:700;color:var(--muted);
+                              text-transform:uppercase;letter-spacing:.05em;margin-bottom:.35rem">R1 Reagent</div>
+                  <dl class="kv">
+                    <dt>SKU</dt><dd>{% if p.r1_sku %}<span class="sku-chip">{{ p.r1_sku }}</span>{% else %}—{% endif %}</dd>
+                    <dt>Mat #</dt><dd>{% if pd.r1_cons %}<span class="mat-chip">{{ pd.r1_cons.mat_number }}</span>{% else %}—{% endif %}</dd>
+                    <dt>Name</dt><dd style="font-family:inherit">{{ (pd.r1_cons.product_name or pd.r1_cons.product_description or '—') if pd.r1_cons else '—' }}</dd>
+                    <dt>Vol/test</dt><dd>{{ p.r1_vol_ul or '—' }} µL</dd>
+                    <dt>Vial vol</dt><dd>{{ "{:,.0f}".format(p.r1_vial_ul) if p.r1_vial_ul else '—' }} µL</dd>
+                    <dt>Dead vol</dt><dd>{{ p.r1_dead_ul or '—' }} µL</dd>
+                    <dt>Tests/vial</dt><dd>{{ "%.0f"|format(p.r1_tests_per_vial) if p.r1_tests_per_vial else '—' }}</dd>
+                    <dt>Vials/kit</dt><dd>{{ p.r1_vials_per_kit or '—' }}</dd>
+                    <dt>Tests/kit</dt><dd style="font-weight:700;color:var(--blue)">{{ "%.0f"|format(p.r1_tests_per_kit) if p.r1_tests_per_kit else '—' }}</dd>
+                  </dl>
+                  {% if pd.stab %}
+                  <div style="margin-top:.6rem;font-size:.72rem">
+                    <span style="color:var(--muted)">Stability (ref):</span>
+                    <strong>{{ pd.stab.refrigerated_hrs }} hrs</strong>
+                    {% if pd.stab_min %}— min <strong style="color:var(--orange)">{{ pd.stab_min }} packs/yr</strong>{% endif %}
+                    <div class="stab-bar" style="width:100%;max-width:120px;display:inline-block;vertical-align:middle;margin-left:.4rem">
+                      <div class="stab-fill" style="width:{{ [[pd.stab.refrigerated_hrs/672*100,100]|min,5]|max }}%;
+                           background:{% if pd.stab.refrigerated_hrs >= 240 %}var(--success){% elif pd.stab.refrigerated_hrs >= 120 %}var(--orange){% else %}var(--error){% endif %}"></div>
+                    </div>
+                  </div>
+                  {% endif %}
+                </div>
+
+                <!-- R2 / R3 -->
+                <div>
+                  {% if p.r2_sku %}
+                  <div style="font-size:.7rem;font-weight:700;color:var(--muted);
+                              text-transform:uppercase;letter-spacing:.05em;margin-bottom:.35rem">R2 Reagent</div>
+                  <dl class="kv">
+                    <dt>SKU</dt><dd><span class="sku-chip">{{ p.r2_sku }}</span></dd>
+                    <dt>Mat #</dt><dd>{% if pd.r2_cons %}<span class="mat-chip">{{ pd.r2_cons.mat_number }}</span>{% else %}—{% endif %}</dd>
+                    <dt>Name</dt><dd style="font-family:inherit">{{ (pd.r2_cons.product_name or pd.r2_cons.product_description or '—') if pd.r2_cons else '—' }}</dd>
+                    <dt>Tests/kit</dt><dd style="font-weight:700;color:var(--blue)">{{ "%.0f"|format(p.r2_tests_per_kit) if p.r2_tests_per_kit else '—' }}</dd>
+                  </dl>
+                  {% endif %}
+                  {% if p.r3_sku %}
+                  <div style="font-size:.7rem;font-weight:700;color:var(--muted);
+                              text-transform:uppercase;letter-spacing:.05em;margin-bottom:.35rem;margin-top:.6rem">R3 Reagent</div>
+                  <dl class="kv">
+                    <dt>SKU</dt><dd><span class="sku-chip">{{ p.r3_sku }}</span></dd>
+                    <dt>Mat #</dt><dd>{% if pd.r3_cons %}<span class="mat-chip">{{ pd.r3_cons.mat_number }}</span>{% else %}—{% endif %}</dd>
+                    <dt>Tests/kit</dt><dd style="font-weight:700;color:var(--blue)">{{ "%.0f"|format(p.r3_tests_per_kit) if p.r3_tests_per_kit else '—' }}</dd>
+                  </dl>
+                  {% endif %}
+                  {% if not p.r2_sku and not p.r3_sku %}
+                  <p class="empty-note">No R2/R3 reagents.</p>
+                  {% endif %}
+
+                  <!-- QC / cal metadata -->
+                  <div style="margin-top:.75rem;font-size:.78rem">
+                    <span style="color:var(--muted)">n_qc_levels:</span> <strong>{{ p.n_qc_levels }}</strong>
+                    &nbsp;·&nbsp;
+                    <span style="color:var(--muted)">Replications:</span> <strong>{{ p.replications or 1 }}</strong>
+                  </div>
+                </div>
+
+                <!-- Calibrator (from protocol) + RC rows -->
+                <div>
+                  {% if p.cal_sku %}
+                  <div style="font-size:.7rem;font-weight:700;color:var(--muted);
+                              text-transform:uppercase;letter-spacing:.05em;margin-bottom:.35rem">Calibrator (protocol)</div>
+                  <dl class="kv">
+                    <dt>SKU</dt><dd><span class="sku-chip">{{ p.cal_sku }}</span></dd>
+                    <dt>Mat #</dt><dd>{% if pd.cal_cons %}<span class="mat-chip">{{ pd.cal_cons.mat_number }}</span>{% else %}—{% endif %}</dd>
+                    <dt>Name</dt><dd style="font-family:inherit">{{ (pd.cal_cons.product_name or '—') if pd.cal_cons else '—' }}</dd>
+                    <dt>Vials/run</dt><dd>{{ p.cal_vials_per_run or '—' }}</dd>
+                    <dt>Vials/kit</dt><dd>{{ p.cal_vials_per_kit or '—' }}</dd>
+                    <dt>Default runs/yr</dt><dd>{{ p.default_cal_runs_yr or '—' }}</dd>
+                  </dl>
+                  {% endif %}
+
+                  {% if pd.rc_by_sku %}
+                  <div style="font-size:.7rem;font-weight:700;color:var(--muted);
+                              text-transform:uppercase;letter-spacing:.05em;
+                              margin-top:{% if p.cal_sku %}.75rem{% else %}0{% endif %};margin-bottom:.35rem">
+                    Extra Liquids (CoagReagentConsumable)
+                  </div>
+                  {% for rc in pd.rc_by_sku %}
+                  <div style="margin-bottom:.4rem;padding:.35rem .5rem;background:var(--light);border-radius:4px;font-size:.78rem">
+                    <span class="sku-chip">{{ rc.sku }}</span>
+                    {% if rc.cons %}<span class="mat-chip">{{ rc.cons.mat_number }}</span>{% endif %}
+                    <span style="color:var(--muted);margin-left:.3rem">{{ rc.cons.product_name if rc.cons else '' }}</span><br>
+                    <span style="color:var(--muted);font-size:.72rem">
+                      {{ rc.vol_per_test_ul or 0 }} µL/test · {{ "{:,.0f}".format(rc.annual_base_rinse_ul) if rc.annual_base_rinse_ul else 0 }} µL base-rinse/yr
+                      · pack {{ rc.vol_per_pack_ml }} mL
+                    </span>
+                    <div class="analyser-list">{{ rc.analysers|join(', ') }}</div>
+                  </div>
+                  {% endfor %}
+                  {% else %}
+                  {% if not p.cal_sku %}<p class="empty-note">No extra liquids or calibrator.</p>{% endif %}
+                  {% endif %}
+                </div>
+
+              </div><!-- /grid -->
+            </div><!-- /proto-card-body -->
+          </div><!-- /proto-card -->
+          {% endfor %}
+        </div>
+      </div><!-- /Protocols section -->
+
+      <!-- ── STEP 2: QC Materials ──────────────────────────────────────────── -->
+      <div class="chain-section">
+        <h3>
+          <span>Step 2 — QC Materials (Consumable.consumable_type = 'qc_control')</span>
+          <span class="badge">{{ (qc_assay|length) + (qc_wide|length) }}</span>
+        </h3>
+        <div class="section-body">
+          <p style="font-size:.78rem;color:var(--muted);margin-bottom:.75rem">
+            QC controls run once per day (daily) or once per QC cycle (per_run), shared across all assays on the analyser.
+            <strong>assay_key = NULL</strong> = analyser-wide (Ci-Trol, factor controls etc.).
+          </p>
+
+          {% if qc_assay %}
+          <div style="font-size:.75rem;font-weight:700;color:var(--muted);margin-bottom:.35rem;text-transform:uppercase">
+            Assay-specific (assay_key = '{{ assay_name }}')
+          </div>
+          <table class="mini-table" style="margin-bottom:.75rem">
+            <thead><tr><th>SKU</th><th>Mat #</th><th>Name</th><th>Freq</th><th>Vials/pack</th></tr></thead>
+            <tbody>
+              {% for q in qc_assay %}
+              <tr>
+                <td><span class="sku-chip">{{ q.sku }}</span></td>
+                <td><span class="mat-chip">{{ q.mat_number or '—' }}</span></td>
+                <td>{{ q.product_name or '—' }}</td>
+                <td><span class="tag {% if q.qc_frequency == 'daily' %}tag-daily{% else %}tag-batch{% endif %}">{{ q.qc_frequency or 'per_run' }}</span></td>
+                <td style="text-align:right;font-family:'DM Mono',monospace">{{ q.vials_per_pack or '—' }}</td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+          {% endif %}
+
+          <div style="font-size:.75rem;font-weight:700;color:var(--muted);margin-bottom:.35rem;text-transform:uppercase">
+            Analyser-wide QC (assay_key = NULL) — {{ qc_wide|length }} items
+          </div>
+          <table class="mini-table">
+            <thead><tr><th>SKU</th><th>Mat #</th><th>Name</th><th>Freq</th><th>Vials/pack</th></tr></thead>
+            <tbody>
+              {% for q in qc_wide %}
+              <tr>
+                <td><span class="sku-chip">{{ q.sku }}</span></td>
+                <td><span class="mat-chip">{{ q.mat_number or '—' }}</span></td>
+                <td>{{ q.product_name or '—' }}</td>
+                <td><span class="tag {% if q.qc_frequency == 'daily' %}tag-daily{% else %}tag-batch{% endif %}">{{ q.qc_frequency or 'per_run' }}</span></td>
+                <td style="text-align:right;font-family:'DM Mono',monospace">{{ q.vials_per_pack or '—' }}</td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- ── STEP 3: Calibrators (explicit rows) ───────────────────────────── -->
+      <div class="chain-section">
+        <h3>
+          <span>Step 3 — Calibrators (Consumable.consumable_type = 'calibrator')</span>
+          <span class="badge">{{ (cal_rows|length) + (cal_analyser_wide|length) }}</span>
+        </h3>
+        <div class="section-body">
+          {% if cal_rows %}
+          <div style="font-size:.75rem;font-weight:700;color:var(--muted);margin-bottom:.35rem;text-transform:uppercase">
+            Assay-specific (assay_key = '{{ assay_name }}')
+          </div>
+          <table class="mini-table" style="margin-bottom:.75rem">
+            <thead><tr><th>SKU</th><th>Mat #</th><th>Name</th><th>Vials/run</th><th>Vials/pack</th></tr></thead>
+            <tbody>
+              {% for cal in cal_rows %}
+              <tr>
+                <td><span class="sku-chip">{{ cal.sku }}</span></td>
+                <td><span class="mat-chip">{{ cal.mat_number or '—' }}</span></td>
+                <td>{{ cal.product_name or '—' }}</td>
+                <td style="text-align:right;font-family:'DM Mono',monospace">{{ cal.vials_per_run or '—' }}</td>
+                <td style="text-align:right;font-family:'DM Mono',monospace">{{ cal.vials_per_pack or '—' }}</td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+          {% endif %}
+
+          {% if cal_analyser_wide %}
+          <div style="font-size:.75rem;font-weight:700;color:var(--muted);margin-bottom:.35rem;text-transform:uppercase">
+            Analyser-wide calibrators referenced by this assay's protocol(s)
+          </div>
+          <table class="mini-table">
+            <thead><tr><th>SKU</th><th>Mat #</th><th>Name</th><th>Vials/pack</th><th>Family</th></tr></thead>
+            <tbody>
+              {% for cal in cal_analyser_wide %}
+              <tr>
+                <td><span class="sku-chip">{{ cal.sku }}</span></td>
+                <td><span class="mat-chip">{{ cal.mat_number or '—' }}</span></td>
+                <td>{{ cal.product_name or '—' }}</td>
+                <td style="text-align:right;font-family:'DM Mono',monospace">{{ cal.vials_per_pack or '—' }}</td>
+                <td style="font-size:.75rem;color:var(--muted)">{{ cal.instrument_family or 'coag' }}</td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+          {% endif %}
+
+          {% if not cal_rows and not cal_analyser_wide %}
+          <p class="empty-note">No explicit calibrator rows. Calibration is handled via protocol cal_sku field (see Step 1).</p>
+          {% endif %}
+        </div>
+      </div>
+
+      <!-- ── STEP 4: Accessories ───────────────────────────────────────────── -->
+      <div class="chain-section">
+        <h3>
+          <span>Step 4 — Assay-specific Accessories</span>
+          <span class="badge">{{ acc_assay|length }}</span>
+        </h3>
+        <div class="section-body">
+          {% if acc_assay %}
+          <table class="mini-table">
+            <thead><tr><th>SKU</th><th>Mat #</th><th>Name</th><th>Scaling</th><th>Qty/pack</th></tr></thead>
+            <tbody>
+              {% for a in acc_assay %}
+              <tr>
+                <td><span class="sku-chip">{{ a.sku }}</span></td>
+                <td><span class="mat-chip">{{ a.mat_number or '—' }}</span></td>
+                <td>{{ a.product_name or '—' }}</td>
+                <td><span class="tag" style="background:var(--light);color:var(--text);border:1px solid var(--border)">{{ a.scaling_rule or '—' }}</span></td>
+                <td style="text-align:right;font-family:'DM Mono',monospace">{{ a.vol_per_pack_units or '—' }}</td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+          {% else %}
+          <p class="empty-note">No assay-specific accessories. Instrument-wide accessories (cuvettes, tips, tubes) are applied by the engine based on analyser family.</p>
+          {% endif %}
+        </div>
+      </div>
+
+      <!-- ── STEP 5: Fixed CPQ consumables ────────────────────────────────── -->
+      <div class="chain-section">
+        <h3>
+          <span>Step 5 — Fixed CPQ Consumables (not in XLSM)</span>
+          <span class="badge">{{ fixed_cpq|length }}</span>
+        </h3>
+        <div class="section-body">
+          <p style="font-size:.78rem;color:var(--muted);margin-bottom:.75rem">
+            These products are absent from all workbooks but appear on every bundle in Salesforce CPQ.
+            They are emitted by the engine once per bundle at their fixed quantity.
+            <span style="color:#e07b00">⚠</span> Descriptions are placeholders — update with real names from CPQ.
+          </p>
+          <table class="mini-table">
+            <thead><tr><th>SKU</th><th>Mat #</th><th>Description</th><th>Family</th><th>Qty</th><th>Type</th></tr></thead>
+            <tbody>
+              {% for f in fixed_cpq %}
+              <tr>
+                <td><span class="sku-chip">{{ f.sku }}</span></td>
+                <td><span class="mat-chip">{{ f.mat_number or '—' }}</span></td>
+                <td style="font-size:.78rem;color:var(--muted)">{{ f.product_description or f.product_name or '—' }}</td>
+                <td style="font-size:.75rem">{{ f.instrument_family or '—' }}</td>
+                <td style="text-align:right;font-family:'DM Mono',monospace;font-weight:700">{{ f.vol_per_pack_units or '—' }}</td>
+                <td style="font-size:.75rem;color:var(--muted)">{{ f.consumable_type }}</td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+    </div><!-- /main -->
+  </div><!-- /grid -->
+</div>
+{% endblock %}

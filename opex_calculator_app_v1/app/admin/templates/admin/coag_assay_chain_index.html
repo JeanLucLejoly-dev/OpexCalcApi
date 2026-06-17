@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}Coag Assay Product Chain — Admin{% endblock %}
+{% block content %}
+<div class="container">
+  <div class="admin-header" style="display:flex;justify-content:space-between;align-items:center">
+    <h2>Coag Assay Product Chain</h2>
+    <a href="{{ url_for('admin.coag_er_diagram') }}" class="btn btn-outline btn-sm" style="font-size:.8rem">
+      📊 ER Diagram
+    </a>
+  </div>
+
+  <p style="color:#666;font-size:.9rem;margin-bottom:1.5rem">
+    Select an assay to see how all products are linked to it —
+    protocols, reagents, extra liquids, QC materials, calibrators, accessories, and stability data.
+  </p>
+
+  <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:.5rem">
+    {% for name in assay_names %}
+    <a href="{{ url_for('admin.coag_assay_chain', assay_name=name) }}"
+       style="display:block;padding:.6rem .9rem;background:#fff;border:1px solid var(--border);
+              border-radius:var(--radius);color:var(--blue);text-decoration:none;
+              font-size:.875rem;transition:box-shadow .15s"
+       onmouseover="this.style.boxShadow='var(--shadow)'"
+       onmouseout="this.style.boxShadow=''">
+      {{ name }}
+    </a>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}

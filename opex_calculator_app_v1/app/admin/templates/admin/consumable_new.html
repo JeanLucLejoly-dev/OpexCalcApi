@@ -1,0 +1,133 @@
+{% extends "base.html" %}
+{% block title %}New Consumable — Admin{% endblock %}
+{% block content %}
+<div class="container">
+
+  <div class="page-header flex justify-between items-center">
+    <div>
+      <h1>New Consumable</h1>
+      <p class="text-muted">Adding to {{ category }} category</p>
+    </div>
+    <a href="{{ url_for('admin.consumables', category=category) }}" class="btn btn-ghost btn-sm">← Back</a>
+  </div>
+
+  <div class="card">
+    <div class="card-body">
+    <form method="POST">
+      <input type="hidden" name="instrument_category" value="{{ category }}">
+
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;max-width:760px">
+
+        <div>
+          <label class="form-label">SKU <span style="color:red">*</span></label>
+          <input name="sku" type="text" class="form-control" placeholder="SAI_1317714" required>
+        </div>
+        <div>
+          <label class="form-label">Product Name <span style="color:red">*</span></label>
+          <input name="product_name" type="text" class="form-control" placeholder="SAI_1317714" required>
+        </div>
+
+        <div>
+          <label class="form-label">Material #</label>
+          <input name="mat_number" type="text" class="form-control" placeholder="1317714">
+        </div>
+        <div>
+          <label class="form-label">SAI Mat #</label>
+          <input name="sai_mat_number" type="text" class="form-control" placeholder="1317714">
+        </div>
+
+        <div style="grid-column:1/-1">
+          <label class="form-label">Product Description</label>
+          <input name="product_description" type="text" class="form-control" placeholder="e.g. CA CAL L 3.0mL×4">
+        </div>
+
+        <div>
+          <label class="form-label">Instrument Family <span style="color:red">*</span></label>
+          <input name="instrument_family" type="text" class="form-control"
+                 value="{{ 'CA-600' if category=='coagulation' else '' }}"
+                 placeholder="CA-600 / coag / CN-3000 …">
+          <small class="text-muted">CA-660 → use CA-600</small>
+        </div>
+        <div>
+          <label class="form-label">Consumable Type <span style="color:red">*</span></label>
+          <input name="consumable_type" type="text" class="form-control" placeholder="accessory"
+                 list="ctype-list">
+          <datalist id="ctype-list">
+            <option value="accessory">
+            <option value="reagent_kit">
+            <option value="qc_control">
+            <option value="calibrator">
+            <option value="cleaning">
+          </datalist>
+        </div>
+
+        <div>
+          <label class="form-label">Scaling Rule</label>
+          <input name="scaling_rule" type="text" class="form-control" placeholder="cal_runs"
+                 list="rule-list">
+          <datalist id="rule-list">
+            <option value="cal_runs">
+            <option value="fixed">
+            <option value="daily">
+            <option value="tests">
+            <option value="weekly">
+          </datalist>
+          <small class="text-muted">cal_runs · fixed · daily · tests · weekly</small>
+        </div>
+        <div>
+          <label class="form-label">Vol / Pack (units)</label>
+          <input name="vol_per_pack_units" type="number" step="any" class="form-control"
+                 placeholder="4">
+          <small class="text-muted">Pack size — drives qty calculation</small>
+        </div>
+
+        <div>
+          <label class="form-label">Assay Key</label>
+          <input name="assay_key" type="text" class="form-control" placeholder="APTT FSL">
+        </div>
+        <div>
+          <label class="form-label">Notes</label>
+          <input name="notes" type="text" class="form-control"
+                 placeholder="model_specific  model=CA-600  assay=APTT FSL">
+        </div>
+
+        <div>
+          <label class="form-label">Is Primary</label>
+          <select name="is_primary" class="form-control">
+            <option value="1" selected>Yes</option>
+            <option value="0">No</option>
+          </select>
+        </div>
+        <div>
+          <label class="form-label">Tests / Kit
+            <small class="text-muted">(coag reagent kits only)</small>
+          </label>
+          <input name="tests_per_kit" type="number" class="form-control" placeholder="">
+        </div>
+
+      </div>
+
+      <div style="display:flex;gap:.75rem;margin-top:1.5rem">
+        <button type="submit" class="btn btn-primary">Add Consumable</button>
+        <a href="{{ url_for('admin.consumables', category=category) }}" class="btn btn-ghost">Cancel</a>
+      </div>
+    </form>
+    </div>
+  </div>
+
+  {# ── Quick reference: copy from existing row ── #}
+  <div class="card mt-3" style="border-color:var(--border)">
+    <div class="card-header" style="font-size:.85rem;font-weight:600">
+      💡 Reference — existing CA-600 accessory row (1412714) to copy pattern from
+    </div>
+    <div class="card-body" style="font-size:.82rem;font-family:monospace;color:var(--muted)">
+      instrument_family = CA-600 &nbsp;|&nbsp;
+      consumable_type = accessory &nbsp;|&nbsp;
+      scaling_rule = cal_runs &nbsp;|&nbsp;
+      vol_per_pack_units = 3 &nbsp;|&nbsp;
+      notes = model_specific  model=CA-600  assay=PT THR
+    </div>
+  </div>
+
+</div>
+{% endblock %}

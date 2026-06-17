@@ -1,0 +1,233 @@
+{% extends "base.html" %}
+{% block title %}Hemostasis Results — Full Menu{% endblock %}
+{% block content %}
+<div class="container">
+
+  {% include "_sf_writeback_panel.html" %}
+
+  <div class="page-header flex justify-between items-center">
+    <div>
+      <h1>Hemostasis Reagent Estimate — Full Menu</h1>
+      <p class="text-muted">{{ inputs.analyser_code }} · {{ inputs.days_per_week }}-day operation</p>
+    </div>
+    <a href="/coag/full" class="btn btn-ghost btn-sm">← Recalculate</a>
+  </div>
+
+
+
+  {# ── Timing bar ── #}
+  <div style="display:flex;gap:1.5rem;align-items:center;margin-bottom:1rem;
+              padding:.6rem 1rem;background:var(--surface,#f8f9fa);
+              border:1px solid var(--border);border-radius:6px;font-size:.82rem">
+    <span style="font-weight:600;color:var(--muted)">⏱ Performance</span>
+    <span>Flask engine:
+      <strong>{{ flask_time_ms }}ms</strong>
+      &nbsp;({{ coag_results.line_items | length }} line items)
+    </span>
+    {% if coag_xl_available %}
+    <span style="color:var(--muted)">|</span>
+    {% if coag_xl_time_s is not none %}
+    <span>XLSM: <strong>{{ coag_xl_time_s }}s</strong></span>
+    {% else %}
+    <span style="color:var(--muted)">XLSM: pending</span>
+    {% endif %}
+    {% if coag_xl_time_s and flask_time_ms %}
+    <span style="color:var(--muted)">
+      (Excel is {{ ((coag_xl_time_s * 1000) / flask_time_ms) | round(0) | int }}× slower)
+    </span>
+    {% endif %}
+    {% endif %}
+  </div>
+
+  {# ── Excel comparison banner ── #}
+  {% if coag_xl_available %}
+    {% if coag_xl_vals | length == 0 %}
+    {# Excel ran but returned nothing — flag clearly #}
+    <div class="excel-banner excel-banner-warn" style="margin-bottom:1rem">
+      ⚠️ &nbsp;<strong>XLSM returned no data</strong> — Excel opened but produced 0 quantities.
+      Check that <code>COAG_XLSM_PATH</code> points to the correct file and that the
+      workbook calculated correctly. See PowerShell log for details.
+    </div>
+    {% else %}
+    {% set xl_mismatches = [] %}
+    {% set xl_matched = [] %}
+    {% for item in coag_results.line_items %}
+      {% if item.packs > 0 %}
+        {% set xl = coag_xl_vals.get(item.mat_number) %}
+        {% if xl is not none %}
+          {% if xl != item.packs %}
+            {% set _ = xl_mismatches.append(item.mat_number ~ ' (flask=' ~ item.packs ~ ' xlsm=' ~ xl ~ ')') %}
+          {% else %}
+            {% set _ = xl_matched.append(item.mat_number) %}
+          {% endif %}
+        {% endif %}
+      {% endif %}
+    {% endfor %}
+    {% if xl_mismatches | length == 0 %}
+    <div class="excel-banner excel-banner-ok" style="margin-bottom:1rem">
+      ✅ &nbsp;<strong>XLSM verification passed</strong> —
+      {{ xl_matched | length }} value(s) checked, all match COAG_ALL.xlsm.
+    </div>
+    {% else %}
+    <div class="excel-banner excel-banner-warn" style="margin-bottom:1rem">
+      ⚠️ &nbsp;<strong>{{ xl_mismatches | length }} value(s) differ from COAG_ALL.xlsm</strong>
+      ({{ xl_matched | length }} match):<br>
+      <span style="font-family:monospace;font-size:.85rem">{{ xl_mismatches | join(' &nbsp;·&nbsp; ') }}</span>
+    </div>
+    {% endif %}
+    {% endif %}
+  {% else %}
+  <div class="excel-banner excel-banner-off" style="margin-bottom:1rem">
+    📊 &nbsp;XLSM comparison not configured. Set <code>COAG_XLSM_PATH</code> to enable side-by-side comparison with COAG_ALL.xlsm.
+  </div>
+  {% endif %}
+
+  {% if notes %}
+  <div class="card mb-3" style="border-color:#e07b00">
+    <div class="card-body" style="color:#e07b00;font-size:.9rem">
+      {% for n in notes %}<div>{{ n }}</div>{% endfor %}
+    </div>
+  </div>
+  {% endif %}
+
+  {# ── Active assays summary ── #}
+  <div class="card mb-3">
+    <div class="card-header"><h2>Active Assays</h2></div>
+    <div class="card-body">
+      <table class="admin-table">
+        <thead>
+          <tr>
+            <th>Assay</th>
+            <th style="text-align:right">Workload/yr</th>
+            <th style="text-align:right">Annual Tests (w/repeat)</th>
+            <th style="text-align:right">QC / Day</th>
+            <th style="text-align:right">QC Cycles / yr</th>
+            <th>Mode</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for row in assay_summary %}
+          {% if row.annual_workload > 0 %}
+          <tr>
+            <td style="font-weight:500">{{ row.name }}</td>
+            <td style="text-align:right;font-family:monospace">{{ "{:,.0f}".format(row.annual_workload) }}</td>
+            <td style="text-align:right;font-family:monospace">{{ "{:,.0f}".format(row.annual_tests) }}</td>
+            <td style="text-align:right">{{ row.qc_per_day }}</td>
+            <td style="text-align:right;font-family:monospace">{{ "{:,.0f}".format(row.qc_cycles) }}</td>
+            <td>{{ row.work_type | title }}</td>
+          </tr>
+          {% endif %}
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  {# ── Results grouped by item.section (set explicitly by the engine) ── #}
+  {% set type_groups = [
+    ('reagent_kit', '🧪 Reagent Kits'),
+    ('qc_control',  '🔬 QC Controls'),
+    ('calibrator',  '📐 Calibrators'),
+    ('accessory',   '📦 Accessories & Consumables'),
+  ] %}
+
+  {% for ctype, label in type_groups %}
+  {% set type_items = [] %}
+  {% for item in coag_results.line_items %}
+    {% if (item.packs > 0 or (item.packs_raw and item.packs_raw > 0)) and item.section == ctype %}
+      {% if type_items.append(item) %}{% endif %}
+    {% endif %}
+  {% endfor %}
+
+  {% if type_items %}
+  <div class="card mb-3">
+    <div class="card-header"><h2>{{ label }}</h2></div>
+    <div style="overflow-x:auto">
+      <table class="admin-table">
+        <thead>
+          <tr>
+            <th>SAP Mat#</th>
+            <th>SKU</th>
+            <th>Product Description</th>
+            <th style="text-align:right">Packs / Year</th>
+            {% if coag_xl_available %}<th style="text-align:right">XLSM</th>{% endif %}
+            <th>Calculation</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for item in type_items %}
+          <tr>
+            <td style="font-family:monospace;font-size:.85rem;font-weight:600">{{ item.mat_number or '—' }}</td>
+            <td style="font-family:monospace;font-size:.8rem;color:var(--blue)">{{ item.sku }}</td>
+            <td style="font-weight:500">{{ item.product_name }}</td>
+            {% set xl_qty = coag_xl_vals.get(item.mat_number) if coag_xl_available else none %}
+            {% set xl_diff = xl_qty is not none and xl_qty != item.packs %}
+            <td style="text-align:right;font-family:monospace;font-weight:600;font-size:1.05rem;
+                       {% if xl_diff %}background:rgba(255,150,0,.08){% endif %}">
+              <span {% if xl_diff %}style="color:var(--orange)"{% endif %}>{{ item.packs }}</span>
+              {% if item.packs == 0 and item.packs_raw and item.packs_raw > 0 %}
+              <div style="font-size:.75rem;font-weight:400;color:var(--orange)">
+                ≈ {{ "%.3f"|format(item.packs_raw) }} boxes ⓘ
+              </div>
+              {% endif %}
+            </td>
+            {% if coag_xl_available %}
+            <td style="text-align:right;font-family:monospace;font-size:.9rem;
+                       {% if xl_diff %}color:var(--orange);font-weight:700{% else %}color:var(--muted){% endif %}">
+              {% if xl_qty is not none %}{% if xl_diff %}⚠ {% endif %}{{ xl_qty }}{% else %}—{% endif %}
+            </td>
+            {% endif %}
+            <td style="font-size:.8rem;color:var(--muted);font-family:monospace;white-space:pre-line">{{ item.explanation }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+  {% endif %}
+  {% endfor %}
+
+  {# Catch-all for items with unknown section #}
+  {% set known_sections = ['reagent_kit','qc_control','calibrator','cleaning','accessory'] %}
+  {% set ungrouped = [] %}
+  {% for item in coag_results.line_items %}
+    {% if item.packs > 0 and item.section not in known_sections %}
+      {% if ungrouped.append(item) %}{% endif %}
+    {% endif %}
+  {% endfor %}
+  {% if ungrouped %}
+  <div class="card mb-3">
+    <div class="card-header"><h2>Other Items</h2></div>
+    <div style="overflow-x:auto">
+      <table class="admin-table">
+        <thead>
+          <tr>
+            <th>SKU</th>
+            <th>Description</th>
+            <th style="text-align:right">Packs / Year</th>
+            <th>Calculation</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for item in ungrouped %}
+          <tr>
+            <td style="font-family:monospace;font-size:.85rem;color:var(--blue)">{{ item.sku }}</td>
+            <td>{{ item.product_name }}</td>
+            <td style="text-align:right;font-family:monospace;font-weight:600">{{ item.packs }}</td>
+            <td style="font-size:.8rem;color:var(--muted);font-family:monospace;white-space:pre-line">{{ item.explanation }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+  {% endif %}
+
+  {% if not coag_results.line_items %}
+  <div class="card">
+    <div class="card-body text-muted">No assays selected — please go back and enter workload data.</div>
+  </div>
+  {% endif %}
+
+</div>
+{% endblock %}

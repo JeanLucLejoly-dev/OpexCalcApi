@@ -1,0 +1,107 @@
+{% extends "base.html" %}
+{% block title %}Admin Dashboard{% endblock %}
+{% block content %}
+<div class="container">
+  <div class="page-header flex justify-between items-center">
+    <div>
+      <h1>Reference Data Admin</h1>
+      <p>Manage pack sizes, consumption rates, and lookup tables used in calculations.</p>
+    </div>
+    <a href="{{ url_for('admin.logout') }}" class="btn btn-ghost btn-sm">Sign Out</a>
+  </div>
+
+  <div class="form-grid">
+    {% set sections = [
+      ('Instruments',           counts.instruments,        'admin.instruments',          '🔬', 'Active instrument catalog'),
+      ('Consumables (Hema)',    counts.consumables_hema,   'admin.consumables',           '🧪', 'Hematology pack sizes, utilization &amp; min quantities'),
+      ('Consumption Rates',     counts.consumption_rates,  'admin.consumption_rates',    '⚗️',  'mL per event by mode &amp; reagent'),
+      ('System Configs',        counts.system_configs,     'admin.system_configs',       '⚙️',  'Model → analyzer &amp; SP module counts'),
+      ('DC-1 PPA Lookup',       counts.dc1_lookup,         'admin.dc1_lookup',           '📋', 'Smart card quantity table'),
+      ('SENTiFIT Products',     counts.sentifit_products,  'admin.sentifit_products',    '🧬', '800 &amp; 270 product lines'),
+      ('GloCyte Reagents',      counts.glocyte_reagents,   'admin.glocyte_reagents',     '🫧', 'CSF analyzer consumables'),
+    ] %}
+    {% for title, count, route, icon, desc in sections %}
+    <a href="{{ url_for(route) }}" style="text-decoration:none">
+      <div class="card" style="transition:transform .15s;cursor:pointer" onmouseenter="this.style.transform='translateY(-2px)'" onmouseleave="this.style.transform=''">
+        <div class="card-body" style="display:flex;gap:1rem;align-items:flex-start">
+          <div style="font-size:28px">{{ icon }}</div>
+          <div style="flex:1">
+            <div style="font-weight:600;font-size:14px;margin-bottom:.25rem">{{ title }}</div>
+            <div class="text-sm text-muted">{{ desc }}</div>
+          </div>
+          <div style="text-align:right">
+            <div style="font-family:'DM Mono',monospace;font-size:20px;font-weight:500;color:var(--blue)">{{ count }}</div>
+            <div style="font-size:11px;color:var(--muted)">rows</div>
+          </div>
+        </div>
+      </div>
+    </a>
+    {% endfor %}
+  </div>
+
+  <div style="margin:1.5rem 0 .75rem;display:flex;align-items:center;gap:.75rem">
+    <span style="font-size:1.1rem">🩸</span>
+    <strong>Hemostasis / Coagulation Reference Data</strong>
+    <span style="flex:1;border-top:1px solid var(--border)"></span>
+    <a href="/coag" class="btn btn-ghost btn-sm">Open Coag Calculator →</a>
+  </div>
+
+  <div class="form-grid">
+    {% set coag_sections = [
+      ('Coag Analysers',   counts.coag_analysers,  'admin.coag_analysers',  '🔩', 'CN/CS analyser models &amp; clean-solution base quantities'),
+      ('Coag Assays',      counts.coag_assays,     'admin.coag_assays',     '🧫', 'Assay keys, tests/kit, QC roles — from non-SUK rows 15-24 &amp; 27-35'),
+      ('Coag Products',    counts.coag_products,   'admin.coag_products',   '📦', 'Accessory SKUs &amp; material numbers'),
+      ('Coag Protocols',   counts.coag_protocols,  'admin.coag_protocols',  '📐', 'Per-SKU volume specs &amp; tests/kit — from Test Protocols (Coag) rows 10-133'),
+      ('Coag Stability',   counts.coag_stability,  'admin.coag_stability',  '🧪', 'On-board &amp; refrigerated stability hours per product per analyser group'),
+      ('Reagent Consumables', counts.coag_rc,      'admin.coag_reagent_consumables', '🧴', 'Per-protocol per-analyser reagent consumable SKU &amp; µL/test — from Test Protocols HG-IW'),
+      ('Assay Availability',counts.coag_availability,  'admin.coag_availability','📋', 'Which assays appear per series (CA/CS/CN) and in which slot order in the calculator form'),
+      ('Assay Product Chain','',                   'admin.coag_assay_chain_index','🔗', 'Full product chain for any assay: protocols → reagents → QC → calibrators → accessories → stability'),
+      ('ER Diagram',       '',                     'admin.coag_er_diagram',  '📊', 'Entity-relationship diagram of all four coag tables and their join keys'),
+      ('General Settings', '',                     'admin.general_settings','⚙️',  'Global defaults for all instruments: hours/day, batch frequency, repeat rate, XLSM bridge'),
+    ] %}
+    {% for title, count, route, icon, desc in coag_sections %}
+    <a href="{{ url_for(route) }}" style="text-decoration:none">
+      <div class="card" style="transition:transform .15s;cursor:pointer" onmouseenter="this.style.transform='translateY(-2px)'" onmouseleave="this.style.transform=''">
+        <div class="card-body" style="display:flex;gap:1rem;align-items:flex-start">
+          <div style="font-size:28px">{{ icon }}</div>
+          <div style="flex:1">
+            <div style="font-weight:600;font-size:14px;margin-bottom:.25rem">{{ title }}</div>
+            <div class="text-sm text-muted">{{ desc }}</div>
+          </div>
+          <div style="text-align:right">
+            <div style="font-family:'DM Mono',monospace;font-size:20px;font-weight:500;color:var(--blue)">{{ count }}</div>
+            <div style="font-size:11px;color:var(--muted)">rows</div>
+          </div>
+        </div>
+      </div>
+    </a>
+    {% endfor %}
+  </div>
+
+  <div class="card mt-3">
+    <div class="card-header"><h2>Quick Reference — Calculation Logic</h2></div>
+    <div class="card-body">
+      <div class="form-grid" style="gap:1.5rem">
+        <div>
+          <div class="section-label">All Instruments</div>
+          <div style="font-family:'DM Mono',monospace;font-size:12px;line-height:1.8;background:var(--light);padding:.75rem;border-radius:var(--radius)">
+Annual = (daily × (1+repeat%)) × days/wk × 52<br>
+Packs  = ROUNDUP(annual_ml ÷ usable_ml_per_pack)<br>
+Final  = MAX(packs, min_qty_per_year)
+          </div>
+        </div>
+        <div>
+          <div class="section-label">Adding a New Instrument Family</div>
+          <ol style="font-size:13px;line-height:2;color:var(--muted);padding-left:1.25rem">
+            <li>Add the instrument to the <strong>Instruments</strong> table</li>
+            <li>Add pack variants to <strong>Instrument Packs</strong> (set <em>Primary</em> on preferred size)</li>
+            <li>Add <strong>Consumption Rates</strong> rows — one per (event_type × reagent_name)</li>
+            <li>Add <strong>System Configs</strong> if the instrument ships as multi-module systems</li>
+            <li>Or re-run <code>seed.py</code> with a new workbook sheet to do all of the above automatically</li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

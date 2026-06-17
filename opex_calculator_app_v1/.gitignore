@@ -1,0 +1,19 @@
+# =====================================================================
+# .gitignore  -  add these lines if not already present
+# =====================================================================
+# Salesforce credentials must never be committed.
+.env
+.env.*
+!.env.example
+*.env
+
+# Python virtual envs / build artifacts
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# Test tool scratch output
+sf_test_output/
+*.soql

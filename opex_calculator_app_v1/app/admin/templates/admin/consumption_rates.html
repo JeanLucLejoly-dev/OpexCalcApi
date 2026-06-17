@@ -1,0 +1,64 @@
+{% extends 'base.html' %}
+{% block title %}Consumption Rates — {{ selected_family }}{% endblock %}
+{% block content %}
+<div class="admin-header">
+  <h2>Consumption Rates</h2>
+  <a href="{{ url_for('admin.add_consumption_rate') }}" class="btn btn-primary">+ Add Rate</a>
+</div>
+
+<div class="filter-bar" style="margin-bottom:1rem;">
+  <strong>Filter by instrument family:</strong>
+  {% for f in families %}
+    <a href="{{ url_for('admin.consumption_rates', family=f) }}"
+       class="btn btn-sm {% if f == selected_family %}btn-primary{% else %}btn-outline{% endif %}"
+       style="margin-right:4px;">{{ f }}</a>
+  {% endfor %}
+</div>
+
+<p style="color:#666;font-size:.9rem;">
+  Each row is one <em>(instrument family × event type × reagent)</em> cell from the rate table.
+  <strong>Event type</strong> is the engine key (e.g. <code>cbc_diff</code>, <code>startup</code>).
+  <strong>Volume</strong> is mL consumed per event. 0 = not used.
+  Reagent names must exactly match those in the reagent pack tables.
+</p>
+
+{% if items %}
+<table class="admin-table">
+  <thead>
+    <tr>
+      <th>Family</th>
+      <th>Event Type</th>
+      <th>Event Label</th>
+      <th>Reagent</th>
+      <th style="text-align:right">mL / event</th>
+      <th>Notes</th>
+      <th>Actions</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for item in items %}
+    <tr>
+      <td><code>{{ item.instrument_family }}</code></td>
+      <td><code>{{ item.event_type }}</code></td>
+      <td>{{ item.event_label or '—' }}</td>
+      <td>{{ item.reagent_name }}</td>
+      <td style="text-align:right;font-family:monospace">{{ item.volume_ml }}</td>
+      <td style="color:#666;font-size:.85rem">{{ item.notes or '' }}</td>
+      <td class="actions">
+        <a href="{{ url_for('admin.edit_consumption_rate', id=item.id) }}" class="btn btn-sm btn-outline">Edit</a>
+        <form method="POST" action="{{ url_for('admin.delete_consumption_rate', id=item.id) }}"
+              onsubmit="return confirm('Delete this rate?');" style="display:inline">
+          <button type="submit" class="btn btn-sm btn-danger">Del</button>
+        </form>
+      </td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+<p style="color:#666;margin-top:.5rem;">{{ items|length }} rows for family <strong>{{ selected_family }}</strong>.</p>
+{% else %}
+<p>No consumption rates found for <strong>{{ selected_family }}</strong>.
+   <a href="{{ url_for('admin.add_consumption_rate') }}">Add one</a> or
+   re-run <code>seed.py</code> to import from the Excel workbook.</p>
+{% endif %}
+{% endblock %}

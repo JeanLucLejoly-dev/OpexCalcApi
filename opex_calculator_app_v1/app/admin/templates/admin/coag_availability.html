@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% block content %}
+<div style="max-width:900px;margin:2rem auto;padding:0 1rem">
+
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem">
+    <h1 style="font-size:1.1rem;font-weight:600">Coag Assay Availability (Series → Slot → Assay Name)</h1>
+    <a href="{{ url_for('admin.add_coag_availability') }}" class="btn btn-primary btn-sm">+ Add Row</a>
+  </div>
+
+  <p class="text-muted" style="font-size:.85rem;margin-bottom:1.5rem">
+    This table controls which assays appear in the calculator form for each analyser series.
+    Slot 1 = first row in the form. Changes take effect immediately on next page load.
+  </p>
+
+  {% for series, rows in by_series.items() %}
+  <div class="card mb-3">
+    <div class="card-header" style="background:var(--light)">
+      <h2>{{ series }} — {{ rows|length }} assays</h2>
+    </div>
+    <div class="card-body" style="padding:0">
+      <table class="admin-table" style="margin:0">
+        <thead>
+          <tr>
+            <th style="width:60px">Slot</th>
+            <th>Assay Name</th>
+            <th style="width:80px"></th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for r in rows %}
+          <tr>
+            <td style="color:var(--muted);font-size:.85rem">{{ r.slot_number }}</td>
+            <td style="font-weight:500">{{ r.assay_name }}</td>
+            <td>
+              <form method="post" action="{{ url_for('admin.delete_coag_availability', id=r.id) }}"
+                    onsubmit="return confirm('Delete {{ r.assay_name }} from {{ series }}?')">
+                <button type="submit" class="btn btn-sm"
+                        style="color:var(--red,#c00);border-color:var(--red,#c00);padding:.15rem .5rem">
+                  Delete
+                </button>
+              </form>
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+  {% endfor %}
+
+  <div style="margin-top:1rem">
+    <a href="{{ url_for('admin.dashboard') }}" class="btn btn-sm">← Back to Admin</a>
+  </div>
+</div>
+{% endblock %}

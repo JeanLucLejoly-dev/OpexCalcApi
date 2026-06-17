@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block content %}
+<div style="max-width:500px;margin:2rem auto;padding:0 1rem">
+  <div class="card">
+    <div class="card-header"><h2>Add Assay Availability Row</h2></div>
+    <div class="card-body">
+      <form method="post">
+        <div class="form-group" style="margin-bottom:1rem">
+          <label style="font-size:.85rem;font-weight:600">Instrument Series</label>
+          <select name="instrument_series" class="form-control" required>
+            {% for s in series_options %}
+            <option value="{{ s }}">{{ s }}</option>
+            {% endfor %}
+          </select>
+        </div>
+        <div class="form-group" style="margin-bottom:1rem">
+          <label style="font-size:.85rem;font-weight:600">Slot Number</label>
+          <input type="number" name="slot_number" class="form-control" min="1" max="99" required>
+        </div>
+        <div class="form-group" style="margin-bottom:1.5rem">
+          <label style="font-size:.85rem;font-weight:600">Assay Name</label>
+          <input type="text" name="assay_name" class="form-control" placeholder="e.g. PT INN" required>
+        </div>
+        <button type="submit" class="btn btn-primary">Add Row</button>
+        <a href="{{ url_for('admin.coag_availability') }}" class="btn btn-sm" style="margin-left:.5rem">Cancel</a>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,255 @@
+{% extends "base.html" %}
+
+{% block title %}Results — OpEx Calculator{% endblock %}
+
+{% block content %}
+
+{# ── Excel comparison banner ── #}
+{% if excel_available %}
+  {% set mismatches = [] %}
+  {# count mismatches across all instruments #}
+  {% for code, inst_results in results.items() %}
+    {% for r in inst_results.reagents %}
+      {% set app_qty = r.packs_recommended if r.packs_recommended is not none else r.annual_qty %}
+      {% set xl_qty = excel_vals.get(r.product_name) %}
+      {% if xl_qty is not none and xl_qty != app_qty %}
+        {% set _ = mismatches.append(r.product_name) %}
+      {% endif %}
+    {% endfor %}
+  {% endfor %}
+  {% if mismatches | length == 0 %}
+    <div class="excel-banner excel-banner-ok">
+      ✅ &nbsp;<strong>Excel verification passed</strong> — all calculated quantities match the original XLSM file.
+    </div>
+  {% else %}
+    <div class="excel-banner excel-banner-warn">
+      ⚠️ &nbsp;<strong>{{ mismatches | length }} value(s) differ from Excel</strong>:
+      {{ mismatches | join(', ') }} — see highlighted rows below.
+    </div>
+  {% endif %}
+{% else %}
+  <div class="excel-banner excel-banner-off">
+    📊 &nbsp;Excel verification not configured. Set <code>OPEX_XLSM_PATH</code> environment variable to enable side-by-side comparison with the original spreadsheet.
+  </div>
+{% endif %}
+
+<div class="container">
+
+  <div class="page-header flex justify-between items-center">
+    <div>
+      <h1>Annual Quantity Results</h1>
+      <p>Calculated for {{ volumes.working_days_per_year|int }} working days/year · {{ inputs.days_per_week }} days/week</p>
+    </div>
+    <a href="{{ url_for('calculator.index') }}" class="btn btn-outline btn-sm">← New Calculation</a>
+  </div>
+
+  <!-- Annual Volume Summary -->
+  <div class="summary-strip mb-2">
+    <div class="summary-cell">
+      <div class="summary-label">Annual Tests</div>
+      <div class="summary-value">{{ "{:,.0f}".format(volumes.annual_total) }}</div>
+      <div class="summary-unit">total CBC/tests</div>
+    </div>
+    <div class="summary-cell">
+      <div class="summary-label">Daily Volume</div>
+      <div class="summary-value">{{ "{:,.0f}".format(inputs.daily_volume) }}</div>
+      <div class="summary-unit">samples/day</div>
+    </div>
+    <div class="summary-cell">
+      <div class="summary-label">Repeats/Year</div>
+      <div class="summary-value">{{ "{:,.0f}".format(volumes.annual_repeats) }}</div>
+      <div class="summary-unit">@{{ "%.1f"|format(inputs.repeat_rate*100) }}% rate</div>
+    </div>
+    {% if volumes.annual_cbc_diff > 0 %}
+    <div class="summary-cell">
+      <div class="summary-label">CBC+Diff</div>
+      <div class="summary-value">{{ "{:,.0f}".format(volumes.annual_cbc_diff) }}</div>
+      <div class="summary-unit">tests/year</div>
+    </div>
+    {% endif %}
+    {% if volumes.annual_wpc > 0 %}
+    <div class="summary-cell">
+      <div class="summary-label">WPC Tests</div>
+      <div class="summary-value">{{ "{:,.0f}".format(volumes.annual_wpc) }}</div>
+      <div class="summary-unit">tests/year</div>
+    </div>
+    {% endif %}
+    {% if volumes.annual_plt_f > 0 %}
+    <div class="summary-cell">
+      <div class="summary-label">PLT-F Tests</div>
+      <div class="summary-value">{{ "{:,.0f}".format(volumes.annual_plt_f) }}</div>
+      <div class="summary-unit">tests/year</div>
+    </div>
+    {% endif %}
+    {% if volumes.annual_review > 0 %}
+    <div class="summary-cell">
+      <div class="summary-label">Reviews/Year</div>
+      <div class="summary-value">{{ "{:,.0f}".format(volumes.annual_review) }}</div>
+      <div class="summary-unit">slides for review</div>
+    </div>
+    {% endif %}
+    <div class="summary-cell">
+      <div class="summary-label">Shutdown Cycles</div>
+      <div class="summary-value">{{ "{:,.0f}".format(volumes.annual_startup_cycles) }}</div>
+      <div class="summary-unit">per year</div>
+    </div>
+  </div>
+
+  <!-- Annual Volume Calculation Explanation -->
+  <div class="card mb-2">
+    <div class="card-header">
+      <h2>How Annual Volume is Calculated</h2>
+    </div>
+    <div class="card-body">
+      <div class="form-grid" style="gap:.75rem">
+        <div>
+          <div class="section-label">Core Formula</div>
+          <div class="font-mono" style="font-size:12px;line-height:1.8;background:var(--light);padding:.75rem;border-radius:var(--radius);">
+Annual total = (daily × (1 + repeat%)) × days/wk × 52<br>
+             {% if inputs.days_per_week == 7 %}+ daily  <span style="color:var(--muted)">(Sunday adjustment)</span>{% endif %}<br>
+<br>
+= ({{ inputs.daily_volume|int }} × {{ "%.2f"|format(1 + inputs.repeat_rate) }}) × {{ inputs.days_per_week }} × 52
+  {% if inputs.days_per_week == 7 %}+ {{ inputs.daily_volume|int }}{% endif %}<br>
+= <strong>{{ "{:,.0f}".format(volumes.annual_total) }} tests/year</strong>
+          </div>
+        </div>
+        <div>
+          <div class="section-label">Why the Sunday Adjustment?</div>
+          <p class="text-sm text-muted" style="line-height:1.7">
+            52 weeks × 7 days = 364 days, not 365. For labs operating 7 days/week, 
+            one extra day of volume is added to accurately represent annual throughput.
+            Labs operating fewer than 7 days/week do not receive this adjustment.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Results per instrument -->
+  {% for inst_code, inst_results in results.items() %}
+  <div class="card mb-2">
+    <div class="result-header">
+      <div>
+        <h3>{{ inst_results.instrument_name }}</h3>
+        {% if inst_results.notes %}
+          <span style="color:rgba(255,255,255,.6);font-size:12px">
+            {{ inst_results.notes | join(' · ') }}
+          </span>
+        {% endif %}
+      </div>
+      <span class="badge badge-cyan" style="margin-left:auto">
+        {{ inst_results.reagents|length }} line items
+      </span>
+    </div>
+
+    {% if inst_results.reagents %}
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Product</th>
+            <th>Type</th>
+            <th style="text-align:right">Annual Qty</th>
+            <th style="min-width:320px">Calculation Explanation</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for r in inst_results.reagents %}
+          <tr>
+            <td>
+              <strong style="font-size:13px">{{ r.product_name }}</strong>
+              {% if r.pack_volume_ml is not none and r.pack_volume_ml %}
+                <div class="text-sm text-muted mono">
+                  {{ "{:,.0f}".format(r.pack_volume_ml) }} mL / pack
+                  · {{ "%.0f"|format(r.utilization_pct * 100) }}% usable
+                </div>
+              {% endif %}
+              {% if r.part_number %}
+                <div class="text-sm mono" style="color:var(--muted)">{{ r.part_number }}</div>
+              {% endif %}
+            </td>
+            <td>
+              {% set type_badges = {
+                'CBC': 'badge-blue', 'WNR': 'badge-blue', 'WDF': 'badge-cyan',
+                'WPC': 'badge-cyan', 'PLT-F': 'badge-orange', 'RET': 'badge-green',
+                'SP': 'badge-gray', 'Consumable': 'badge-gray', 'QC': 'badge-warn',
+                'test_kit': 'badge-blue', 'qc': 'badge-warn', 'consumable': 'badge-gray',
+                'smart_card_300': 'badge-blue', 'smart_card_900': 'badge-cyan',
+                'reagent': 'badge-blue', 'tube': 'badge-gray', 'calibrator': 'badge-orange',
+                'control': 'badge-warn', 'wash': 'badge-gray', 'diluent': 'badge-green',
+                'cartridge': 'badge-blue', 'rbc_reagent': 'badge-cyan',
+                'tnc_reagent': 'badge-orange', 'controls': 'badge-warn',
+                'tips': 'badge-gray', 'diluent': 'badge-green', 'stain': 'badge-blue',
+                'buffer': 'badge-gray', 'water': 'badge-gray',
+              } %}
+              {% set rtype = r.reagent_type if r.reagent_type is not none else r.product_type %}
+              <span class="badge {{ type_badges.get(rtype, 'badge-gray') }}">
+                {{ rtype }}
+              </span>
+            </td>
+            {% set app_qty = r.packs_recommended if r.packs_recommended is not none else r.annual_qty %}
+            {% set xl_qty = excel_vals.get(r.product_name) %}
+            {% set mismatch = xl_qty is not none and xl_qty != app_qty %}
+            <td style="text-align:right; vertical-align:middle">
+              <div class="qty-cell {% if r.min_enforced %}qty-min-enforced{% endif %} {% if mismatch %}qty-mismatch{% endif %}">
+                {{ app_qty }}
+              </div>
+              {% if xl_qty is not none %}
+                <div class="excel-val {% if mismatch %}excel-mismatch{% endif %}">
+                  {% if mismatch %}⚠ {% endif %}Excel: {{ xl_qty }}
+                </div>
+              {% endif %}
+              {% if r.min_enforced %}
+                <div class="text-sm" style="color:var(--orange); margin-top:3px;">
+                  ⚠ min order: {{ r.min_qty_per_year }}
+                </div>
+                {% if r.packs_calculated is not none %}
+                <div class="text-sm mono" style="color:var(--muted)">
+                  need: {{ "%.2f"|format(r.packs_calculated) }}
+                </div>
+                {% endif %}
+              {% elif r.packs_calculated is not none and r.packs_calculated > 0 %}
+                <div class="text-sm mono" style="color:var(--muted)">
+                  raw: {{ "%.2f"|format(r.packs_calculated) }}
+                </div>
+              {% endif %}
+            </td>
+            <td>
+              <div class="explanation-cell">{{ r.calculation_explanation }}</div>
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% else %}
+    <div class="card-body text-muted text-sm">
+      No reagents calculated for this instrument with the current inputs.
+    </div>
+    {% endif %}
+  </div>
+  {% endfor %}
+
+  {% if not results %}
+  <div class="card card-body text-muted">
+    No instruments were selected or no results were generated.
+  </div>
+  {% endif %}
+
+  <div class="flex justify-between items-center mt-2" style="padding-bottom:2rem">
+    <a href="{{ url_for('calculator.index') }}" class="btn btn-outline">← Modify Inputs</a>
+    <button onclick="window.print()" class="btn btn-ghost btn-sm">🖨 Print / Save PDF</button>
+  </div>
+
+</div>
+{% endblock %}
+
+{% block head %}
+<style>
+  @media print {
+    .navbar, .btn, .form-hint { display: none !important; }
+    .card { box-shadow: none; border: 1px solid #ccc; }
+    body { background: white; }
+  }
+</style>
+{% endblock %}

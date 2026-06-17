@@ -1,0 +1,4908 @@
+[
+  {
+    "quote": "Q-00015419",
+    "line": "1",
+    "product_name": "CA-660 Group",
+    "analyser": "CA-660",
+    "assays": [
+      "APTT FSL"
+    ],
+    "passed": true,
+    "score": "12/12",
+    "matched_detail": {
+      "BT565104": 35,
+      "96406313": 7,
+      "10873872": 5,
+      "10873844": 19,
+      "10873842": 19,
+      "10873832": 6,
+      "CW742798": 1,
+      "CM221346": 6,
+      "90407219": 2,
+      "54113521": 1,
+      "1412714": 2,
+      "1317714": 1
+    },
+    "missing": {},
+    "wrong_qty": {},
+    "rounding_error": {},
+    "extra": {},
+    "calculated": {
+      "10873832": {
+        "packs": 6,
+        "section": "reagent_kit"
+      },
+      "10873872": {
+        "packs": 5,
+        "section": "reagent_kit"
+      },
+      "10873570": {
+        "packs": 182,
+        "section": "qc_control"
+      },
+      "10873569": {
+        "packs": 182,
+        "section": "qc_control"
+      },
+      "SC082K": {
+        "packs": 182,
+        "section": "qc_control"
+      },
+      "SC083K": {
+        "packs": 182,
+        "section": "qc_control"
+      },
+      "10873874": {
+        "packs": 110,
+        "section": "qc_control"
+      },
+      "222301": {
+        "packs": 5,
+        "section": "calibrator"
+      },
+      "222501": {
+        "packs": 6,
+        "section": "calibrator"
+      },
+      "222201": {
+        "packs": 5,
+        "section": "calibrator"
+      },
+      "222801": {
+        "packs": 3,
+        "section": "calibrator"
+      },
+      "222901": {
+        "packs": 3,
+        "section": "calibrator"
+      },
+      "BT565104": {
+        "packs": 35,
+        "section": "reagent_kit"
+      },
+      "96406313": {
+        "packs": 7,
+        "section": "reagent_kit"
+      },
+      "1317714": {
+        "packs": 1,
+        "section": "accessory"
+      },
+      "42411608": {
+        "packs": 1,
+        "section": "accessory"
+      },
+      "AX008688": {
+        "packs": 1,
+        "section": "accessory"
+      },
+      "90407219": {
+        "packs": 2,
+        "section": "accessory"
+      },
+      "1412714": {
+        "packs": 2,
+        "section": "accessory"
+      },
+      "54113521": {
+        "packs": 1,
+        "section": "accessory"
+      },
+      "CM221346": {
+        "packs": 6,
+        "section": "accessory"
+      },
+      "10873842": {
+        "packs": 19,
+        "section": "qc_control"
+      },
+      "10873844": {
+        "packs": 19,
+        "section": "qc_control"
+      },
+      "10873855": {
+        "packs": 15,
+        "section": "qc_control"
+      },
+      "CW742798": {
+        "packs": 1,
+        "section": "accessory"
+      },
+      "10873839": {
+        "packs": 4,
+        "section": "accessory"
+      }
+    },
+    "expected": {
+      "BT565104": 35,
+      "96406313": 7,
+      "10873872": 5,
+      "10873844": 19,
+      "10873842": 19,
+      "10873832": 6,
+      "CW742798": 1,
+      "CM221346": 6,
+      "90407219": 2,
+      "54113521": 1,
+      "1412714": 2,
+      "1317714": 1
+    }
+  },
+  {
+    "quote": "Q-00015419",
+    "line": "3",
+    "product_name": "CS-2500 Group",
+    "analyser": "CS-2500",
+    "assays": [
+      "Factor V INN"
+    ],
+    "passed": true,
+    "score": "13/13",
+    "matched_detail": {
+      "BT565104": 75,
+      "96406313": 73,
+      "10873933": 6,
+      "10873907": 2,
+      "10873891": 1,
+      "10873876": 36,
+      "10873874": 1,
+      "10873839": 15,
+      "CC907148": 2,
+      "CR323182": 12,
+      "AX008688": 1,
+      "AM197840": 3,
+      "6414810": 3
+    },
+    "missing": {},
+    "wrong_qty": {},
+    "rounding_error": {},
+    "extra": {
+      "96406119": 1
+    },
+    "calculated": {
+      "10873933": {
+        "packs": 6,
+        "section": "reagent_kit"
+      },
+      "10873876": {
+        "packs": 36,
+        "section": "reagent_kit"
+      },
+      "SC035K": {
+        "packs": 364,
+        "section": "qc_control"
+      },
+      "10873907": {
+        "packs": 2,
+        "section": "calibrator"
+      },
+      "BT565104": {
+        "packs": 75,
+        "section": "reagent_kit"
+      },
+      "96406313": {
+        "packs": 73,
+        "section": "reagent_kit"
+      },
+      "96406119": {
+        "packs": 1,
+        "section": "reagent_kit"
+      },
+      "42411608": {
+        "packs": 1,
+        "section": "accessory"
+      },
+      "AX008688": {
+        "packs": 1,
+        "section": "accessory"
+      },
+      "AF504574": {
+        "packs": 36,
+        "section": "accessory"
+      },
+      "6414810": {
+        "packs": 3,
+        "section": "accessory"
+      },
+      "6410419": {
+        "packs": 25,
+        "section": "accessory"
+      },
+      "AM197840": {
+        "packs": 3,
+        "section": "accessory"
+      },
+      "CP606567": {
+        "packs": 1,
+        "section": "accessory"
+      },
+      "10873842": {
+        "packs": 19,
+        "section": "qc_control"
+      },
+      "10873844": {
+        "packs": 19,
+        "section": "qc_control"
+      },
+      "10873855": {
+        "packs": 15,
+        "section": "qc_control"
+      },
+      "CC907148": {
+        "packs": 2,
+        "section": "accessory"
+      },
+      "CR323182": {
+        "packs": 12,
+        "section": "accessory"
+      },
+      "10873839": {
+        "packs": 15,
+        "section": "accessory"
+      },
+      "AS143226": {
+        "packs": 1,
+        "section": "accessory"
+      },
+      "CM957174": {
+        "packs": 1,
+        "section": "accessory"
+      },
+      "10873874": {
+        "packs": 1,
+        "section": "qc_control"
+      },
+      "10873891": {
+        "packs": 1,
+        "section": "qc_control"
+      }
+    },
+    "expected": {
+      "BT565104": 75,
+      "96406313": 73,
+      "10873933": 6,
+      "10873907": 2,
+      "10873891": 1,
+      "10873876": 36,
+      "10873874": 1,
+      "10873839": 15,
+      "CC907148": 2,
+      "CR323182": 12,
+      "AX008688": 1,
+      "AM197840": 3,
+      "6414810": 3
+    }
+  },
+  {
+    "quote": "Q-00015419",
+    "line": "5",
+    "product_name": "CS-5100 Group",
+    "analyser": "CS-5100",
+    "assays": [
+      "TT"
+    ],
+    "passed": true,
+    "score": "9/9",
+    "matched_detail": {
+      "10873844": 19,
+      "10873842": 19,
+      "96406313": 81,
+      "10873894": 6,
+      "42411608": 1,
+      "CC907148": 2,
+      "AW152784": 12,
+      "CM957174": 1,
+      "6414810": 1
+    },
+    "missing": {},
+    "wrong_qty": {},
+    "rounding_error": {},
+    "extra": {},
+    "calculated": {
+      "10873894": {
+        "packs": 6,
+        "section": "reagent_kit"
+      },
+      "223701": {
+        "packs": 182,
+        "section": "qc_control"
+      },
+      "222101": {
+        "packs": 1,
+        "section": "calibrator"
+      },
+      "96406313": {
+        "packs": 81,
+        "section": "reagent_kit"
+      },
+      "42411608": {
+        "packs": 1,
+        "section": "accessory"
+      },
+      "AF504574": {
+        "packs": 29,
+        "section": "accessory"
+      },
+      "6414810": {
+        "packs": 1,
+        "section": "accessory"
+      },
+      "6410419": {
+        "packs": 20,
+        "section": "accessory"
+      },
+      "10873842": {
+        "packs": 19,
+        "section": "qc_control"
+      },
+      "10873844": {
+        "packs": 19,
+        "section": "qc_control"
+      },
+      "10873855": {
+        "packs": 15,
+        "section": "qc_control"
+      },
+      "CC907148": {
+        "packs": 2,
+        "section": "accessory"
+      },
+      "AW152784": {
+        "packs": 12,
+        "section": "accessory"
+      },
+      "10873839": {
+        "packs": 15,
+        "section": "accessory"
+      },
+      "AS143226": {
+        "packs": 1,
+        "section": "accessory"
+      },
+      "CM957174": {
+        "packs": 1,
+        "section": "accessory"
+      },
+      "10873907": {
+        "packs": 1,
+        "section": "calibrator"
+      }
+    },
+    "expected": {
+      "10873844": 19,
+      "10873842": 19,
+      "96406313": 81,
+      "10873894": 6,
+      "42411608": 1,
+      "CC907148": 2,
+      "AW152784": 12,
+      "CM957174": 1,
+      "6414810": 1
+    }
+  },
+  {
+    "quote": "Q-00015456",
+    "line": "1",
+    "product_name": "CA-620 Group",
+    "analyser": "CA-600",
+    "assays": [
+      "APTT FSL",
+      "TT"
+    ],
+    "passed": true,
+    "score": "13/13",
+    "matched_detail": {
+      "BT565104": 35,
+      "96406313": 11,
+      "10873894": 6,
+      "10873872": 5,
+      "10873844": 19,
+      "10873842": 19,
+      "10873832": 6,
+      "CW742798": 1,
+      "CM221346": 6,
+      "90407219": 2,
+      "54113521": 1,
+      "1412714": 2,
+      "1317714": 1
+    },
+    "missing": {},
+    "wrong_qty": {},
+    "rounding_error": {},
+    "extra": {},
+    "calculated": {
+      "10873832": {
+        "packs": 6,
+        "section": "reagent_kit"
+      },
+      "10873872": {
+        "packs": 5,
+        "section": "reagent_kit"
+      },
+      "10873570": {
+        "packs": 182,
+        "section": "qc_control"
+      },
+      "10873569": {
+        "packs": 182,
+        "section": "qc_control"
+      },
+      "SC082K": {
+        "packs": 182,
+        "section": "qc_control"
+      },
+      "SC083K": {
+        "packs": 182,
+        "section": "qc_control"
+      },
+      "10873874": {
+        "packs": 110,
+        "section": "qc_control"
+      },
+      "222301": {
+        "packs": 5,
+        "section": "calibrator"
+      },
+      "222501": {
+        "packs": 6,
+        "section": "calibrator"
+      },
+      "222201": {
+        "packs": 5,
+        "section": "calibrator"
+      },
+      "222801": {
+        "packs": 3,
+        "section": "calibrator"
+      },
+      "222901": {
+        "packs": 3,
+        "section": "calibrator"
+      },
+      "10873894": {
+        "packs": 6,
+        "section": "reagent_kit"
+      },
+      "223701": {
+        "packs": 182,
+        "section": "qc_control"
+      },
+      "222101": {
+        "packs": 1,
+        "section": "calibrator"
+      },
+      "BT565104": {
+        "packs": 35,
+        "section": "reagent_kit"
+      },
+      "96406313": {
+        "packs": 11,
+        "section": "reagent_kit"
+      },
+      "1317714": {
+        "packs": 1,
+        "section": "accessory"
+      },
+      "42411608": {
+        "packs": 1,
+        "section": "accessory"
+      },
+      "AX008688": {
+        "packs": 1,
+        "section": "accessory"
+      },
+      "90407219": {
+        "packs": 2,
+        "section": "accessory"
+      },
+      "1412714": {
+        "packs": 2,
+        "section": "accessory"
+      },
+      "54113521": {
+        "packs": 1,
+        "section": "accessory"
+      },
+      "CM221346": {
+        "packs": 6,
+        "section": "accessory"
+      },
+      "10873842": {
+        "packs": 19,
+        "section": "qc_control"
+      },
+      "10873844": {
+        "packs": 19,
+        "section": "qc_control"
+      },
+      "10873855": {
+        "packs": 15,
+        "section": "qc_control"
+      },
+      "CW742798": {
+        "packs": 1,
+        "section": "accessory"
+      },
+      "10873839": {
+        "packs": 4,
+        "section": "accessory"
+      }
+    },
+    "expected": {
+      "BT565104": 35,
+      "96406313": 11,
+      "10873894": 6,
+      "10873872": 5,
+      "10873844": 19,
+      "10873842": 19,
+      "10873832": 6,
+      "CW742798": 1,
+      "CM221346": 6,
+      "90407219": 2,
+      "54113521": 1,
+      "1412714": 2,
+      "1317714": 1
+    }
+  },
+  {
+    "quote": "Q-00015456",
+    "line": "2",
+    "product_name": "CS-5100 Group",
+    "analyser": "CS-5100",
+    "assays": [
+      "APTT FSL",
+      "FBG"
+    ],
+    "passed": true,
+    "score": "18/18",
+    "matched_detail": {
+      "10873907": 1,
+      "10873872": 5,
+      "10873844": 19,
+      "10873842": 19,
+      "10873839": 15,
+      "10873837": 17,
+      "10873836": 37,
+      "10873832": 6,
+      "96406313": 116,
+      "10873930": 1,
+      "10873927": 1,
+      "10873926": 1,
+      "10873925": 1,
+      "CC907148": 2,
+      "AW152784": 12,
+      "CM957174": 1,
+      "AS143226": 1,
+      "6414810": 2
+    },
+    "missing": {},
+    "wrong_qty": {},
+    "rounding_error": {},
+    "extra": {},
+    "calculated": {
+      "10873832": {
+        "packs": 6,
+        "section": "reagent_kit"
+      },
+      "10873872": {
+        "packs": 5,
+        "section": "reagent_kit"
+      },
+      "10873570": {
+        "packs": 182,
+        "section": "qc_control"
+      },
+      "10873569": {
+        "packs": 182,
+        "section": "qc_control"
+      },
+      "SC082K": {
+        "packs": 182,
+        "section": "qc_control"
+      },
+      "SC083K": {
+        "packs": 182,
+        "section": "qc_control"
+      },
+      "10873874": {
+        "packs": 110,
+        "section": "qc_control"
+      },
+      "222301": {
+        "packs": 2,
+        "section": "calibrator"
+      },
+      "222501": {
+        "packs": 2,
+        "section": "calibrator"
+      },
+      "222201": {
+        "packs": 2,
+        "section": "calibrator"
+      },
+      "222801": {
+        "packs": 1,
+        "section": "calibrator"
+      },
+      "222901": {
+        "packs": 1,
+        "section": "calibrator"
+      },
+      "10873837": {
+        "packs": 17,
+        "section": "reagent_kit"
+      },
+      "10873891": {
+        "packs": 110,
+        "section": "qc_control"
+      },
+      "10873836": {
+        "packs": 37,
+        "section": "qc_control"
+      },
+      "224201": {
+        "packs": 91,
+        "section": "qc_control"
+      },
+      "SC030K": {
+        "packs": 1,
+        "section": "calibrator"
+      },
+      "SC020L": {
+        "packs": 1,
+        "section": "calibrator"
+      },
+      "226101": {
+        "packs": 1,
+        "section": "calibrator"
+      },
+      "10873907": {
+        "packs": 1,
+        "section": "calibrator"
+      },
+      "96406313": {
+        "packs": 116,
+        "section": "reagent_kit"
+      },
+      "42411608": {
+        "packs": 1,
+        "section": "accessory"
+      },
+      "AF504574": {
+        "packs": 49,
+        "section": "accessory"
+      },
+      "6414810": {
+        "packs": 2,
+        "section": "accessory"
+      },
+      "6410419": {
+        "packs": 34,
+        "section": "accessory"
+      },
+      "10873842": {
+        "packs": 19,
+        "section": "qc_control"
+      },
+      "10873844": {
+        "packs": 19,
+        "section": "qc_control"
+      },
+      "10873855": {
+        "packs": 15,
+        "section": "qc_control"
+      },
+      "CC907148": {
+        "packs": 2,
+        "section": "accessory"
+      },
+      "AW152784": {
+        "packs": 12,
+        "section": "accessory"
+      },
+      "10873839": {
+        "packs": 15,
+        "section": "accessory"
+      },
+      "10873925": {
+        "packs": 1,
+        "section": "reagent_kit"
+      },
+      "10873926": {
+        "packs": 1,
+        "section": "reagent_kit"
+      },
+      "10873927": {
+        "packs": 1,
+        "section": "reagent_kit"
+      },
+      "10873930": {
+        "packs": 1,
+        "section": "reagent_kit"
+      },
+      "AS143226": {
+        "packs": 1,
+        "section": "accessory"
+      },
+      "CM957174": {
+        "packs": 1,
+        "section": "accessory"
+      }
+    },
+    "expected": {
+      "10873907": 1,
+      "10873872": 5,
+      "10873844": 19,
+      "10873842": 19,
+      "10873839": 15,
+      "10873837": 17,
+      "10873836": 37,
+      "10873832": 6,
+      "96406313": 116,
+      "10873930": 1,
+      "10873927": 1,
+      "10873926": 1,
+      "10873925": 1,
+      "CC907148": 2,
+      "AW152784": 12,
+      "CM957174": 1,
+      "AS143226": 1,
+      "6414810": 2
+    }
+  },
+  {
+    "quote": "Q-00015553",
+    "line": "1",
+    "product_name": "CS-5100 Group",
+    "analyser": "CS-5100",
+    "assays": [
+      "PT INN",
+      "APTT FSL",
+      "FBG",
+      "DD INN"
+    ],
+    "passed": true,
+    "score": "19/19",
+    "matched_detail": {
+      "10873855": 15,
+      "10873853": 10,
+      "10873907": 1,
+      "10873872": 8,
+      "10873844": 19,
+      "10873842": 19,
+      "10873839": 15,
+      "10873837": 22,
+      "10873836": 37,
+      "10873832": 11,
+      "10873933": 19,
+      "97405810": 7,
+      "96406313": 116,
+      "42411608": 1,
+      "CC907148": 2,
+      "AW152784": 12,
+      "CM957174": 2,
+      "AS143226": 2,
+      "6414810": 21
+    },
+    "missing": {},
+    "wrong_qty": {},
+    "rounding_error": {},
+    "extra": {
+      "10873925": 1,
+      "10873926": 1,
+      "10873927": 1,
+      "10873930": 1
+    },
+    "calculated": {
+      "10873933": {
+        "packs": 19,
+        "section": "reagent_kit"
+      },
+      "10873842": {
+        "packs": 19,
+        "section": "qc_control"
+      },
+      "10873843": {
+        "packs": 19,
+        "section": "qc_control"
+      },
+      "10873832": {
+        "packs": 11,
+        "section": "reagent_kit"
+      },
+      "10873872": {
+        "packs": 8,
+        "section": "reagent_kit"
+      },
+      "10873570": {
+        "packs": 182,
+        "section": "qc_control"
+      },
+      "10873569": {
+        "packs": 182,
+        "section": "qc_control"
+      },
+      "SC082K": {
+        "packs": 182,
+        "section": "qc_control"
+      },
+      "SC083K": {
+        "packs": 182,
+        "section": "qc_control"
+      },
+      "10873874": {
+        "packs": 110,
+        "section": "qc_control"
+      },
+      "222301": {
+        "packs": 2,
+        "section": "calibrator"
+      },
+      "222501": {
+        "packs": 2,
+        "section": "calibrator"
+      },
+      "222201": {
+        "packs": 2,
+        "section": "calibrator"
+      },
+      "222801": {
+        "packs": 1,
+        "section": "calibrator"
+      },
+      "222901": {
+        "packs": 1,
+        "section": "calibrator"
+      },
+      "10873837": {
+        "packs": 22,
+        "section": "reagent_kit"
+      },
+      "10873891": {
+        "packs": 110,
+        "section": "qc_control"
+      },
+      "10873836": {
+        "packs": 37,
+        "section": "qc_control"
+      },
+      "224201": {
+        "packs": 91,
+        "section": "qc_control"
+      },
+      "SC030K": {
+        "packs": 1,
+        "section": "calibrator"
+      },
+      "SC020L": {
+        "packs": 1,
+        "section": "calibrator"
+      },
+      "226101": {
+        "packs": 1,
+        "section": "calibrator"
+      },
+      "10873907": {
+        "packs": 1,
+        "section": "calibrator"
+      },
+      "10873853": {
+        "packs": 10,
+        "section": "reagent_kit"
+      },
+      "10873855": {
+        "packs": 15,
+        "section": "qc_control"
+      },
+      "223501": {
+        "packs": 364,
+        "section": "qc_control"
+      },
+      "225301": {
+        "packs": 364,
+        "section": "qc_control"
+      },
+      "225201": {
+        "packs": 364,
+        "section": "qc_control"
+      },
+      "226501": {
+        "packs": 1,
+        "section": "calibrator"
+      },
+      "222401": {
+        "packs": 1,
+        "section": "calibrator"
+      },
+      "96406313": {
+        "packs": 116,
+        "section": "reagent_kit"
+      },
+      "97405810": {
+        "packs": 7,
+        "section": "reagent_kit"
+      },
+      "42411608": {
+        "packs": 1,
+        "section": "accessory"
+      },
+      "AF504574": {
+        "packs": 449,
+        "section": "accessory"
+      },
+      "6414810": {
+        "packs": 21,
+        "section": "accessory"
+      },
+      "6410419": {
+        "packs": 312,
+        "section": "accessory"
+      },
+      "10873844": {
+        "packs": 19,
+        "section": "qc_control"
+      },
+      "CC907148": {
+        "packs": 2,
+        "section": "accessory"
+      },
+      "AW152784": {
+        "packs": 12,
+        "section": "accessory"
+      },
+      "10873839": {
+        "packs": 15,
+        "section": "accessory"
+      },
+      "10873925": {
+        "packs": 1,
+        "section": "reagent_kit"
+      },
+      "10873926": {
+        "packs": 1,
+        "section": "reagent_kit"
+      },
+      "10873927": {
+        "packs": 1,
+        "section": "reagent_kit"
+      },
+      "10873930": {
+        "packs": 1,
+        "section": "reagent_kit"
+      },
+      "AS143226": {
+        "packs": 2,
+        "section": "accessory"
+      },
+      "CM957174": {
+        "packs": 2,
+        "section": "accessory"
+      }
+    },
+    "expected": {
+      "10873855": 15,
+      "10873853": 10,
+      "10873907": 1,
+      "10873872": 8,
+      "10873844": 19,
+      "10873842": 19,
+      "10873839": 15,
+      "10873837": 22,
+      "10873836": 37,
+      "10873832": 11,
+      "10873933": 19,
+      "97405810": 7,
+      "96406313": 116,
+      "42411608": 1,
+      "CC907148": 2,
+      "AW152784": 12,
+      "CM957174": 2,
+      "AS143226": 2,
+      "6414810": 21
+    }
+  },
+  {
+    "quote": "Q-00015553",
+    "line": "3",
+    "product_name": "CS-2500 Group",
+    "analyser": "CS-2500",
+    "assays": [
+      "APTT FSL",
+      "PT INN",
+      "FBG",
+      "DD INN"
+    ],
+    "passed": true,
+    "score": "19/19",
+    "matched_detail": {
+      "BT565104": 75,
+      "96406313": 73,
+      "10873933": 4,
+      "10873907": 1,
+      "10873872": 5,
+      "10873855": 15,
+      "10873853": 8,
+      "10873844": 19,
+      "10873842": 19,
+      "10873839": 15,
+      "10873836": 37,
+      "10873832": 6,
+      "CC907148": 2,
+      "CR323182": 12,
+      "AX008688": 4,
+      "AS143226": 2,
+      "AM197840": 3,
+      "6414810": 4
+    },
+    "missing": {},
+    "wrong_qty": {},
+    "rounding_error": {
+      "10873837": {
+        "expected": 18,
+        "calculated": 17,
+        "section": "reagent_kit"
+      }
+    },
+    "extra": {
+      "96406119": 1
+    },
+    "calculated": {
+      "10873832": {
+        "packs": 6,
+        "section": "reagent_kit"
+      },
+      "10873872": {
+        "packs": 5,
+        "section": "reagent_kit"
+      },
+      "10873570": {
+        "packs": 182,
+        "section": "qc_control"
+      },
+      "10873569": {
+        "packs": 182,
+        "section": "qc_control"
+      },
+      "SC082K": {
+        "packs": 182,
+        "section": "qc_control"
+      },
+      "SC083K": {
+        "packs": 182,
+        "section": "qc_control"
+      },
+      "10873874": {
+        "packs": 110,
+        "section": "qc_control"
+      },
+      "222301": {
+        "packs": 2,
+        "section": "calibrator"
+      },
+      "222501": {
+        "packs": 2,
+        "section": "calibrator"
+      },
+      "222201": {
+        "packs": 2,
+        "section": "calibrator"
+      },
+      "222801": {
+        "packs": 1,
+        "section": "calibrator"
+      },
+      "222901": {
+        "packs": 1,
+        "section": "calibrator"
+      },
+      "10873933": {
+        "packs": 4,
+        "section": "reagent_kit"
+      },
+      "10873842": {
+        "packs": 19,
+        "section": "qc_control"
+      },
+      "10873843": {
+        "packs": 19,
+        "section": "qc_control"
+      },
+      "10873837": {
+        "packs": 17,
+        "section": "reagent_kit"
+      },
+      "10873891": {
+        "packs": 110,
+        "section": "qc_control"
+      },
+      "10873836": {
+        "packs": 37,
+        "section": "qc_control"
+      },
+      "224201": {
+        "packs": 91,
+        "section": "qc_control"
+      },
+      "SC030K": {
+        "packs": 1,
+        "section": "calibrator"
+      },
+      "SC020L": {
+        "packs": 1,
+        "section": "calibrator"
+      },
+      "226101": {
+        "packs": 1,
+        "section": "calibrator"
+      },
+      "10873907": {
+        "packs": 1,
+        "section": "calibrator"
+      },
+      "10873853": {
+        "packs": 8,
+        "section": "reagent_kit"
+      },
+      "10873855": {
+        "packs": 15,
+        "section": "qc_control"
+      },
+      "223501": {
+        "packs": 364,
+        "section": "qc_control"
+      },
+      "225301": {
+        "packs": 364,
+        "section": "qc_control"
+      },
+      "225201": {
+        "packs": 364,
+        "section": "qc_control"
+      },
+      "226501": {
+        "packs": 1,
+        "section": "calibrator"
+      },
+      "222401": {
+        "packs": 1,
+        "section": "calibrator"
+      },
+      "BT565104": {
+        "packs": 75,
+        "section": "reagent_kit"
+      },
+      "96406313": {
+        "packs": 73,
+        "section": "reagent_kit"
+      },
+      "96406119": {
+        "packs": 1,
+        "section": "reagent_kit"
+      },
+      "42411608": {
+        "packs": 1,
+        "section": "accessory"
+      },
+      "AX008688": {
+        "packs": 4,
+        "section": "accessory"
+      },
+      "AF504574": {
+        "packs": 95,
+        "section": "accessory"
+      },
+      "6414810": {
+        "packs": 4,
+        "section": "accessory"
+      },
+      "6410419": {
+        "packs": 66,
+        "section": "accessory"
+      },
+      "AM197840": {
+        "packs": 3,
+        "section": "accessory"
+      },
+      "CP606567": {
+        "packs": 1,
+        "section": "accessory"
+      },
+      "10873844": {
+        "packs": 19,
+        "section": "qc_control"
+      },
+      "CC907148": {
+        "packs": 2,
+        "section": "accessory"
+      },
+      "CR323182": {
+        "packs": 12,
+        "section": "accessory"
+      },
+      "10873839": {
+        "packs": 15,
+        "section": "accessory"
+      },
+      "AS143226": {
+        "packs": 2,
+        "section": "accessory"
+      },
+      "CM957174": {
+        "packs": 2,
+        "section": "accessory"
+      }
+    },
+    "expected": {
+      "BT565104": 75,
+      "96406313": 73,
+      "10873933": 4,
+      "10873907": 1,
+      "10873872": 5,
+      "10873855": 15,
+      "10873853": 8,
+      "10873844": 19,
+      "10873842": 19,
+      "10873839": 15,
+      "10873837": 18,
+      "10873836": 37,
+      "10873832": 6,
+      "CC907148": 2,
+      "CR323182": 12,
+      "AX008688": 4,
+      "AS143226": 2,
+      "AM197840": 3,
+      "6414810": 4
+    }
+  },
+  {
+    "quote": "Q-00015553",
+    "line": "5",
+    "product_name": "CA-660 Group",
+    "analyser": "CA-660",
+    "assays": [
+      "APTT FSL",
+      "PT INN"
+    ],
+    "passed": true,
+    "score": "13/13",
+    "matched_detail": {
+      "BT565104": 35,
+      "96406313": 13,
+      "10873933": 4,
+      "10873872": 5,
+      "10873844": 19,
+      "10873842": 19,
+      "10873832": 6,
+      "CW742798": 1,
+      "CM221346": 6,
+      "90407219": 2,
+      "54113521": 1,
+      "1412714": 2,
+      "1317714": 1
+    },
+    "missing": {},
+    "wrong_qty": {},
+    "rounding_error": {},
+    "extra": {
+      "96406119": 1
+    },
+    "calculated": {
+      "10873832": {
+        "packs": 6,
+        "section": "reagent_kit"
+      },
+      "10873872": {
+        "packs": 5,
+        "section": "reagent_kit"
+      },
+      "10873570": {
+        "packs": 182,
+        "section": "qc_control"
+      },
+      "10873569": {
+        "packs": 182,
+        "section": "qc_control"
+      },
+      "SC082K": {
+        "packs": 182,
+        "section": "qc_control"
+      },
+      "SC083K": {
+        "packs": 182,
+        "section": "qc_control"
+      },
+      "10873874": {
+        "packs": 110,
+        "section": "qc_control"
+      },
+      "222301": {
+        "packs": 10,
+        "section": "calibrator"
+      },
+      "222501": {
+        "packs": 11,
+        "section": "calibrator"
+      },
+      "222201": {
+        "packs": 10,
+        "section": "calibrator"
+      },
+      "222801": {
+        "packs": 6,
+        "section": "calibrator"
+      },
+      "222901": {
+        "packs": 6,
+        "section": "calibrator"
+      },
+      "10873933": {
+        "packs": 4,
+        "section": "reagent_kit"
+      },
+      "10873842": {
+        "packs": 19,
+        "section": "qc_control"
+      },
+      "10873843": {
+        "packs": 19,
+        "section": "qc_control"
+      },
+      "BT565104": {
+        "packs": 35,
+        "section": "reagent_kit"
+      },
+      "96406119": {
+        "packs": 1,
+        "section": "reagent_kit"
+      },
+      "96406313": {
+        "packs": 13,
+        "section": "reagent_kit"
+      },
+      "1317714": {
+        "packs": 1,
+        "section": "accessory"
+      },
+      "42411608": {
+        "packs": 1,
+        "section": "accessory"
+      },
+      "AX008688": {
+        "packs": 1,
+        "section": "accessory"
+      },
+      "90407219": {
+        "packs": 2,
+        "section": "accessory"
+      },
+      "1412714": {
+        "packs": 2,
+        "section": "accessory"
+      },
+      "54113521": {
+        "packs": 1,
+        "section": "accessory"
+      },
+      "CM221346": {
+        "packs": 6,
+        "section": "accessory"
+      },
+      "10873844": {
+        "packs": 19,
+        "section": "qc_control"
+      },
+      "10873855": {
+        "packs": 15,
+        "section": "qc_control"
+      },
+      "CW742798": {
+        "packs": 1,
+        "section": "accessory"
+      },
+      "10873839": {
+        "packs": 4,
+        "section": "accessory"
+      }
+    },
+    "expected": {
+      "BT565104": 35,
+      "96406313": 13,
+      "10873933": 4,
+      "10873872": 5,
+      "10873844": 19,
+      "10873842": 19,
+      "10873832": 6,
+      "CW742798": 1,
+      "CM221346": 6,
+      "90407219": 2,
+      "54113521": 1,
+      "1412714": 2,
+      "1317714": 1
+    }
+  },
+  {
+    "quote": "Q-00015553",
+    "line": "14",
+    "product_name": "CA-620 Group",
+    "analyser": "CA-600",
+    "assays": [
+      "PT INN",
+      "APTT FSL"
+    ],
+    "passed": true,
+    "score": "13/13",
+    "matched_detail": {
+      "BT565104": 35,
+      "96406313": 13,
+      "10873933": 4,
+      "10873872": 5,
+      "10873844": 19,
+      "10873842": 19,
+      "10873832": 6,
+      "CW742798": 1,
+      "CM221346": 6,
+      "90407219": 2,
+      "54113521": 1,
+      "1412714": 2,
+      "1317714": 1
+    },
+    "missing": {},
+    "wrong_qty": {},
+    "rounding_error": {},
+    "extra": {
+      "96406119": 1
+    },
+    "calculated": {
+      "10873933": {
+        "packs": 4,
+        "section": "reagent_kit"
+      },
+      "10873842": {
+        "packs": 19,
+        "section": "qc_control"
+      },
+      "10873843": {
+        "packs": 19,
+        "section": "qc_control"
+      },
+      "10873832": {
+        "packs": 6,
+        "section": "reagent_kit"
+      },
+      "10873872": {
+        "packs": 5,
+        "section": "reagent_kit"
+      },
+      "10873570": {
+        "packs": 182,
+        "section": "qc_control"
+      },
+      "10873569": {
+        "packs": 182,
+        "section": "qc_control"
+      },
+      "SC082K": {
+        "packs": 182,
+        "section": "qc_control"
+      },
+      "SC083K": {
+        "packs": 182,
+        "section": "qc_control"
+      },
+      "10873874": {
+        "packs": 110,
+        "section": "qc_control"
+      },
+      "222301": {
+        "packs": 10,
+        "section": "calibrator"
+      },
+      "222501": {
+        "packs": 11,
+        "section": "calibrator"
+      },
+      "222201": {
+        "packs": 10,
+        "section": "calibrator"
+      },
+      "222801": {
+        "packs": 6,
+        "section": "calibrator"
+      },
+      "222901": {
+        "packs": 6,
+        "section": "calibrator"
+      },
+      "BT565104": {
+        "packs": 35,
+        "section": "reagent_kit"
+      },
+      "96406119": {
+        "packs": 1,
+        "section": "reagent_kit"
+      },
+      "96406313": {
+        "packs": 13,
+        "section": "reagent_kit"
+      },
+      "1317714": {
+        "packs": 1,
+        "section": "accessory"
+      },
+      "42411608": {
+        "packs": 1,
+        "section": "accessory"
+      },
+      "AX008688": {
+        "packs": 1,
+        "section": "accessory"
+      },
+      "90407219": {
+        "packs": 2,
+        "section": "accessory"
+      },
+      "1412714": {
+        "packs": 2,
+        "section": "accessory"
+      },
+      "54113521": {
+        "packs": 1,
+        "section": "accessory"
+      },
+      "CM221346": {
+        "packs": 6,
+        "section": "accessory"
+      },
+      "10873844": {
+        "packs": 19,
+        "section": "qc_control"
+      },
+      "10873855": {
+        "packs": 15,
+        "section": "qc_control"
+      },
+      "CW742798": {
+        "packs": 1,
+        "section": "accessory"
+      },
+      "10873839": {
+        "packs": 4,
+        "section": "accessory"
+      }
+    },
+    "expected": {
+      "BT565104": 35,
+      "96406313": 13,
+      "10873933": 4,
+      "10873872": 5,
+      "10873844": 19,
+      "10873842": 19,
+      "10873832": 6,
+      "CW742798": 1,
+      "CM221346": 6,
+      "90407219": 2,
+      "54113521": 1,
+      "1412714": 2,
+      "1317714": 1
+    }
+  },
+  {
+    "quote": "Q-00015567",
+    "line": "1",
+    "product_name": "CS-5100 Group",
+    "analyser": "CS-5100",
+    "assays": [
+      "PT INN",
+      "APTT FSL",
+      "FBG",
+      "DD INN"
+    ],
+    "passed": true,
+    "score": "19/19",
+    "matched_detail": {
+      "10873855": 15,
+      "10873853": 10,
+      "10873907": 1,
+      "10873872": 8,
+      "10873844": 19,
+      "10873842": 19,
+      "10873839": 15,
+      "10873837": 22,
+      "10873836": 37,
+      "10873832": 11,
+      "10873933": 19,
+      "97405810": 7,
+      "96406313": 116,
+      "42411608": 1,
+      "CC907148": 2,
+      "AW152784": 12,
+      "CM957174": 2,
+      "AS143226": 2,
+      "6414810": 21
+    },
+    "missing": {},
+    "wrong_qty": {},
+    "rounding_error": {},
+    "extra": {
+      "10873925": 1,
+      "10873926": 1,
+      "10873927": 1,
+      "10873930": 1
+    },
+    "calculated": {
+      "10873933": {
+        "packs": 19,
+        "section": "reagent_kit"
+      },
+      "10873842": {
+        "packs": 19,
+        "section": "qc_control"
+      },
+      "10873843": {
+        "packs": 19,
+        "section": "qc_control"
+      },
+      "10873832": {
+        "packs": 11,
+        "section": "reagent_kit"
+      },
+      "10873872": {
+        "packs": 8,
+        "section": "reagent_kit"
+      },
+      "10873570": {
+        "packs": 182,
+        "section": "qc_control"
+      },
+      "10873569": {
+        "packs": 182,
+        "section": "qc_control"
+      },
+      "SC082K": {
+        "packs": 182,
+        "section": "qc_control"
+      },
+      "SC083K": {
+        "packs": 182,
+        "section": "qc_control"
+      },
+      "10873874": {
+        "packs": 110,
+        "section": "qc_control"
+      },
+      "222301": {
+        "packs": 2,
+        "section": "calibrator"
+      },
+      "222501": {
+        "packs": 2,
+        "section": "calibrator"
+      },
+      "222201": {
+        "packs": 2,
+        "section": "calibrator"
+      },
+      "222801": {
+        "packs": 1,
+        "section": "calibrator"
+      },
+      "222901": {
+        "packs": 1,
+        "section": "calibrator"
+      },
+      "10873837": {
+        "packs": 22,
+        "section": "reagent_kit"
+      },
+      "10873891": {
+        "packs": 110,
+        "section": "qc_control"
+      },
+      "10873836": {
+        "packs": 37,
+        "section": "qc_control"
+      },
+      "224201": {
+        "packs": 91,
+        "section": "qc_control"
+      },
+      "SC030K": {
+        "packs": 1,
+        "section": "calibrator"
+      },
+      "SC020L": {
+        "packs": 1,
+        "section": "calibrator"
+      },
+      "226101": {
+        "packs": 1,
+        "section": "calibrator"
+      },
+      "10873907": {
+        "packs": 1,
+        "section": "calibrator"
+      },
+      "10873853": {
+        "packs": 10,
+        "section": "reagent_kit"
+      },
+      "10873855": {
+        "packs": 15,
+        "section": "qc_control"
+      },
+      "223501": {
+        "packs": 364,
+        "section": "qc_control"
+      },
+      "225301": {
+        "packs": 364,
+        "section": "qc_control"
+      },
+      "225201": {
+        "packs": 364,
+        "section": "qc_control"
+      },
+      "226501": {
+        "packs": 1,
+        "section": "calibrator"
+      },
+      "222401": {
+        "packs": 1,
+        "section": "calibrator"
+      },
+      "96406313": {
+        "packs": 116,
+        "section": "reagent_kit"
+      },
+      "97405810": {
+        "packs": 7,
+        "section": "reagent_kit"
+      },
+      "42411608": {
+        "packs": 1,
+        "section": "accessory"
+      },
+      "AF504574": {
+        "packs": 449,
+        "section": "accessory"
+      },
+      "6414810": {
+        "packs": 21,
+        "section": "accessory"
+      },
+      "6410419": {
+        "packs": 312,
+        "section": "accessory"
+      },
+      "10873844": {
+        "packs": 19,
+        "section": "qc_control"
+      },
+      "CC907148": {
+        "packs": 2,
+        "section": "accessory"
+      },
+      "AW152784": {
+        "packs": 12,
+        "section": "accessory"
+      },
+      "10873839": {
+        "packs": 15,
+        "section": "accessory"
+      },
+      "10873925": {
+        "packs": 1,
+        "section": "reagent_kit"
+      },
+      "10873926": {
+        "packs": 1,
+        "section": "reagent_kit"
+      },
+      "10873927": {
+        "packs": 1,
+        "section": "reagent_kit"
+      },
+      "10873930": {
+        "packs": 1,
+        "section": "reagent_kit"
+      },
+      "AS143226": {
+        "packs": 2,
+        "section": "accessory"
+      },
+      "CM957174": {
+        "packs": 2,
+        "section": "accessory"
+      }
+    },
+    "expected": {
+      "10873855": 15,
+      "10873853": 10,
+      "10873907": 1,
+      "10873872": 8,
+      "10873844": 19,
+      "10873842": 19,
+      "10873839": 15,
+      "10873837": 22,
+      "10873836": 37,
+      "10873832": 11,
+      "10873933": 19,
+      "97405810": 7,
+      "96406313": 116,
+      "42411608": 1,
+      "CC907148": 2,
+      "AW152784": 12,
+      "CM957174": 2,
+      "AS143226": 2,
+      "6414810": 21
+    }
+  },
+  {
+    "quote": "Q-00015567",
+    "line": "3",
+    "product_name": "CS-2500 Group",
+    "analyser": "CS-2500",
+    "assays": [
+      "APTT FSL",
+      "PT INN",
+      "FBG",
+      "DD INN"
+    ],
+    "passed": true,
+    "score": "19/19",
+    "matched_detail": {
+      "BT565104": 75,
+      "96406313": 73,
+      "10873933": 4,
+      "10873907": 1,
+      "10873872": 5,
+      "10873855": 15,
+      "10873853": 8,
+      "10873844": 19,
+      "10873842": 19,
+      "10873839": 15,
+      "10873836": 37,
+      "10873832": 6,
+      "CC907148": 2,
+      "CR323182": 12,
+      "AX008688": 4,
+      "AS143226": 2,
+      "AM197840": 3,
+      "6414810": 4
+    },
+    "missing": {},
+    "wrong_qty": {},
+    "rounding_error": {
+      "10873837": {
+        "expected": 18,
+        "calculated": 17,
+        "section": "reagent_kit"
+      }
+    },
+    "extra": {
+      "96406119": 1
+    },
+    "calculated": {
+      "10873832": {
+        "packs": 6,
+        "section": "reagent_kit"
+      },
+      "10873872": {
+        "packs": 5,
+        "section": "reagent_kit"
+      },
+      "10873570": {
+        "packs": 182,
+        "section": "qc_control"
+      },
+      "10873569": {
+        "packs": 182,
+        "section": "qc_control"
+      },
+      "SC082K": {
+        "packs": 182,
+        "section": "qc_control"
+      },
+      "SC083K": {
+        "packs": 182,
+        "section": "qc_control"
+      },
+      "10873874": {
+        "packs": 110,
+        "section": "qc_control"
+      },
+      "222301": {
+        "packs": 2,
+        "section": "calibrator"
+      },
+      "222501": {
+        "packs": 2,
+        "section": "calibrator"
+      },
+      "222201": {
+        "packs": 2,
+        "section": "calibrator"
+      },
+      "222801": {
+        "packs": 1,
+        "section": "calibrator"
+      },
+      "222901": {
+        "packs": 1,
+        "section": "calibrator"
+      },
+      "10873933": {
+        "packs": 4,
+        "section": "reagent_kit"
+      },
+      "10873842": {
+        "packs": 19,
+        "section": "qc_control"
+      },
+      "10873843": {
+        "packs": 19,
+        "section": "qc_control"
+      },
+      "10873837": {
+        "packs": 17,
+        "section": "reagent_kit"
+      },
+      "10873891": {
+        "packs": 110,
+        "section": "qc_control"
+      },
+      "10873836": {
+        "packs": 37,
+        "section": "qc_control"
+      },
+      "224201": {
+        "packs": 91,
+        "section": "qc_control"
+      },
+      "SC030K": {
+        "packs": 1,
+        "section": "calibrator"
+      },
+      "SC020L": {
+        "packs": 1,
+        "section": "calibrator"
+      },
+      "226101": {
+        "packs": 1,
+        "section": "calibrator"
+      },
+      "10873907": {
+        "packs": 1,
+        "section": "calibrator"
+      },
+      "10873853": {
+        "packs": 8,
+        "section": "reagent_kit"
+      },
+      "10873855": {
+        "packs": 15,
+        "section": "qc_control"
+      },
+      "223501": {
+        "packs": 364,
+        "section": "qc_control"
+      },
+      "225301": {
+        "packs": 364,
+        "section": "qc_control"
+      },
+      "225201": {
+        "packs": 364,
+        "section": "qc_control"
+      },
+      "226501": {
+        "packs": 1,
+        "section": "calibrator"
+      },
+      "222401": {
+        "packs": 1,
+        "section": "calibrator"
+      },
+      "BT565104": {
+        "packs": 75,
+        "section": "reagent_kit"
+      },
+      "96406313": {
+        "packs": 73,
+        "section": "reagent_kit"
+      },
+      "96406119": {
+        "packs": 1,
+        "section": "reagent_kit"
+      },
+      "42411608": {
+        "packs": 1,
+        "section": "accessory"
+      },
+      "AX008688": {
+        "packs": 4,
+        "section": "accessory"
+      },
+      "AF504574": {
+        "packs": 95,
+        "section": "accessory"
+      },
+      "6414810": {
+        "packs": 4,
+        "section": "accessory"
+      },
+      "6410419": {
+        "packs": 66,
+        "section": "accessory"
+      },
+      "AM197840": {
+        "packs": 3,
+        "section": "accessory"
+      },
+      "CP606567": {
+        "packs": 1,
+        "section": "accessory"
+      },
+      "10873844": {
+        "packs": 19,
+        "section": "qc_control"
+      },
+      "CC907148": {
+        "packs": 2,
+        "section": "accessory"
+      },
+      "CR323182": {
+        "packs": 12,
+        "section": "accessory"
+      },
+      "10873839": {
+        "packs": 15,
+        "section": "accessory"
+      },
+      "AS143226": {
+        "packs": 2,
+        "section": "accessory"
+      },
+      "CM957174": {
+        "packs": 2,
+        "section": "accessory"
+      }
+    },
+    "expected": {
+      "BT565104": 75,
+      "96406313": 73,
+      "10873933": 4,
+      "10873907": 1,
+      "10873872": 5,
+      "10873855": 15,
+      "10873853": 8,
+      "10873844": 19,
+      "10873842": 19,
+      "10873839": 15,
+      "10873837": 18,
+      "10873836": 37,
+      "10873832": 6,
+      "CC907148": 2,
+      "CR323182": 12,
+      "AX008688": 4,
+      "AS143226": 2,
+      "AM197840": 3,
+      "6414810": 4
+    }
+  },
+  {
+    "quote": "Q-00015567",
+    "line": "5",
+    "product_name": "CA-660 Group",
+    "analyser": "CA-660",
+    "assays": [
+      "APTT FSL",
+      "PT INN"
+    ],
+    "passed": true,
+    "score": "13/13",
+    "matched_detail": {
+      "BT565104": 35,
+      "96406313": 13,
+      "10873933": 4,
+      "10873872": 5,
+      "10873844": 19,
+      "10873842": 19,
+      "10873832": 6,
+      "CW742798": 1,
+      "CM221346": 6,
+      "90407219": 2,
+      "54113521": 1,
+      "1412714": 2,
+      "1317714": 1
+    },
+    "missing": {},
+    "wrong_qty": {},
+    "rounding_error": {},
+    "extra": {
+      "96406119": 1
+    },
+    "calculated": {
+      "10873832": {
+        "packs": 6,
+        "section": "reagent_kit"
+      },
+      "10873872": {
+        "packs": 5,
+        "section": "reagent_kit"
+      },
+      "10873570": {
+        "packs": 182,
+        "section": "qc_control"
+      },
+      "10873569": {
+        "packs": 182,
+        "section": "qc_control"
+      },
+      "SC082K": {
+        "packs": 182,
+        "section": "qc_control"
+      },
+      "SC083K": {
+        "packs": 182,
+        "section": "qc_control"
+      },
+      "10873874": {
+        "packs": 110,
+        "section": "qc_control"
+      },
+      "222301": {
+        "packs": 10,
+        "section": "calibrator"
+      },
+      "222501": {
+        "packs": 11,
+        "section": "calibrator"
+      },
+      "222201": {
+        "packs": 10,
+        "section": "calibrator"
+      },
+      "222801": {
+        "packs": 6,
+        "section": "calibrator"
+      },
+      "222901": {
+        "packs": 6,
+        "section": "calibrator"
+      },
+      "10873933": {
+        "packs": 4,
+        "section": "reagent_kit"
+      },
+      "10873842": {
+        "packs": 19,
+        "section": "qc_control"
+      },
+      "10873843": {
+        "packs": 19,
+        "section": "qc_control"
+      },
+      "BT565104": {
+        "packs": 35,
+        "section": "reagent_kit"
+      },
+      "96406119": {
+        "packs": 1,
+        "section": "reagent_kit"
+      },
+      "96406313": {
+        "packs": 13,
+        "section": "reagent_kit"
+      },
+      "1317714": {
+        "packs": 1,
+        "section": "accessory"
+      },
+      "42411608": {
+        "packs": 1,
+        "section": "accessory"
+      },
+      "AX008688": {
+        "packs": 1,
+        "section": "accessory"
+      },
+      "90407219": {
+        "packs": 2,
+        "section": "accessory"
+      },
+      "1412714": {
+        "packs": 2,
+        "section": "accessory"
+      },
+      "54113521": {
+        "packs": 1,
+        "section": "accessory"
+      },
+      "CM221346": {
+        "packs": 6,
+        "section": "accessory"
+      },
+      "10873844": {
+        "packs": 19,
+        "section": "qc_control"
+      },
+      "10873855": {
+        "packs": 15,
+        "section": "qc_control"
+      },
+      "CW742798": {
+        "packs": 1,
+        "section": "accessory"
+      },
+      "10873839": {
+        "packs": 4,
+        "section": "accessory"
+      }
+    },
+    "expected": {
+      "BT565104": 35,
+      "96406313": 13,
+      "10873933": 4,
+      "10873872": 5,
+      "10873844": 19,
+      "10873842": 19,
+      "10873832": 6,
+      "CW742798": 1,
+      "CM221346": 6,
+      "90407219": 2,
+      "54113521": 1,
+      "1412714": 2,
+      "1317714": 1
+    }
+  },
+  {
+    "quote": "Q-00015567",
+    "line": "14",
+    "product_name": "CA-620 Group",
+    "analyser": "CA-600",
+    "assays": [
+      "PT INN",
+      "APTT FSL"
+    ],
+    "passed": true,
+    "score": "13/13",
+    "matched_detail": {
+      "BT565104": 35,
+      "96406313": 13,
+      "10873933": 4,
+      "10873872": 5,
+      "10873844": 19,
+      "10873842": 19,
+      "10873832": 6,
+      "CW742798": 1,
+      "CM221346": 6,
+      "90407219": 2,
+      "54113521": 1,
+      "1412714": 2,
+      "1317714": 1
+    },
+    "missing": {},
+    "wrong_qty": {},
+    "rounding_error": {},
+    "extra": {
+      "96406119": 1
+    },
+    "calculated": {
+      "10873933": {
+        "packs": 4,
+        "section": "reagent_kit"
+      },
+      "10873842": {
+        "packs": 19,
+        "section": "qc_control"
+      },
+      "10873843": {
+        "packs": 19,
+        "section": "qc_control"
+      },
+      "10873832": {
+        "packs": 6,
+        "section": "reagent_kit"
+      },
+      "10873872": {
+        "packs": 5,
+        "section": "reagent_kit"
+      },
+      "10873570": {
+        "packs": 182,
+        "section": "qc_control"
+      },
+      "10873569": {
+        "packs": 182,
+        "section": "qc_control"
+      },
+      "SC082K": {
+        "packs": 182,
+        "section": "qc_control"
+      },
+      "SC083K": {
+        "packs": 182,
+        "section": "qc_control"
+      },
+      "10873874": {
+        "packs": 110,
+        "section": "qc_control"
+      },
+      "222301": {
+        "packs": 10,
+        "section": "calibrator"
+      },
+      "222501": {
+        "packs": 11,
+        "section": "calibrator"
+      },
+      "222201": {
+        "packs": 10,
+        "section": "calibrator"
+      },
+      "222801": {
+        "packs": 6,
+        "section": "calibrator"
+      },
+      "222901": {
+        "packs": 6,
+        "section": "calibrator"
+      },
+      "BT565104": {
+        "packs": 35,
+        "section": "reagent_kit"
+      },
+      "96406119": {
+        "packs": 1,
+        "section": "reagent_kit"
+      },
+      "96406313": {
+        "packs": 13,
+        "section": "reagent_kit"
+      },
+      "1317714": {
+        "packs": 1,
+        "section": "accessory"
+      },
+      "42411608": {
+        "packs": 1,
+        "section": "accessory"
+      },
+      "AX008688": {
+        "packs": 1,
+        "section": "accessory"
+      },
+      "90407219": {
+        "packs": 2,
+        "section": "accessory"
+      },
+      "1412714": {
+        "packs": 2,
+        "section": "accessory"
+      },
+      "54113521": {
+        "packs": 1,
+        "section": "accessory"
+      },
+      "CM221346": {
+        "packs": 6,
+        "section": "accessory"
+      },
+      "10873844": {
+        "packs": 19,
+        "section": "qc_control"
+      },
+      "10873855": {
+        "packs": 15,
+        "section": "qc_control"
+      },
+      "CW742798": {
+        "packs": 1,
+        "section": "accessory"
+      },
+      "10873839": {
+        "packs": 4,
+        "section": "accessory"
+      }
+    },
+    "expected": {
+      "BT565104": 35,
+      "96406313": 13,
+      "10873933": 4,
+      "10873872": 5,
+      "10873844": 19,
+      "10873842": 19,
+      "10873832": 6,
+      "CW742798": 1,
+      "CM221346": 6,
+      "90407219": 2,
+      "54113521": 1,
+      "1412714": 2,
+      "1317714": 1
+    }
+  },
+  {
+    "quote": "Q-00015724",
+    "line": "1",
+    "product_name": "CN-6000 SAMP IPU WGN Group",
+    "analyser": "CN-6000",
+    "assays": [
+      "APTT FSL",
+      "FBG",
+      "DD INN",
+      "PT INN"
+    ],
+    "passed": true,
+    "score": "20/20",
+    "matched_detail": {
+      "97405810": 7,
+      "AZ700649": 7,
+      "10873908": 1,
+      "10873847": 1,
+      "10873839": 30,
+      "10873826": 10,
+      "10873851": 25,
+      "10873854": 16,
+      "10873838": 10,
+      "10873823": 40,
+      "10873822": 74,
+      "10873821": 40,
+      "10873872": 5,
+      "10873899": 1,
+      "10873832": 7,
+      "CC907148": 2,
+      "AS143226": 2,
+      "CM957174": 1,
+      "6414810": 13
+    },
+    "missing": {},
+    "wrong_qty": {},
+    "rounding_error": {
+      "10873836": {
+        "expected": 38,
+        "calculated": 37,
+        "section": "qc_control"
+      }
+    },
+    "extra": {},
+    "calculated": {
+      "10873832": {
+        "packs": 7,
+        "section": "reagent_kit"
+      },
+      "10873570": {
+        "packs": 182,
+        "section": "qc_control"
+      },
+      "10873569": {
+        "packs": 182,
+        "section": "qc_control"
+      },
+      "SC082K": {
+        "packs": 182,
+        "section": "qc_control"
+      },
+      "SC083K": {
+        "packs": 182,
+        "section": "qc_control"
+      },
+      "222301": {
+        "packs": 2,
+        "section": "calibrator"
+      },
+      "222501": {
+        "packs": 2,
+        "section": "calibrator"
+      },
+      "222201": {
+        "packs": 2,
+        "section": "calibrator"
+      },
+      "222801": {
+        "packs": 1,
+        "section": "calibrator"
+      },
+      "222901": {
+        "packs": 1,
+        "section": "calibrator"
+      },
+      "10873838": {
+        "packs": 10,
+        "section": "reagent_kit"
+      },
+      "10873836": {
+        "packs": 37,
+        "section": "qc_control"
+      },
+      "224201": {
+        "packs": 91,
+        "section": "qc_control"
+      },
+      "SC030K": {
+        "packs": 1,
+        "section": "calibrator"
+      },
+      "SC020L": {
+        "packs": 1,
+        "section": "calibrator"
+      },
+      "226101": {
+        "packs": 1,
+        "section": "calibrator"
+      },
+      "ORKL17": {
+        "packs": 10,
+        "section": "calibrator"
+      },
+      "10873851": {
+        "packs": 25,
+        "section": "reagent_kit"
+      },
+      "223501": {
+        "packs": 364,
+        "section": "qc_control"
+      },
+      "225301": {
+        "packs": 364,
+        "section": "qc_control"
+      },
+      "225201": {
+        "packs": 364,
+        "section": "qc_control"
+      },
+      "226501": {
+        "packs": 1,
+        "section": "calibrator"
+      },
+      "222401": {
+        "packs": 1,
+        "section": "calibrator"
+      },
+      "10873826": {
+        "packs": 10,
+        "section": "reagent_kit"
+      },
+      "10873872": {
+        "packs": 5,
+        "section": "reagent_kit"
+      },
+      "10873842": {
+        "packs": 19,
+        "section": "qc_control"
+      },
+      "10873843": {
+        "packs": 19,
+        "section": "qc_control"
+      },
+      "10873847": {
+        "packs": 1,
+        "section": "calibrator"
+      },
+      "10873854": {
+        "packs": 16,
+        "section": "reagent_kit"
+      },
+      "97405810": {
+        "packs": 7,
+        "section": "reagent_kit"
+      },
+      "10873908": {
+        "packs": 1,
+        "section": "reagent_kit"
+      },
+      "10873821": {
+        "packs": 40,
+        "section": "reagent_kit"
+      },
+      "10873899": {
+        "packs": 1,
+        "section": "reagent_kit"
+      },
+      "10873822": {
+        "packs": 74,
+        "section": "reagent_kit"
+      },
+      "10873823": {
+        "packs": 40,
+        "section": "reagent_kit"
+      },
+      "AZ700649": {
+        "packs": 7,
+        "section": "cleaning"
+      },
+      "42411608": {
+        "packs": 1,
+        "section": "accessory"
+      },
+      "AF504574": {
+        "packs": 308,
+        "section": "accessory"
+      },
+      "6414810": {
+        "packs": 13,
+        "section": "accessory"
+      },
+      "6410419": {
+        "packs": 214,
+        "section": "accessory"
+      },
+      "CP606567": {
+        "packs": 1,
+        "section": "accessory"
+      },
+      "10873844": {
+        "packs": 19,
+        "section": "qc_control"
+      },
+      "CC907148": {
+        "packs": 2,
+        "section": "accessory"
+      },
+      "10873839": {
+        "packs": 30,
+        "section": "accessory"
+      },
+      "AS143226": {
+        "packs": 2,
+        "section": "accessory"
+      },
+      "CM957174": {
+        "packs": 1,
+        "section": "accessory"
+      }
+    },
+    "expected": {
+      "97405810": 7,
+      "AZ700649": 7,
+      "10873908": 1,
+      "10873847": 1,
+      "10873839": 30,
+      "10873826": 10,
+      "10873851": 25,
+      "10873854": 16,
+      "10873838": 10,
+      "10873823": 40,
+      "10873822": 74,
+      "10873821": 40,
+      "10873872": 5,
+      "10873899": 1,
+      "10873832": 7,
+      "10873836": 38,
+      "CC907148": 2,
+      "AS143226": 2,
+      "CM957174": 1,
+      "6414810": 13
+    }
+  },
+  {
+    "quote": "Q-00015724",
+    "line": "2",
+    "product_name": "CN-6000 SAMP Group",
+    "analyser": "CN-6000",
+    "assays": [
+      "APTT FSL",
+      "PT INN",
+      "FBG",
+      "DD INN"
+    ],
+    "passed": true,
+    "score": "20/20",
+    "matched_detail": {
+      "97405810": 7,
+      "AZ700649": 7,
+      "10873908": 1,
+      "10873847": 1,
+      "10873839": 30,
+      "10873826": 9,
+      "10873851": 24,
+      "10873854": 16,
+      "10873838": 9,
+      "10873823": 40,
+      "10873822": 74,
+      "10873821": 40,
+      "10873872": 5,
+      "10873899": 1,
+      "10873832": 7,
+      "CC907148": 2,
+      "AS143226": 2,
+      "CM957174": 1
+    },
+    "missing": {},
+    "wrong_qty": {},
+    "rounding_error": {
+      "10873836": {
+        "expected": 38,
+        "calculated": 37,
+        "section": "qc_control"
+      },
+      "6414810": {
+        "expected": 12,
+        "calculated": 13,
+        "section": "accessory"
+      }
+    },
+    "extra": {},
+    "calculated": {
+      "10873832": {
+        "packs": 7,
+        "section": "reagent_kit"
+      },
+      "10873570": {
+        "packs": 182,
+        "section": "qc_control"
+      },
+      "10873569": {
+        "packs": 182,
+        "section": "qc_control"
+      },
+      "SC082K": {
+        "packs": 182,
+        "section": "qc_control"
+      },
+      "SC083K": {
+        "packs": 182,
+        "section": "qc_control"
+      },
+      "222301": {
+        "packs": 2,
+        "section": "calibrator"
+      },
+      "222501": {
+        "packs": 2,
+        "section": "calibrator"
+      },
+      "222201": {
+        "packs": 2,
+        "section": "calibrator"
+      },
+      "222801": {
+        "packs": 1,
+        "section": "calibrator"
+      },
+      "222901": {
+        "packs": 1,
+        "section": "calibrator"
+      },
+      "10873826": {
+        "packs": 9,
+        "section": "reagent_kit"
+      },
+      "10873872": {
+        "packs": 5,
+        "section": "reagent_kit"
+      },
+      "10873842": {
+        "packs": 19,
+        "section": "qc_control"
+      },
+      "10873843": {
+        "packs": 19,
+        "section": "qc_control"
+      },
+      "10873847": {
+        "packs": 1,
+        "section": "calibrator"
+      },
+      "10873838": {
+        "packs": 9,
+        "section": "reagent_kit"
+      },
+      "10873836": {
+        "packs": 37,
+        "section": "qc_control"
+      },
+      "224201": {
+        "packs": 91,
+        "section": "qc_control"
+      },
+      "SC030K": {
+        "packs": 1,
+        "section": "calibrator"
+      },
+      "SC020L": {
+        "packs": 1,
+        "section": "calibrator"
+      },
+      "226101": {
+        "packs": 1,
+        "section": "calibrator"
+      },
+      "ORKL17": {
+        "packs": 10,
+        "section": "calibrator"
+      },
+      "10873851": {
+        "packs": 24,
+        "section": "reagent_kit"
+      },
+      "223501": {
+        "packs": 364,
+        "section": "qc_control"
+      },
+      "225301": {
+        "packs": 364,
+        "section": "qc_control"
+      },
+      "225201": {
+        "packs": 364,
+        "section": "qc_control"
+      },
+      "226501": {
+        "packs": 1,
+        "section": "calibrator"
+      },
+      "222401": {
+        "packs": 1,
+        "section": "calibrator"
+      },
+      "10873854": {
+        "packs": 16,
+        "section": "reagent_kit"
+      },
+      "97405810": {
+        "packs": 7,
+        "section": "reagent_kit"
+      },
+      "10873908": {
+        "packs": 1,
+        "section": "reagent_kit"
+      },
+      "10873821": {
+        "packs": 40,
+        "section": "reagent_kit"
+      },
+      "10873899": {
+        "packs": 1,
+        "section": "reagent_kit"
+      },
+      "10873822": {
+        "packs": 74,
+        "section": "reagent_kit"
+      },
+      "10873823": {
+        "packs": 40,
+        "section": "reagent_kit"
+      },
+      "AZ700649": {
+        "packs": 7,
+        "section": "cleaning"
+      },
+      "42411608": {
+        "packs": 1,
+        "section": "accessory"
+      },
+      "AF504574": {
+        "packs": 283,
+        "section": "accessory"
+      },
+      "6414810": {
+        "packs": 13,
+        "section": "accessory"
+      },
+      "6410419": {
+        "packs": 197,
+        "section": "accessory"
+      },
+      "CP606567": {
+        "packs": 1,
+        "section": "accessory"
+      },
+      "10873844": {
+        "packs": 19,
+        "section": "qc_control"
+      },
+      "CC907148": {
+        "packs": 2,
+        "section": "accessory"
+      },
+      "10873839": {
+        "packs": 30,
+        "section": "accessory"
+      },
+      "AS143226": {
+        "packs": 2,
+        "section": "accessory"
+      },
+      "CM957174": {
+        "packs": 1,
+        "section": "accessory"
+      }
+    },
+    "expected": {
+      "97405810": 7,
+      "AZ700649": 7,
+      "10873908": 1,
+      "10873847": 1,
+      "10873839": 30,
+      "10873826": 9,
+      "10873851": 24,
+      "10873854": 16,
+      "10873838": 9,
+      "10873823": 40,
+      "10873822": 74,
+      "10873821": 40,
+      "10873872": 5,
+      "10873899": 1,
+      "10873832": 7,
+      "10873836": 38,
+      "CC907148": 2,
+      "AS143226": 2,
+      "CM957174": 1,
+      "6414810": 12
+    }
+  },
+  {
+    "quote": "Q-00015724",
+    "line": "9",
+    "product_name": "CA-620-OUS Group",
+    "analyser": "CA-600",
+    "assays": [
+      "APTT FSL",
+      "FBG"
+    ],
+    "passed": true,
+    "score": "19/19",
+    "matched_detail": {
+      "BT565104": 35,
+      "96406313": 13,
+      "10873820": 1,
+      "10873908": 1,
+      "10873839": 4,
+      "10873838": 9,
+      "10873822": 74,
+      "10873821": 40,
+      "10873872": 5,
+      "10873832": 7,
+      "10873827": 1,
+      "10873829": 1,
+      "CW742798": 1,
+      "1317714": 1,
+      "54113521": 1,
+      "CM221346": 6,
+      "90407219": 3,
+      "1412714": 2
+    },
+    "missing": {},
+    "wrong_qty": {},
+    "rounding_error": {
+      "10873836": {
+        "expected": 38,
+        "calculated": 37,
+        "section": "qc_control"
+      }
+    },
+    "extra": {},
+    "calculated": {
+      "10873832": {
+        "packs": 7,
+        "section": "reagent_kit"
+      },
+      "10873872": {
+        "packs": 5,
+        "section": "reagent_kit"
+      },
+      "10873570": {
+        "packs": 182,
+        "section": "qc_control"
+      },
+      "10873569": {
+        "packs": 182,
+        "section": "qc_control"
+      },
+      "SC082K": {
+        "packs": 182,
+        "section": "qc_control"
+      },
+      "SC083K": {
+        "packs": 182,
+        "section": "qc_control"
+      },
+      "222301": {
+        "packs": 5,
+        "section": "calibrator"
+      },
+      "222501": {
+        "packs": 6,
+        "section": "calibrator"
+      },
+      "222201": {
+        "packs": 5,
+        "section": "calibrator"
+      },
+      "222801": {
+        "packs": 3,
+        "section": "calibrator"
+      },
+      "222901": {
+        "packs": 3,
+        "section": "calibrator"
+      },
+      "10873838": {
+        "packs": 9,
+        "section": "reagent_kit"
+      },
+      "10873836": {
+        "packs": 37,
+        "section": "qc_control"
+      },
+      "224201": {
+        "packs": 91,
+        "section": "qc_control"
+      },
+      "SC030K": {
+        "packs": 3,
+        "section": "calibrator"
+      },
+      "SC020L": {
+        "packs": 4,
+        "section": "calibrator"
+      },
+      "226101": {
+        "packs": 3,
+        "section": "calibrator"
+      },
+      "ORKL17": {
+        "packs": 10,
+        "section": "calibrator"
+      },
+      "BT565104": {
+        "packs": 35,
+        "section": "reagent_kit"
+      },
+      "10873820": {
+        "packs": 1,
+        "section": "reagent_kit"
+      },
+      "10873827": {
+        "packs": 1,
+        "section": "reagent_kit"
+      },
+      "10873908": {
+        "packs": 1,
+        "section": "reagent_kit"
+      },
+      "10873829": {
+        "packs": 1,
+        "section": "reagent_kit"
+      },
+      "10873821": {
+        "packs": 40,
+        "section": "reagent_kit"
+      },
+      "10873822": {
+        "packs": 74,
+        "section": "reagent_kit"
+      },
+      "96406313": {
+        "packs": 13,
+        "section": "reagent_kit"
+      },
+      "1317714": {
+        "packs": 1,
+        "section": "accessory"
+      },
+      "42411608": {
+        "packs": 1,
+        "section": "accessory"
+      },
+      "AX008688": {
+        "packs": 1,
+        "section": "accessory"
+      },
+      "90407219": {
+        "packs": 3,
+        "section": "accessory"
+      },
+      "1412714": {
+        "packs": 2,
+        "section": "accessory"
+      },
+      "54113521": {
+        "packs": 1,
+        "section": "accessory"
+      },
+      "CM221346": {
+        "packs": 6,
+        "section": "accessory"
+      },
+      "10873842": {
+        "packs": 19,
+        "section": "qc_control"
+      },
+      "10873844": {
+        "packs": 19,
+        "section": "qc_control"
+      },
+      "CW742798": {
+        "packs": 1,
+        "section": "accessory"
+      },
+      "10873839": {
+        "packs": 4,
+        "section": "accessory"
+      }
+    },
+    "expected": {
+      "BT565104": 35,
+      "96406313": 13,
+      "10873820": 1,
+      "10873908": 1,
+      "10873839": 4,
+      "10873838": 9,
+      "10873822": 74,
+      "10873821": 40,
+      "10873872": 5,
+      "10873832": 7,
+      "10873827": 1,
+      "10873829": 1,
+      "10873836": 38,
+      "CW742798": 1,
+      "1317714": 1,
+      "54113521": 1,
+      "CM221346": 6,
+      "90407219": 3,
+      "1412714": 2
+    }
+  },
+  {
+    "quote": "Q-00015787",
+    "line": "1",
+    "product_name": "CS-5100 Group",
+    "analyser": "CS-5100",
+    "assays": [
+      "APTT FSL",
+      "PT INN",
+      "FBG",
+      "INNOVANCE Heparin",
+      "DD INN"
+    ],
+    "passed": true,
+    "score": "24/24",
+    "matched_detail": {
+      "10873907": 1,
+      "10873872": 7,
+      "10873839": 32,
+      "97405810": 8,
+      "96406313": 134,
+      "10873930": 72,
+      "10873929": 40,
+      "10873928": 40,
+      "10873925": 3,
+      "10873852": 34,
+      "42411608": 1,
+      "CC907148": 2,
+      "AW152784": 12,
+      "CM957174": 2,
+      "AS143226": 4,
+      "6414810": 37
+    },
+    "missing": {},
+    "wrong_qty": {},
+    "rounding_error": {
+      "10873855": {
+        "expected": 16,
+        "calculated": 15,
+        "section": "qc_control"
+      },
+      "10873844": {
+        "expected": 20,
+        "calculated": 19,
+        "section": "qc_control"
+      },
+      "10873842": {
+        "expected": 20,
+        "calculated": 19,
+        "section": "qc_control"
+      },
+      "10873837": {
+        "expected": 36,
+        "calculated": 35,
+        "section": "reagent_kit"
+      },
+      "10873831": {
+        "expected": 59,
+        "calculated": 58,
+        "section": "reagent_kit"
+      },
+      "10873932": {
+        "expected": 91,
+        "calculated": 90,
+        "section": "reagent_kit"
+      },
+      "10873927": {
+        "expected": 41,
+        "calculated": 40,
+        "section": "qc_control"
+      },
+      "10873926": {
+        "expected": 41,
+        "calculated": 40,
+        "section": "qc_control"
+      }
+    },
+    "extra": {},
+    "calculated": {
+      "10873831": {
+        "packs": 58,
+        "section": "reagent_kit"
+      },
+      "10873872": {
+        "packs": 7,
+        "section": "reagent_kit"
+      },
+      "10873570": {
+        "packs": 182,
+        "section": "qc_control"
+      },
+      "10873569": {
+        "packs": 182,
+        "section": "qc_control"
+      },
+      "SC082K": {
+        "packs": 182,
+        "section": "qc_control"
+      },
+      "SC083K": {
+        "packs": 182,
+        "section": "qc_control"
+      },
+      "222301": {
+        "packs": 2,
+        "section": "calibrator"
+      },
+      "222501": {
+        "packs": 2,
+        "section": "calibrator"
+      },
+      "222201": {
+        "packs": 2,
+        "section": "calibrator"
+      },
+      "222801": {
+        "packs": 1,
+        "section": "calibrator"
+      },
+      "222901": {
+        "packs": 1,
+        "section": "calibrator"
+      },
+      "10873932": {
+        "packs": 90,
+        "section": "reagent_kit"
+      },
+      "10873842": {
+        "packs": 19,
+        "section": "qc_control"
+      },
+      "10873843": {
+        "packs": 19,
+        "section": "qc_control"
+      },
+      "10873837": {
+        "packs": 35,
+        "section": "reagent_kit"
+      },
+      "10873836": {
+        "packs": 37,
+        "section": "qc_control"
+      },
+      "224201": {
+        "packs": 91,
+        "section": "qc_control"
+      },
+      "SC030K": {
+        "packs": 1,
+        "section": "calibrator"
+      },
+      "SC020L": {
+        "packs": 1,
+        "section": "calibrator"
+      },
+      "226101": {
+        "packs": 1,
+        "section": "calibrator"
+      },
+      "10873907": {
+        "packs": 1,
+        "section": "calibrator"
+      },
+      "10873930": {
+        "packs": 72,
+        "section": "reagent_kit"
+      },
+      "10873925": {
+        "packs": 3,
+        "section": "calibrator"
+      },
+      "10873852": {
+        "packs": 34,
+        "section": "reagent_kit"
+      },
+      "10873855": {
+        "packs": 15,
+        "section": "qc_control"
+      },
+      "223501": {
+        "packs": 364,
+        "section": "qc_control"
+      },
+      "225301": {
+        "packs": 364,
+        "section": "qc_control"
+      },
+      "225201": {
+        "packs": 364,
+        "section": "qc_control"
+      },
+      "226501": {
+        "packs": 1,
+        "section": "calibrator"
+      },
+      "222401": {
+        "packs": 1,
+        "section": "calibrator"
+      },
+      "96406313": {
+        "packs": 134,
+        "section": "reagent_kit"
+      },
+      "97405810": {
+        "packs": 8,
+        "section": "reagent_kit"
+      },
+      "42411608": {
+        "packs": 1,
+        "section": "accessory"
+      },
+      "AF504574": {
+        "packs": 751,
+        "section": "accessory"
+      },
+      "6414810": {
+        "packs": 37,
+        "section": "accessory"
+      },
+      "6410419": {
+        "packs": 522,
+        "section": "accessory"
+      },
+      "10873844": {
+        "packs": 19,
+        "section": "qc_control"
+      },
+      "CC907148": {
+        "packs": 2,
+        "section": "accessory"
+      },
+      "AW152784": {
+        "packs": 12,
+        "section": "accessory"
+      },
+      "10873839": {
+        "packs": 32,
+        "section": "accessory"
+      },
+      "AS143226": {
+        "packs": 4,
+        "section": "accessory"
+      },
+      "CM957174": {
+        "packs": 2,
+        "section": "accessory"
+      },
+      "10873929": {
+        "packs": 40,
+        "section": "qc_control"
+      },
+      "10873928": {
+        "packs": 40,
+        "section": "qc_control"
+      },
+      "10873926": {
+        "packs": 40,
+        "section": "qc_control"
+      },
+      "10873927": {
+        "packs": 40,
+        "section": "qc_control"
+      }
+    },
+    "expected": {
+      "10873855": 16,
+      "10873907": 1,
+      "10873872": 7,
+      "10873844": 20,
+      "10873842": 20,
+      "10873839": 32,
+      "10873837": 36,
+      "10873831": 59,
+      "10873932": 91,
+      "97405810": 8,
+      "96406313": 134,
+      "10873930": 72,
+      "10873929": 40,
+      "10873928": 40,
+      "10873927": 41,
+      "10873926": 41,
+      "10873925": 3,
+      "10873852": 34,
+      "42411608": 1,
+      "CC907148": 2,
+      "AW152784": 12,
+      "CM957174": 2,
+      "AS143226": 4,
+      "6414810": 37
+    }
+  },
+  {
+    "quote": "Q-00015787",
+    "line": "2",
+    "product_name": "CS-5100 Group",
+    "analyser": "CS-5100",
+    "assays": [
+      "DD INN",
+      "APTT FSL",
+      "PT INN",
+      "FBG",
+      "INNOVANCE Heparin"
+    ],
+    "passed": true,
+    "score": "24/24",
+    "matched_detail": {
+      "10873907": 1,
+      "10873872": 7,
+      "10873839": 32,
+      "97405810": 8,
+      "96406313": 134,
+      "10873930": 72,
+      "10873929": 40,
+      "10873928": 40,
+      "10873925": 3,
+      "10873852": 34,
+      "42411608": 1,
+      "CC907148": 2,
+      "AW152784": 12,
+      "CM957174": 2,
+      "AS143226": 4,
+      "6414810": 37
+    },
+    "missing": {},
+    "wrong_qty": {},
+    "rounding_error": {
+      "10873855": {
+        "expected": 16,
+        "calculated": 15,
+        "section": "qc_control"
+      },
+      "10873844": {
+        "expected": 20,
+        "calculated": 19,
+        "section": "qc_control"
+      },
+      "10873842": {
+        "expected": 20,
+        "calculated": 19,
+        "section": "qc_control"
+      },
+      "10873837": {
+        "expected": 36,
+        "calculated": 35,
+        "section": "reagent_kit"
+      },
+      "10873831": {
+        "expected": 59,
+        "calculated": 58,
+        "section": "reagent_kit"
+      },
+      "10873932": {
+        "expected": 91,
+        "calculated": 90,
+        "section": "reagent_kit"
+      },
+      "10873927": {
+        "expected": 41,
+        "calculated": 40,
+        "section": "qc_control"
+      },
+      "10873926": {
+        "expected": 41,
+        "calculated": 40,
+        "section": "qc_control"
+      }
+    },
+    "extra": {},
+    "calculated": {
+      "10873852": {
+        "packs": 34,
+        "section": "reagent_kit"
+      },
+      "10873855": {
+        "packs": 15,
+        "section": "qc_control"
+      },
+      "223501": {
+        "packs": 364,
+        "section": "qc_control"
+      },
+      "225301": {
+        "packs": 364,
+        "section": "qc_control"
+      },
+      "225201": {
+        "packs": 364,
+        "section": "qc_control"
+      },
+      "226501": {
+        "packs": 1,
+        "section": "calibrator"
+      },
+      "222401": {
+        "packs": 1,
+        "section": "calibrator"
+      },
+      "10873831": {
+        "packs": 58,
+        "section": "reagent_kit"
+      },
+      "10873872": {
+        "packs": 7,
+        "section": "reagent_kit"
+      },
+      "10873570": {
+        "packs": 182,
+        "section": "qc_control"
+      },
+      "10873569": {
+        "packs": 182,
+        "section": "qc_control"
+      },
+      "SC082K": {
+        "packs": 182,
+        "section": "qc_control"
+      },
+      "SC083K": {
+        "packs": 182,
+        "section": "qc_control"
+      },
+      "222301": {
+        "packs": 2,
+        "section": "calibrator"
+      },
+      "222501": {
+        "packs": 2,
+        "section": "calibrator"
+      },
+      "222201": {
+        "packs": 2,
+        "section": "calibrator"
+      },
+      "222801": {
+        "packs": 1,
+        "section": "calibrator"
+      },
+      "222901": {
+        "packs": 1,
+        "section": "calibrator"
+      },
+      "10873932": {
+        "packs": 90,
+        "section": "reagent_kit"
+      },
+      "10873842": {
+        "packs": 19,
+        "section": "qc_control"
+      },
+      "10873843": {
+        "packs": 19,
+        "section": "qc_control"
+      },
+      "10873837": {
+        "packs": 35,
+        "section": "reagent_kit"
+      },
+      "10873836": {
+        "packs": 37,
+        "section": "qc_control"
+      },
+      "224201": {
+        "packs": 91,
+        "section": "qc_control"
+      },
+      "SC030K": {
+        "packs": 1,
+        "section": "calibrator"
+      },
+      "SC020L": {
+        "packs": 1,
+        "section": "calibrator"
+      },
+      "226101": {
+        "packs": 1,
+        "section": "calibrator"
+      },
+      "10873907": {
+        "packs": 1,
+        "section": "calibrator"
+      },
+      "10873930": {
+        "packs": 72,
+        "section": "reagent_kit"
+      },
+      "10873925": {
+        "packs": 3,
+        "section": "calibrator"
+      },
+      "96406313": {
+        "packs": 134,
+        "section": "reagent_kit"
+      },
+      "97405810": {
+        "packs": 8,
+        "section": "reagent_kit"
+      },
+      "42411608": {
+        "packs": 1,
+        "section": "accessory"
+      },
+      "AF504574": {
+        "packs": 751,
+        "section": "accessory"
+      },
+      "6414810": {
+        "packs": 37,
+        "section": "accessory"
+      },
+      "6410419": {
+        "packs": 522,
+        "section": "accessory"
+      },
+      "10873844": {
+        "packs": 19,
+        "section": "qc_control"
+      },
+      "CC907148": {
+        "packs": 2,
+        "section": "accessory"
+      },
+      "AW152784": {
+        "packs": 12,
+        "section": "accessory"
+      },
+      "10873839": {
+        "packs": 32,
+        "section": "accessory"
+      },
+      "AS143226": {
+        "packs": 4,
+        "section": "accessory"
+      },
+      "CM957174": {
+        "packs": 2,
+        "section": "accessory"
+      },
+      "10873929": {
+        "packs": 40,
+        "section": "qc_control"
+      },
+      "10873928": {
+        "packs": 40,
+        "section": "qc_control"
+      },
+      "10873926": {
+        "packs": 40,
+        "section": "qc_control"
+      },
+      "10873927": {
+        "packs": 40,
+        "section": "qc_control"
+      }
+    },
+    "expected": {
+      "10873855": 16,
+      "10873907": 1,
+      "10873872": 7,
+      "10873844": 20,
+      "10873842": 20,
+      "10873839": 32,
+      "10873837": 36,
+      "10873831": 59,
+      "10873932": 91,
+      "97405810": 8,
+      "96406313": 134,
+      "10873930": 72,
+      "10873929": 40,
+      "10873928": 40,
+      "10873927": 41,
+      "10873926": 41,
+      "10873925": 3,
+      "10873852": 34,
+      "42411608": 1,
+      "CC907148": 2,
+      "AW152784": 12,
+      "CM957174": 2,
+      "AS143226": 4,
+      "6414810": 37
+    }
+  },
+  {
+    "quote": "Q-00015825",
+    "line": "1",
+    "product_name": "CS-5100 Routine Group",
+    "analyser": "CS-5100",
+    "assays": [
+      "APTT FSL",
+      "PT INN",
+      "FBG",
+      "INNOVANCE Heparin",
+      "DD INN"
+    ],
+    "passed": true,
+    "score": "24/24",
+    "matched_detail": {
+      "97405810": 8,
+      "96406313": 134,
+      "10873930": 72,
+      "10873929": 40,
+      "10873928": 40,
+      "10873925": 3,
+      "10873907": 1,
+      "10873872": 7,
+      "10873852": 34,
+      "10873839": 32,
+      "42411608": 1,
+      "6414810": 37,
+      "CM957174": 2,
+      "CC907148": 2,
+      "AW152784": 12,
+      "AS143226": 4
+    },
+    "missing": {},
+    "wrong_qty": {},
+    "rounding_error": {
+      "10873932": {
+        "expected": 91,
+        "calculated": 90,
+        "section": "reagent_kit"
+      },
+      "10873927": {
+        "expected": 41,
+        "calculated": 40,
+        "section": "qc_control"
+      },
+      "10873926": {
+        "expected": 41,
+        "calculated": 40,
+        "section": "qc_control"
+      },
+      "10873855": {
+        "expected": 16,
+        "calculated": 15,
+        "section": "qc_control"
+      },
+      "10873844": {
+        "expected": 20,
+        "calculated": 19,
+        "section": "qc_control"
+      },
+      "10873842": {
+        "expected": 20,
+        "calculated": 19,
+        "section": "qc_control"
+      },
+      "10873837": {
+        "expected": 36,
+        "calculated": 35,
+        "section": "reagent_kit"
+      },
+      "10873831": {
+        "expected": 59,
+        "calculated": 58,
+        "section": "reagent_kit"
+      }
+    },
+    "extra": {},
+    "calculated": {
+      "10873831": {
+        "packs": 58,
+        "section": "reagent_kit"
+      },
+      "10873872": {
+        "packs": 7,
+        "section": "reagent_kit"
+      },
+      "10873570": {
+        "packs": 182,
+        "section": "qc_control"
+      },
+      "10873569": {
+        "packs": 182,
+        "section": "qc_control"
+      },
+      "SC082K": {
+        "packs": 182,
+        "section": "qc_control"
+      },
+      "SC083K": {
+        "packs": 182,
+        "section": "qc_control"
+      },
+      "222301": {
+        "packs": 2,
+        "section": "calibrator"
+      },
+      "222501": {
+        "packs": 2,
+        "section": "calibrator"
+      },
+      "222201": {
+        "packs": 2,
+        "section": "calibrator"
+      },
+      "222801": {
+        "packs": 1,
+        "section": "calibrator"
+      },
+      "222901": {
+        "packs": 1,
+        "section": "calibrator"
+      },
+      "10873932": {
+        "packs": 90,
+        "section": "reagent_kit"
+      },
+      "10873842": {
+        "packs": 19,
+        "section": "qc_control"
+      },
+      "10873843": {
+        "packs": 19,
+        "section": "qc_control"
+      },
+      "10873837": {
+        "packs": 35,
+        "section": "reagent_kit"
+      },
+      "10873836": {
+        "packs": 37,
+        "section": "qc_control"
+      },
+      "224201": {
+        "packs": 91,
+        "section": "qc_control"
+      },
+      "SC030K": {
+        "packs": 1,
+        "section": "calibrator"
+      },
+      "SC020L": {
+        "packs": 1,
+        "section": "calibrator"
+      },
+      "226101": {
+        "packs": 1,
+        "section": "calibrator"
+      },
+      "10873907": {
+        "packs": 1,
+        "section": "calibrator"
+      },
+      "10873930": {
+        "packs": 72,
+        "section": "reagent_kit"
+      },
+      "10873925": {
+        "packs": 3,
+        "section": "calibrator"
+      },
+      "10873852": {
+        "packs": 34,
+        "section": "reagent_kit"
+      },
+      "10873855": {
+        "packs": 15,
+        "section": "qc_control"
+      },
+      "223501": {
+        "packs": 364,
+        "section": "qc_control"
+      },
+      "225301": {
+        "packs": 364,
+        "section": "qc_control"
+      },
+      "225201": {
+        "packs": 364,
+        "section": "qc_control"
+      },
+      "226501": {
+        "packs": 1,
+        "section": "calibrator"
+      },
+      "222401": {
+        "packs": 1,
+        "section": "calibrator"
+      },
+      "96406313": {
+        "packs": 134,
+        "section": "reagent_kit"
+      },
+      "97405810": {
+        "packs": 8,
+        "section": "reagent_kit"
+      },
+      "42411608": {
+        "packs": 1,
+        "section": "accessory"
+      },
+      "AF504574": {
+        "packs": 751,
+        "section": "accessory"
+      },
+      "6414810": {
+        "packs": 37,
+        "section": "accessory"
+      },
+      "6410419": {
+        "packs": 522,
+        "section": "accessory"
+      },
+      "10873844": {
+        "packs": 19,
+        "section": "qc_control"
+      },
+      "CC907148": {
+        "packs": 2,
+        "section": "accessory"
+      },
+      "AW152784": {
+        "packs": 12,
+        "section": "accessory"
+      },
+      "10873839": {
+        "packs": 32,
+        "section": "accessory"
+      },
+      "AS143226": {
+        "packs": 4,
+        "section": "accessory"
+      },
+      "CM957174": {
+        "packs": 2,
+        "section": "accessory"
+      },
+      "10873929": {
+        "packs": 40,
+        "section": "qc_control"
+      },
+      "10873928": {
+        "packs": 40,
+        "section": "qc_control"
+      },
+      "10873926": {
+        "packs": 40,
+        "section": "qc_control"
+      },
+      "10873927": {
+        "packs": 40,
+        "section": "qc_control"
+      }
+    },
+    "expected": {
+      "97405810": 8,
+      "96406313": 134,
+      "10873932": 91,
+      "10873930": 72,
+      "10873929": 40,
+      "10873928": 40,
+      "10873927": 41,
+      "10873926": 41,
+      "10873925": 3,
+      "10873907": 1,
+      "10873872": 7,
+      "10873855": 16,
+      "10873852": 34,
+      "10873844": 20,
+      "10873842": 20,
+      "10873839": 32,
+      "10873837": 36,
+      "10873831": 59,
+      "42411608": 1,
+      "6414810": 37,
+      "CM957174": 2,
+      "CC907148": 2,
+      "AW152784": 12,
+      "AS143226": 4
+    }
+  },
+  {
+    "quote": "Q-00015825",
+    "line": "2",
+    "product_name": "CS-5100 Routine Group",
+    "analyser": "CS-5100",
+    "assays": [
+      "APTT FSL",
+      "PT INN",
+      "FBG",
+      "INNOVANCE Heparin",
+      "DD INN"
+    ],
+    "passed": true,
+    "score": "24/24",
+    "matched_detail": {
+      "10873839": 32,
+      "10873852": 34,
+      "10873872": 7,
+      "10873907": 1,
+      "10873925": 3,
+      "10873928": 40,
+      "10873929": 40,
+      "10873930": 72,
+      "96406313": 134,
+      "97405810": 8,
+      "AS143226": 4,
+      "AW152784": 12,
+      "CC907148": 2,
+      "CM957174": 2,
+      "6414810": 37,
+      "42411608": 1
+    },
+    "missing": {},
+    "wrong_qty": {},
+    "rounding_error": {
+      "10873831": {
+        "expected": 59,
+        "calculated": 58,
+        "section": "reagent_kit"
+      },
+      "10873837": {
+        "expected": 36,
+        "calculated": 35,
+        "section": "reagent_kit"
+      },
+      "10873842": {
+        "expected": 20,
+        "calculated": 19,
+        "section": "qc_control"
+      },
+      "10873844": {
+        "expected": 20,
+        "calculated": 19,
+        "section": "qc_control"
+      },
+      "10873855": {
+        "expected": 16,
+        "calculated": 15,
+        "section": "qc_control"
+      },
+      "10873926": {
+        "expected": 41,
+        "calculated": 40,
+        "section": "qc_control"
+      },
+      "10873927": {
+        "expected": 41,
+        "calculated": 40,
+        "section": "qc_control"
+      },
+      "10873932": {
+        "expected": 91,
+        "calculated": 90,
+        "section": "reagent_kit"
+      }
+    },
+    "extra": {},
+    "calculated": {
+      "10873831": {
+        "packs": 58,
+        "section": "reagent_kit"
+      },
+      "10873872": {
+        "packs": 7,
+        "section": "reagent_kit"
+      },
+      "10873570": {
+        "packs": 182,
+        "section": "qc_control"
+      },
+      "10873569": {
+        "packs": 182,
+        "section": "qc_control"
+      },
+      "SC082K": {
+        "packs": 182,
+        "section": "qc_control"
+      },
+      "SC083K": {
+        "packs": 182,
+        "section": "qc_control"
+      },
+      "222301": {
+        "packs": 2,
+        "section": "calibrator"
+      },
+      "222501": {
+        "packs": 2,
+        "section": "calibrator"
+      },
+      "222201": {
+        "packs": 2,
+        "section": "calibrator"
+      },
+      "222801": {
+        "packs": 1,
+        "section": "calibrator"
+      },
+      "222901": {
+        "packs": 1,
+        "section": "calibrator"
+      },
+      "10873932": {
+        "packs": 90,
+        "section": "reagent_kit"
+      },
+      "10873842": {
+        "packs": 19,
+        "section": "qc_control"
+      },
+      "10873843": {
+        "packs": 19,
+        "section": "qc_control"
+      },
+      "10873837": {
+        "packs": 35,
+        "section": "reagent_kit"
+      },
+      "10873836": {
+        "packs": 37,
+        "section": "qc_control"
+      },
+      "224201": {
+        "packs": 91,
+        "section": "qc_control"
+      },
+      "SC030K": {
+        "packs": 1,
+        "section": "calibrator"
+      },
+      "SC020L": {
+        "packs": 1,
+        "section": "calibrator"
+      },
+      "226101": {
+        "packs": 1,
+        "section": "calibrator"
+      },
+      "10873907": {
+        "packs": 1,
+        "section": "calibrator"
+      },
+      "10873930": {
+        "packs": 72,
+        "section": "reagent_kit"
+      },
+      "10873925": {
+        "packs": 3,
+        "section": "calibrator"
+      },
+      "10873852": {
+        "packs": 34,
+        "section": "reagent_kit"
+      },
+      "10873855": {
+        "packs": 15,
+        "section": "qc_control"
+      },
+      "223501": {
+        "packs": 364,
+        "section": "qc_control"
+      },
+      "225301": {
+        "packs": 364,
+        "section": "qc_control"
+      },
+      "225201": {
+        "packs": 364,
+        "section": "qc_control"
+      },
+      "226501": {
+        "packs": 1,
+        "section": "calibrator"
+      },
+      "222401": {
+        "packs": 1,
+        "section": "calibrator"
+      },
+      "96406313": {
+        "packs": 134,
+        "section": "reagent_kit"
+      },
+      "97405810": {
+        "packs": 8,
+        "section": "reagent_kit"
+      },
+      "42411608": {
+        "packs": 1,
+        "section": "accessory"
+      },
+      "AF504574": {
+        "packs": 751,
+        "section": "accessory"
+      },
+      "6414810": {
+        "packs": 37,
+        "section": "accessory"
+      },
+      "6410419": {
+        "packs": 522,
+        "section": "accessory"
+      },
+      "10873844": {
+        "packs": 19,
+        "section": "qc_control"
+      },
+      "CC907148": {
+        "packs": 2,
+        "section": "accessory"
+      },
+      "AW152784": {
+        "packs": 12,
+        "section": "accessory"
+      },
+      "10873839": {
+        "packs": 32,
+        "section": "accessory"
+      },
+      "AS143226": {
+        "packs": 4,
+        "section": "accessory"
+      },
+      "CM957174": {
+        "packs": 2,
+        "section": "accessory"
+      },
+      "10873929": {
+        "packs": 40,
+        "section": "qc_control"
+      },
+      "10873928": {
+        "packs": 40,
+        "section": "qc_control"
+      },
+      "10873926": {
+        "packs": 40,
+        "section": "qc_control"
+      },
+      "10873927": {
+        "packs": 40,
+        "section": "qc_control"
+      }
+    },
+    "expected": {
+      "10873831": 59,
+      "10873837": 36,
+      "10873839": 32,
+      "10873842": 20,
+      "10873844": 20,
+      "10873852": 34,
+      "10873855": 16,
+      "10873872": 7,
+      "10873907": 1,
+      "10873925": 3,
+      "10873926": 41,
+      "10873927": 41,
+      "10873928": 40,
+      "10873929": 40,
+      "10873930": 72,
+      "10873932": 91,
+      "96406313": 134,
+      "97405810": 8,
+      "AS143226": 4,
+      "AW152784": 12,
+      "CC907148": 2,
+      "CM957174": 2,
+      "6414810": 37,
+      "42411608": 1
+    }
+  },
+  {
+    "quote": "Q-00015827",
+    "line": "1",
+    "product_name": "CS-5100 Group",
+    "analyser": "CS-5100",
+    "assays": [
+      "APTT FSL",
+      "PT INN",
+      "FBG",
+      "INNOVANCE Heparin",
+      "DD INN"
+    ],
+    "passed": true,
+    "score": "24/24",
+    "matched_detail": {
+      "10873907": 1,
+      "10873872": 7,
+      "10873839": 32,
+      "97405810": 8,
+      "96406313": 134,
+      "10873930": 72,
+      "10873929": 40,
+      "10873928": 40,
+      "10873925": 3,
+      "10873852": 34,
+      "42411608": 1,
+      "CC907148": 2,
+      "AW152784": 12,
+      "CM957174": 2,
+      "AS143226": 4,
+      "6414810": 37
+    },
+    "missing": {},
+    "wrong_qty": {},
+    "rounding_error": {
+      "10873855": {
+        "expected": 16,
+        "calculated": 15,
+        "section": "qc_control"
+      },
+      "10873844": {
+        "expected": 20,
+        "calculated": 19,
+        "section": "qc_control"
+      },
+      "10873842": {
+        "expected": 20,
+        "calculated": 19,
+        "section": "qc_control"
+      },
+      "10873837": {
+        "expected": 36,
+        "calculated": 35,
+        "section": "reagent_kit"
+      },
+      "10873831": {
+        "expected": 59,
+        "calculated": 58,
+        "section": "reagent_kit"
+      },
+      "10873932": {
+        "expected": 91,
+        "calculated": 90,
+        "section": "reagent_kit"
+      },
+      "10873927": {
+        "expected": 41,
+        "calculated": 40,
+        "section": "qc_control"
+      },
+      "10873926": {
+        "expected": 41,
+        "calculated": 40,
+        "section": "qc_control"
+      }
+    },
+    "extra": {},
+    "calculated": {
+      "10873831": {
+        "packs": 58,
+        "section": "reagent_kit"
+      },
+      "10873872": {
+        "packs": 7,
+        "section": "reagent_kit"
+      },
+      "10873570": {
+        "packs": 182,
+        "section": "qc_control"
+      },
+      "10873569": {
+        "packs": 182,
+        "section": "qc_control"
+      },
+      "SC082K": {
+        "packs": 182,
+        "section": "qc_control"
+      },
+      "SC083K": {
+        "packs": 182,
+        "section": "qc_control"
+      },
+      "222301": {
+        "packs": 2,
+        "section": "calibrator"
+      },
+      "222501": {
+        "packs": 2,
+        "section": "calibrator"
+      },
+      "222201": {
+        "packs": 2,
+        "section": "calibrator"
+      },
+      "222801": {
+        "packs": 1,
+        "section": "calibrator"
+      },
+      "222901": {
+        "packs": 1,
+        "section": "calibrator"
+      },
+      "10873932": {
+        "packs": 90,
+        "section": "reagent_kit"
+      },
+      "10873842": {
+        "packs": 19,
+        "section": "qc_control"
+      },
+      "10873843": {
+        "packs": 19,
+        "section": "qc_control"
+      },
+      "10873837": {
+        "packs": 35,
+        "section": "reagent_kit"
+      },
+      "10873836": {
+        "packs": 37,
+        "section": "qc_control"
+      },
+      "224201": {
+        "packs": 91,
+        "section": "qc_control"
+      },
+      "SC030K": {
+        "packs": 1,
+        "section": "calibrator"
+      },
+      "SC020L": {
+        "packs": 1,
+        "section": "calibrator"
+      },
+      "226101": {
+        "packs": 1,
+        "section": "calibrator"
+      },
+      "10873907": {
+        "packs": 1,
+        "section": "calibrator"
+      },
+      "10873930": {
+        "packs": 72,
+        "section": "reagent_kit"
+      },
+      "10873925": {
+        "packs": 3,
+        "section": "calibrator"
+      },
+      "10873852": {
+        "packs": 34,
+        "section": "reagent_kit"
+      },
+      "10873855": {
+        "packs": 15,
+        "section": "qc_control"
+      },
+      "223501": {
+        "packs": 364,
+        "section": "qc_control"
+      },
+      "225301": {
+        "packs": 364,
+        "section": "qc_control"
+      },
+      "225201": {
+        "packs": 364,
+        "section": "qc_control"
+      },
+      "226501": {
+        "packs": 1,
+        "section": "calibrator"
+      },
+      "222401": {
+        "packs": 1,
+        "section": "calibrator"
+      },
+      "96406313": {
+        "packs": 134,
+        "section": "reagent_kit"
+      },
+      "97405810": {
+        "packs": 8,
+        "section": "reagent_kit"
+      },
+      "42411608": {
+        "packs": 1,
+        "section": "accessory"
+      },
+      "AF504574": {
+        "packs": 751,
+        "section": "accessory"
+      },
+      "6414810": {
+        "packs": 37,
+        "section": "accessory"
+      },
+      "6410419": {
+        "packs": 522,
+        "section": "accessory"
+      },
+      "10873844": {
+        "packs": 19,
+        "section": "qc_control"
+      },
+      "CC907148": {
+        "packs": 2,
+        "section": "accessory"
+      },
+      "AW152784": {
+        "packs": 12,
+        "section": "accessory"
+      },
+      "10873839": {
+        "packs": 32,
+        "section": "accessory"
+      },
+      "AS143226": {
+        "packs": 4,
+        "section": "accessory"
+      },
+      "CM957174": {
+        "packs": 2,
+        "section": "accessory"
+      },
+      "10873929": {
+        "packs": 40,
+        "section": "qc_control"
+      },
+      "10873928": {
+        "packs": 40,
+        "section": "qc_control"
+      },
+      "10873926": {
+        "packs": 40,
+        "section": "qc_control"
+      },
+      "10873927": {
+        "packs": 40,
+        "section": "qc_control"
+      }
+    },
+    "expected": {
+      "10873855": 16,
+      "10873907": 1,
+      "10873872": 7,
+      "10873844": 20,
+      "10873842": 20,
+      "10873839": 32,
+      "10873837": 36,
+      "10873831": 59,
+      "10873932": 91,
+      "97405810": 8,
+      "96406313": 134,
+      "10873930": 72,
+      "10873929": 40,
+      "10873928": 40,
+      "10873927": 41,
+      "10873926": 41,
+      "10873925": 3,
+      "10873852": 34,
+      "42411608": 1,
+      "CC907148": 2,
+      "AW152784": 12,
+      "CM957174": 2,
+      "AS143226": 4,
+      "6414810": 37
+    }
+  },
+  {
+    "quote": "Q-00015827",
+    "line": "2",
+    "product_name": "CS-5100 Group",
+    "analyser": "CS-5100",
+    "assays": [
+      "APTT FSL",
+      "PT INN",
+      "FBG",
+      "INNOVANCE Heparin",
+      "DD INN"
+    ],
+    "passed": true,
+    "score": "24/24",
+    "matched_detail": {
+      "10873852": 34,
+      "10873925": 3,
+      "10873928": 40,
+      "10873929": 40,
+      "10873930": 72,
+      "96406313": 134,
+      "97405810": 8,
+      "10873839": 32,
+      "10873872": 7,
+      "10873907": 1,
+      "6414810": 37,
+      "AS143226": 4,
+      "CM957174": 2,
+      "AW152784": 12,
+      "CC907148": 2,
+      "42411608": 1
+    },
+    "missing": {},
+    "wrong_qty": {},
+    "rounding_error": {
+      "10873926": {
+        "expected": 41,
+        "calculated": 40,
+        "section": "qc_control"
+      },
+      "10873927": {
+        "expected": 41,
+        "calculated": 40,
+        "section": "qc_control"
+      },
+      "10873932": {
+        "expected": 91,
+        "calculated": 90,
+        "section": "reagent_kit"
+      },
+      "10873831": {
+        "expected": 59,
+        "calculated": 58,
+        "section": "reagent_kit"
+      },
+      "10873837": {
+        "expected": 36,
+        "calculated": 35,
+        "section": "reagent_kit"
+      },
+      "10873842": {
+        "expected": 20,
+        "calculated": 19,
+        "section": "qc_control"
+      },
+      "10873844": {
+        "expected": 20,
+        "calculated": 19,
+        "section": "qc_control"
+      },
+      "10873855": {
+        "expected": 16,
+        "calculated": 15,
+        "section": "qc_control"
+      }
+    },
+    "extra": {},
+    "calculated": {
+      "10873831": {
+        "packs": 58,
+        "section": "reagent_kit"
+      },
+      "10873872": {
+        "packs": 7,
+        "section": "reagent_kit"
+      },
+      "10873570": {
+        "packs": 182,
+        "section": "qc_control"
+      },
+      "10873569": {
+        "packs": 182,
+        "section": "qc_control"
+      },
+      "SC082K": {
+        "packs": 182,
+        "section": "qc_control"
+      },
+      "SC083K": {
+        "packs": 182,
+        "section": "qc_control"
+      },
+      "222301": {
+        "packs": 2,
+        "section": "calibrator"
+      },
+      "222501": {
+        "packs": 2,
+        "section": "calibrator"
+      },
+      "222201": {
+        "packs": 2,
+        "section": "calibrator"
+      },
+      "222801": {
+        "packs": 1,
+        "section": "calibrator"
+      },
+      "222901": {
+        "packs": 1,
+        "section": "calibrator"
+      },
+      "10873932": {
+        "packs": 90,
+        "section": "reagent_kit"
+      },
+      "10873842": {
+        "packs": 19,
+        "section": "qc_control"
+      },
+      "10873843": {
+        "packs": 19,
+        "section": "qc_control"
+      },
+      "10873837": {
+        "packs": 35,
+        "section": "reagent_kit"
+      },
+      "10873836": {
+        "packs": 37,
+        "section": "qc_control"
+      },
+      "224201": {
+        "packs": 91,
+        "section": "qc_control"
+      },
+      "SC030K": {
+        "packs": 1,
+        "section": "calibrator"
+      },
+      "SC020L": {
+        "packs": 1,
+        "section": "calibrator"
+      },
+      "226101": {
+        "packs": 1,
+        "section": "calibrator"
+      },
+      "10873907": {
+        "packs": 1,
+        "section": "calibrator"
+      },
+      "10873930": {
+        "packs": 72,
+        "section": "reagent_kit"
+      },
+      "10873925": {
+        "packs": 3,
+        "section": "calibrator"
+      },
+      "10873852": {
+        "packs": 34,
+        "section": "reagent_kit"
+      },
+      "10873855": {
+        "packs": 15,
+        "section": "qc_control"
+      },
+      "223501": {
+        "packs": 364,
+        "section": "qc_control"
+      },
+      "225301": {
+        "packs": 364,
+        "section": "qc_control"
+      },
+      "225201": {
+        "packs": 364,
+        "section": "qc_control"
+      },
+      "226501": {
+        "packs": 1,
+        "section": "calibrator"
+      },
+      "222401": {
+        "packs": 1,
+        "section": "calibrator"
+      },
+      "96406313": {
+        "packs": 134,
+        "section": "reagent_kit"
+      },
+      "97405810": {
+        "packs": 8,
+        "section": "reagent_kit"
+      },
+      "42411608": {
+        "packs": 1,
+        "section": "accessory"
+      },
+      "AF504574": {
+        "packs": 751,
+        "section": "accessory"
+      },
+      "6414810": {
+        "packs": 37,
+        "section": "accessory"
+      },
+      "6410419": {
+        "packs": 522,
+        "section": "accessory"
+      },
+      "10873844": {
+        "packs": 19,
+        "section": "qc_control"
+      },
+      "CC907148": {
+        "packs": 2,
+        "section": "accessory"
+      },
+      "AW152784": {
+        "packs": 12,
+        "section": "accessory"
+      },
+      "10873839": {
+        "packs": 32,
+        "section": "accessory"
+      },
+      "AS143226": {
+        "packs": 4,
+        "section": "accessory"
+      },
+      "CM957174": {
+        "packs": 2,
+        "section": "accessory"
+      },
+      "10873929": {
+        "packs": 40,
+        "section": "qc_control"
+      },
+      "10873928": {
+        "packs": 40,
+        "section": "qc_control"
+      },
+      "10873926": {
+        "packs": 40,
+        "section": "qc_control"
+      },
+      "10873927": {
+        "packs": 40,
+        "section": "qc_control"
+      }
+    },
+    "expected": {
+      "10873852": 34,
+      "10873925": 3,
+      "10873926": 41,
+      "10873927": 41,
+      "10873928": 40,
+      "10873929": 40,
+      "10873930": 72,
+      "96406313": 134,
+      "97405810": 8,
+      "10873932": 91,
+      "10873831": 59,
+      "10873837": 36,
+      "10873839": 32,
+      "10873842": 20,
+      "10873844": 20,
+      "10873872": 7,
+      "10873907": 1,
+      "10873855": 16,
+      "6414810": 37,
+      "AS143226": 4,
+      "CM957174": 2,
+      "AW152784": 12,
+      "CC907148": 2,
+      "42411608": 1
+    }
+  }
+]

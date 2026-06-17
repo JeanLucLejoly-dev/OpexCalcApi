@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block title %}Coag Analysers — Admin{% endblock %}
+{% block content %}
+<div class="container">
+  <div class="admin-header">
+    <h2>Coag Analysers</h2>
+    <a href="{{ url_for('admin.add_coag_analyser') }}" class="btn btn-primary">+ Add Analyser</a>
+  </div>
+
+  <p style="color:#666;font-size:.9rem;margin-bottom:1rem">
+    One row per supported coagulation analyser model.
+    <strong>Clean I/II base quantities</strong> are annual pack counts for a single analyser
+    running a full test menu — the engine scales these by the active-assay clean fraction.
+    Re-run <code>seed_coag.py</code> to reset to workbook defaults, then fine-tune here.
+  </p>
+
+  <table class="admin-table">
+    <thead>
+      <tr>
+        <th>Code</th>
+        <th>Name</th>
+        <th style="text-align:right">Clean I<br><span style="font-weight:normal;font-size:.75rem">packs/yr</span></th>
+        <th style="text-align:right">Clean II<br><span style="font-weight:normal;font-size:.75rem">packs/yr</span></th>
+        <th style="text-align:center">5L Clean II?</th>
+        <th style="text-align:center">Cuvettes?</th>
+        <th style="text-align:center">Active</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for item in items %}
+      <tr>
+        <td style="font-family:monospace;font-weight:600">{{ item.code }}</td>
+        <td>{{ item.name }}</td>
+        <td style="text-align:right">{{ item.clean1_base }}</td>
+        <td style="text-align:right">{{ item.clean2_base }}</td>
+        <td style="text-align:center">{% if item.uses_5l_clean2 %}✓{% else %}—{% endif %}</td>
+        <td style="text-align:center">{% if item.uses_cuvettes %}✓{% else %}—{% endif %}</td>
+        <td style="text-align:center">{% if item.active %}✓{% else %}<span style="color:#999">✗</span>{% endif %}</td>
+        <td class="actions">
+          <a href="{{ url_for('admin.edit_coag_analyser', id=item.id) }}" class="btn btn-sm btn-outline">Edit</a>
+          <form method="POST" action="{{ url_for('admin.delete_coag_analyser', id=item.id) }}"
+                onsubmit="return confirm('Delete {{ item.code }}?');" style="display:inline">
+            <button type="submit" class="btn btn-sm btn-danger">Del</button>
+          </form>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  <p style="color:#666;margin-top:.5rem">{{ items|length }} analysers.</p>
+</div>
+{% endblock %}

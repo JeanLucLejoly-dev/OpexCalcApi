@@ -1,0 +1,266 @@
+{# ──────────────────────────────────────────────────────────────────────
+   _sf_panel.html  -  Salesforce GetData panel
+   Include with:
+       {% include "_sf_panel.html" %}
+   Optional context vars:
+       sf_calculator_type  'hemo' | 'xn'   (default: 'hemo')
+   ──────────────────────────────────────────────────────────────────── #}
+
+{% set _calctype = sf_calculator_type | default('hemo') %}
+
+<div class="card mb-2" id="sf-panel" data-calculator-type="{{ _calctype }}">
+  <div class="card-header" style="display:flex;justify-content:space-between;align-items:center">
+    <h2 style="margin:0">📡 Salesforce</h2>
+    <span id="sf-status-badge" class="badge badge-gray" style="font-size:.75rem">Idle</span>
+  </div>
+  <div class="card-body">
+
+    <div style="display:flex;gap:.75rem;align-items:flex-end;flex-wrap:wrap">
+      <div class="form-group" style="flex:0 0 240px;margin:0">
+        <label class="form-label">Quote / Proposal Number</label>
+        <input type="text" id="sf-proposal-input" class="form-control"
+               placeholder="Q-00057915" autocomplete="off"
+               style="font-family:monospace">
+      </div>
+      <button type="button" id="sf-getdata-btn" class="btn btn-primary"
+              style="height:38px">
+        📥 GetData
+      </button>
+      <button type="button" id="sf-revert-btn" class="btn btn-ghost"
+              style="height:38px;display:none">
+        ↶ Revert last writeback
+      </button>
+      <span id="sf-info-line" class="text-muted text-sm" style="margin-left:auto;font-size:.85rem"></span>
+    </div>
+
+    <div id="sf-error" style="display:none;margin-top:.75rem;padding:.6rem .8rem;
+         background:#fee;border:1px solid #fbb;border-radius:4px;color:#900;font-size:.85rem">
+    </div>
+
+    <div id="sf-summary" style="display:none;margin-top:1rem;padding:.75rem 1rem;
+         background:#f0f7fb;border:1px solid #cde6f0;border-radius:4px;font-size:.85rem">
+      <!-- populated by JS -->
+    </div>
+  </div>
+</div>
+
+{# Hidden field — survives form submission, lets results page know which session #}
+<input type="hidden" id="sf-session-id-field" name="sf_session_id" value="">
+
+<script>
+(function() {
+  const panel       = document.getElementById('sf-panel');
+  const calcType    = panel.dataset.calculatorType || 'hemo';
+  const input       = document.getElementById('sf-proposal-input');
+  const btn         = document.getElementById('sf-getdata-btn');
+  const revertBtn   = document.getElementById('sf-revert-btn');
+  const errorBox    = document.getElementById('sf-error');
+  const summaryBox  = document.getElementById('sf-summary');
+  const statusBadge = document.getElementById('sf-status-badge');
+  const infoLine    = document.getElementById('sf-info-line');
+  const sessionField= document.getElementById('sf-session-id-field');
+
+  // ── status helpers ─────────────────────────────────────────────────
+  function setStatus(text, color) {
+    statusBadge.textContent = text;
+    statusBadge.style.background = color || '';
+    statusBadge.style.color = color ? '#fff' : '';
+  }
+  function showError(msg) {
+    errorBox.textContent = msg;
+    errorBox.style.display = 'block';
+    setStatus('Error', '#dc2626');
+  }
+  function clearError() {
+    errorBox.style.display = 'none';
+  }
+
+  // ── form auto-fill (hemo) ─────────────────────────────────────────
+  function autofillHemo(autofill) {
+    const top = autofill.top || {};
+
+    // Set analyser code first — it triggers the assay-row regeneration
+    const analyserSel = document.getElementById('analyser_code');
+    if (analyserSel && top.analyser_code) {
+      analyserSel.value = top.analyser_code;
+      // Manually trigger updateAssayList() if present (defined in the form template)
+      if (typeof updateAssayList === 'function') updateAssayList();
+    }
+
+    // Set top-level scalar fields
+    const setBy = (sel, val) => {
+      const el = document.querySelector(sel);
+      if (el && val !== undefined && val !== null) el.value = val;
+    };
+    setBy('select[name="days_per_week"]',  top.days_per_week);
+    setBy('select[name="market_mode"]',    top.market_mode);
+    setBy('input[name="product_name"]',    top.product_name);
+    setBy('select[name="reagent_size"]',   top.reagent_size);
+
+    // Sync market dropdown derived state
+    if (typeof updateProductName === 'function') updateProductName();
+
+    // Per-assay fields — match by data-assay attribute on tr
+    const assays = autofill.assays || [];
+    let matched = 0, notFound = [];
+    assays.forEach(a => {
+      const row = document.querySelector(`tr[data-assay="${a.name}"]`);
+      if (!row) { notFound.push(a.name); return; }
+      const findIn = (selector) => row.querySelector(selector);
+      const f1 = findIn('input[name^="workload_"]');     if (f1) f1.value = a.workload;
+      const f2 = findIn('input[name^="repeat_"]');       if (f2) f2.value = a.repeat;
+      const f3 = findIn('input[name^="qc_per_day_"]');   if (f3) f3.value = a.qc_per_day;
+      const f4 = findIn('select[name^="work_type_"]');   if (f4) f4.value = a.work_type;
+      const f5 = findIn('input[name^="batches_"]');      if (f5) f5.value = a.batches;
+      matched++;
+    });
+    return { matched, notFound, total: assays.length };
+  }
+
+  function autofillXn(autofill) {
+    // XN mapping not yet wired — surface the message from the API
+    return { matched: 0, notFound: [], total: 0,
+             unsupported: autofill.unsupported,
+             message: autofill.message };
+  }
+
+  // ── Render summary card ────────────────────────────────────────────
+  function renderSummary(data, autofillResult) {
+    const af = data.autofill || {};
+    const top = af.top || {};
+    const meta = af.meta || {};
+    const lc  = data.line_counts || {};
+    const recalc = data.is_recalculation;
+
+    let bundleHtml = '';
+    if (meta.bundle_text) {
+      bundleHtml = `<div><strong>Bundle:</strong> ${meta.bundle_text}</div>`;
+    }
+
+    let assayHtml = '';
+    if ((af.assays || []).length) {
+      const names = af.assays
+        .filter(a => a.workload > 0)
+        .map(a => `${a.name} (${a.workload.toLocaleString()}/yr)`)
+        .join(', ');
+      assayHtml = `<div><strong>Assays:</strong> ${names || '(none with workload)'}</div>`;
+    }
+
+    let alertHtml = '';
+    if (autofillResult.unsupported) {
+      alertHtml = `<div style="margin-top:.5rem;padding:.4rem .6rem;background:#fff8e1;border:1px solid #ffe082;border-radius:3px;color:#7a5b00">
+                     ⚠ ${autofillResult.message}</div>`;
+    } else if (autofillResult.notFound.length) {
+      alertHtml = `<div style="margin-top:.5rem;color:#a86">
+                     Note: ${autofillResult.notFound.length} assay(s) from SF not found in form
+                     (${autofillResult.notFound.join(', ')}). Likely available on a different analyser series.</div>`;
+    }
+
+    summaryBox.innerHTML = `
+      <div style="display:grid;grid-template-columns:1fr auto;gap:1rem">
+        <div>
+          <div><strong>${data.proposal_name}</strong> &nbsp;→&nbsp; ${data.account || ''}</div>
+          ${bundleHtml}
+          ${assayHtml}
+          <div style="font-size:.8rem;color:var(--muted);margin-top:.25rem">
+            ${recalc ? '🔄 RECALCULATION' : '✨ NEW QUOTE'}
+            · Read: <code>${data.read_config_id}</code>
+            · Write: <code>${data.write_config_id}</code>
+          </div>
+        </div>
+        <div style="text-align:right;font-size:.8rem;color:var(--muted)">
+          <div>Lines: <strong>${lc.total || 0}</strong></div>
+          <div>${lc.instrument} instrument · ${lc.assay} assay</div>
+          <div>${lc.reagent} reagent · ${lc.consumable} consumable</div>
+          <div style="margin-top:.25rem;font-size:.75rem">Session #${data.session_id}</div>
+        </div>
+      </div>
+      ${alertHtml}
+    `;
+    summaryBox.style.display = 'block';
+  }
+
+  // ── GetData click handler ──────────────────────────────────────────
+  btn.addEventListener('click', async () => {
+    clearError();
+    const proposalName = (input.value || '').trim();
+    if (!proposalName) { showError('Enter a Q-number first.'); return; }
+    if (!/^Q-?\d+$/i.test(proposalName)) {
+      showError(`'${proposalName}' doesn't look like a Q-number (e.g. Q-00057915).`);
+      return;
+    }
+
+    btn.disabled = true;
+    setStatus('Loading...', '#0d6efd');
+
+    try {
+      const resp = await fetch('/sf/get-data', {
+        method:  'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body:    JSON.stringify({
+          proposal_name:   proposalName.toUpperCase(),
+          calculator_type: calcType,
+        }),
+      });
+      const data = await resp.json();
+      if (!resp.ok || !data.ok) {
+        throw new Error(data.error || `HTTP ${resp.status}`);
+      }
+
+      const autofillResult = (calcType === 'hemo')
+        ? autofillHemo(data.autofill)
+        : autofillXn(data.autofill);
+
+      sessionField.value = data.session_id;
+      renderSummary(data, autofillResult);
+
+      const matchSummary = autofillResult.unsupported
+        ? '(autofill skipped)'
+        : `${autofillResult.matched}/${autofillResult.total} assays auto-filled`;
+      setStatus('Loaded', '#16a34a');
+      infoLine.textContent = matchSummary;
+
+      // Reveal revert button (only meaningful after a writeback, but kept handy)
+      revertBtn.style.display = '';
+
+    } catch (e) {
+      showError(e.message);
+    } finally {
+      btn.disabled = false;
+    }
+  });
+
+  // ── Revert click handler ───────────────────────────────────────────
+  revertBtn.addEventListener('click', async () => {
+    const sessionId = sessionField.value;
+    if (!sessionId) { showError('No session loaded.'); return; }
+    const ok = confirm(
+      `Revert writeback for session #${sessionId}?\n\n` +
+      `This will restore the Salesforce reagent/consumable quantities to ` +
+      `the values they had before your last writeback.`
+    );
+    if (!ok) return;
+
+    revertBtn.disabled = true;
+    setStatus('Reverting...', '#0d6efd');
+    try {
+      const resp = await fetch(`/sf/revert/${sessionId}`, { method: 'POST' });
+      const data = await resp.json();
+      if (!resp.ok || data.ok === false) {
+        throw new Error(data.error || `HTTP ${resp.status}`);
+      }
+      setStatus('Reverted', '#16a34a');
+      infoLine.textContent = `Reverted ${data.reverted} record(s)`;
+    } catch (e) {
+      showError(e.message);
+    } finally {
+      revertBtn.disabled = false;
+    }
+  });
+
+  // ── Allow Enter in the input box to trigger GetData ────────────────
+  input.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') { e.preventDefault(); btn.click(); }
+  });
+})();
+</script>

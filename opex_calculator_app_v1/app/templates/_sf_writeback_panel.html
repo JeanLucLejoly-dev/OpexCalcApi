@@ -1,0 +1,163 @@
+{# ──────────────────────────────────────────────────────────────────────
+   _sf_writeback_panel.html  -  Writeback button on the results page
+
+   Required context:
+       sf_session_id       int      from the form's hidden field
+       sf_writeback_data   list     [ {mat_number, packs}, ... ]
+   ──────────────────────────────────────────────────────────────────── #}
+{% if sf_session_id %}
+<div class="card mb-3" id="sf-wb-panel" style="border-color:var(--blue)">
+  <div class="card-header" style="background:#f0f7fb">
+    <h2 style="margin:0;color:var(--blue)">📤 Salesforce Writeback</h2>
+  </div>
+  <div class="card-body">
+    <p class="text-muted" style="margin-top:0">
+      Session <strong>#{{ sf_session_id }}</strong> is loaded.
+      Click below to push the calculated reagent and consumable quantities
+      back to Salesforce. Lines that no longer have a calculated quantity
+      will be set to <code>0</code>.
+    </p>
+
+    <div style="display:flex;gap:.75rem;margin-top:.5rem">
+      <button type="button" id="sf-wb-preview-btn" class="btn btn-ghost">
+        👁 Preview changes
+      </button>
+      <button type="button" id="sf-wb-apply-btn" class="btn btn-primary">
+        🚀 Write to Salesforce
+      </button>
+      <span id="sf-wb-status" class="text-muted" style="margin-left:auto;align-self:center;font-size:.85rem"></span>
+    </div>
+
+    <div id="sf-wb-result" style="display:none;margin-top:1rem"></div>
+  </div>
+</div>
+
+<script id="sf-wb-data" type="application/json">
+  {{ sf_writeback_data | tojson }}
+</script>
+
+<script>
+(function () {
+  const sessionId   = {{ sf_session_id | tojson }};
+  const calcResults = JSON.parse(document.getElementById('sf-wb-data').textContent || '{}');
+  const previewBtn  = document.getElementById('sf-wb-preview-btn');
+  const applyBtn    = document.getElementById('sf-wb-apply-btn');
+  const statusEl    = document.getElementById('sf-wb-status');
+  const resultBox   = document.getElementById('sf-wb-result');
+
+  function setStatus(t, color) {
+    statusEl.textContent = t || '';
+    statusEl.style.color = color || '';
+  }
+
+  // Preview = call writeback in dry-run mode? We don't have a dry-run flag,
+  // so for the prototype the preview just shows what would be sent.
+  previewBtn.addEventListener('click', () => {
+    const rows = Object.entries(calcResults).map(
+      ([mat, qty]) => `<tr><td><code>${mat}</code></td><td style="text-align:right">${qty}</td></tr>`
+    ).join('');
+    resultBox.innerHTML = `
+      <div style="background:#fff;border:1px solid var(--border);border-radius:4px;padding:.75rem;max-height:300px;overflow-y:auto">
+        <strong>${Object.keys(calcResults).length}</strong> SKU(s) will be sent. Reagent/Consumable lines
+        not in this list will be cleared to 0.
+        <table class="admin-table" style="margin-top:.5rem">
+          <thead><tr><th>Mat #</th><th style="text-align:right">Calc Qty</th></tr></thead>
+          <tbody>${rows}</tbody>
+        </table>
+      </div>`;
+    resultBox.style.display = 'block';
+  });
+
+  applyBtn.addEventListener('click', async () => {
+    if (!confirm(`Push ${Object.keys(calcResults).length} calculated SKU(s) to Salesforce now?\n\nLines not in the calculator output will be set to 0.`)) return;
+
+    applyBtn.disabled = true;
+    previewBtn.disabled = true;
+    setStatus('Writing to Salesforce...', '#0d6efd');
+
+    try {
+      const resp = await fetch(`/sf/writeback/${sessionId}`, {
+        method:  'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body:    JSON.stringify({ calc_results: calcResults }),
+      });
+      const data = await resp.json();
+      if (!resp.ok) throw new Error(data.error || `HTTP ${resp.status}`);
+
+      const ok       = data.ok;
+      const applied  = data.applied  || 0;
+      const verified = data.verified || 0;
+      const failed   = data.failed   || 0;
+      const unmatched = (data.unmatched_calc_skus || []).length;
+      const unchanged = (data.unchanged || []).length;
+
+      let html = `
+        <div style="background:${ok ? '#e6f9ec' : '#fff3e0'};border:1px solid ${ok ? '#9ddfb6' : '#ffd180'};
+                    border-radius:4px;padding:.75rem">
+          <div style="font-size:1rem;font-weight:600;margin-bottom:.4rem">
+            ${ok ? '✅ Writeback successful' : '⚠ Writeback completed with issues'}
+          </div>
+          <div>Applied: <strong>${applied}</strong> &nbsp;·&nbsp;
+               Verified: <strong>${verified}</strong> &nbsp;·&nbsp;
+               Failed: <strong>${failed}</strong></div>
+          <div style="font-size:.85rem;color:var(--muted);margin-top:.25rem">
+            ${unchanged} line(s) unchanged · ${unmatched} calc-output SKU(s) not in cart
+          </div>`;
+
+      if (data.changes && data.changes.length) {
+        const rows = data.changes.slice(0, 20).map(c =>
+          `<tr><td><code>${c.mat_number}</code></td><td>${c.item_name||''}</td>
+           <td style="text-align:right">${c.old_qty}</td>
+           <td style="text-align:right">→</td>
+           <td style="text-align:right;font-weight:600">${c.new_qty}</td></tr>`
+        ).join('');
+        html += `
+          <details style="margin-top:.6rem"><summary style="cursor:pointer">Show first 20 changes</summary>
+            <table class="admin-table" style="margin-top:.4rem">
+              <thead><tr><th>Mat #</th><th>Description</th><th style="text-align:right">Old</th><th></th><th style="text-align:right">New</th></tr></thead>
+              <tbody>${rows}</tbody>
+            </table>
+          </details>`;
+      }
+
+      if (data.unmatched_calc_skus && data.unmatched_calc_skus.length) {
+        html += `<div style="margin-top:.5rem;padding:.5rem;background:#fff3e0;border-radius:3px;font-size:.85rem">
+                   <strong>SKUs in calc output but not in cart:</strong>
+                   <code>${data.unmatched_calc_skus.join(', ')}</code><br>
+                   These would normally be added to the bundle definition in CPQ.
+                 </div>`;
+      }
+
+      if (data.failures && data.failures.length) {
+        html += `<div style="margin-top:.5rem;padding:.5rem;background:#fee;border-radius:3px;font-size:.85rem">
+                   <strong>Failures:</strong><br>
+                   <code>${JSON.stringify(data.failures).slice(0, 1000)}</code>
+                 </div>`;
+        // Offer revert prompt
+        if (confirm(`${data.failed} write(s) failed. Revert the ${verified} successful writes?`)) {
+          const r = await fetch(`/sf/revert/${sessionId}`, { method: 'POST' });
+          const rd = await r.json();
+          if (rd.ok) html += `<div style="margin-top:.5rem;color:var(--success)">✓ Reverted ${rd.reverted} record(s)</div>`;
+          else       html += `<div style="margin-top:.5rem;color:var(--error)">✗ Revert failed: ${rd.error || 'unknown'}</div>`;
+        }
+      }
+
+      html += '</div>';
+      resultBox.innerHTML = html;
+      resultBox.style.display = 'block';
+      setStatus(ok ? 'Done' : 'Done with issues', ok ? '#16a34a' : '#d97706');
+      applyBtn.textContent = ok ? '✓ Written' : '⚠ Retry';
+      applyBtn.disabled = !ok;  // keep enabled if partial, in case retry needed
+
+    } catch (e) {
+      resultBox.innerHTML = `<div style="background:#fee;border:1px solid #fbb;padding:.75rem;border-radius:4px;color:#900">
+                               ${e.message}</div>`;
+      resultBox.style.display = 'block';
+      setStatus('Failed', '#dc2626');
+      applyBtn.disabled = false;
+      previewBtn.disabled = false;
+    }
+  });
+})();
+</script>
+{% endif %}

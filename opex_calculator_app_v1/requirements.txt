@@ -1,0 +1,25 @@
+# ============================================================
+# OpEx Calculator — full dependency list
+# Install:  pip install -r requirements.txt
+# ============================================================
+
+# --- Core web app -------------------------------------------
+flask>=3.0.0
+flask-sqlalchemy>=3.1.0
+
+# --- Configuration (.env loading) ---------------------------
+python-dotenv>=1.0.0
+
+# --- Salesforce integration ---------------------------------
+simple-salesforce>=1.12.5
+requests>=2.31.0
+
+# --- Excel / XLSM analysis ----------------------------------
+openpyxl>=3.1.0
+
+# --- Windows-only: Excel COM bridge (excel_bridge.py) -------
+# Safe to install on Windows; skipped elsewhere.
+pywin32>=306; sys_platform == "win32"
+
+# --- Testing (optional, for the pytest harness) -------------
+pytest>=8.0.0

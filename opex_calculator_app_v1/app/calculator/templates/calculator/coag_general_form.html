@@ -1,0 +1,257 @@
+{% extends "base.html" %}
+{% block title %}Hemostasis Calculator{% endblock %}
+{% block content %}
+<div class="container">
+
+  <div class="page-header">
+    <h1>Hemostasis Reagent Calculator</h1>
+    <p class="text-muted">All instruments and assay types</p>
+  </div>
+
+  <form method="POST" action="/coag/full/calculate" id="coag-full-form">
+    {% include "_sf_panel.html" %}
+
+    {# ── Analyser Configuration ── #}
+    <div class="card mb-3">
+      <div class="card-header"><h2>Analyser Configuration</h2></div>
+      <div class="card-body">
+        <div class="form-grid">
+
+          <div class="form-group">
+            <label class="form-label">Analyser Model <span class="required">*</span></label>
+            <select name="analyser_code" id="analyser_code" class="form-control" required
+                    onchange="updateAssayList()">
+              {% for a in analysers %}
+              <option value="{{ a.code }}"
+                      data-series="{{ a.code[:2] | upper }}-Series"
+                      {% if a.code == 'CA-660' %}selected{% endif %}>
+                {{ a.code }} — {{ a.name }}
+              </option>
+              {% endfor %}
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Days / Week</label>
+            <select name="days_per_week" class="form-control">
+              {% for d in [5,6,7] %}
+              <option value="{{ d }}" {% if d==7 %}selected{% endif %}>{{ d }}</option>
+              {% endfor %}
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Market</label>
+            <select name="market_mode" id="market_mode" class="form-control"
+                    onchange="updateProductName()">
+              <option value="US" selected>US (United States)</option>
+              <option value="OUS">OUS (LATAM / Canada)</option>
+            </select>
+            <small class="form-text text-muted">
+              OUS selects LATAM/Canada reagent variants where they differ from US.
+            </small>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Product / Group Name <span class="text-muted">(optional)</span></label>
+            <input type="text" name="product_name" id="product_name"
+                   class="form-control" placeholder="e.g. CA-620-OUS Group"
+                   value="">
+            <small class="form-text text-muted">
+              If provided and contains "OUS", OUS market is used automatically.
+            </small>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Reagent Pack Size</label>
+            <select name="reagent_size" id="reagent_size" class="form-control">
+              <option value="default" selected>Default (as recommended)</option>
+              <option value="S">Small — smallest available pack</option>
+              <option value="M">Medium — mid-size pack</option>
+              <option value="L">Large — largest available pack</option>
+            </select>
+            <small class="form-text text-muted">
+              Selects the pack size for reagents that come in multiple sizes (e.g. FBG,
+              PT Innovin, APTT FSL). Single-size reagents always use the only available pack.
+            </small>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    {# ── Assay Workloads ── #}
+    <div class="card mb-3" id="assay-card">
+      <div class="card-header" style="display:flex;justify-content:space-between;align-items:flex-start">
+        <div>
+          <h2>Assay Workloads</h2>
+          <p class="text-muted" style="font-size:.85rem;margin:.25rem 0 0">
+            Enter annual workload for each assay the site performs.
+            Assays shown are those available on the selected analyser series.
+            Leave blank / 0 to exclude.
+          </p>
+        </div>
+        <span id="assay-count-label" style="font-size:.8rem;color:var(--muted);margin-top:.25rem;white-space:nowrap">
+          <!-- filled by JS -->
+        </span>
+      </div>
+      <div class="card-body" style="padding:0">
+        <div id="assay-table-wrap" style="max-height:520px;overflow-y:scroll;position:relative;border-top:1px solid var(--border)">
+        <table class="admin-table" style="margin:0" id="assay-table">
+          <thead style="position:sticky;top:0;z-index:10;background:var(--light)">
+            <tr>
+              <th style="width:240px">Assay</th>
+              <th style="text-align:right">Annual Workload</th>
+              <th style="text-align:right">Repeat Rate %</th>
+              <th style="text-align:right">QC / Day</th>
+              <th>Mode</th>
+              <th style="text-align:right">Batches / Year</th>
+            </tr>
+          </thead>
+          <tbody id="assay-body">
+            {% for assay_name in initial_assays %}
+            <tr data-assay="{{ assay_name }}">
+              <td style="font-weight:500;font-size:.9rem">{{ assay_name }}</td>
+              <td style="text-align:right">
+                <input type="number" name="workload_{{ loop.index0 }}"
+                       data-field="workload" min="0" step="1"
+                       class="form-control input-sm" style="width:100px;text-align:right"
+                       placeholder="0" value="0">
+                <input type="hidden" name="assay_name_{{ loop.index0 }}" value="{{ assay_name }}">
+              </td>
+              <td style="text-align:right">
+                <input type="number" name="repeat_{{ loop.index0 }}"
+                       min="0" max="50" step="0.1"
+                       class="form-control input-sm" style="width:70px;text-align:right"
+                       placeholder="5" value="5">
+              </td>
+              <td style="text-align:right">
+                <input type="number" name="qc_per_day_{{ loop.index0 }}"
+                       min="0" step="1"
+                       class="form-control input-sm" style="width:60px;text-align:right"
+                       placeholder="2" value="2">
+              </td>
+              <td>
+                <select name="work_type_{{ loop.index0 }}" class="form-control input-sm" style="width:110px">
+                  <option value="routine" selected>Routine</option>
+                  <option value="batch">Batch</option>
+                </select>
+              </td>
+              <td style="text-align:right">
+                <input type="number" name="batches_{{ loop.index0 }}"
+                       min="0" step="1"
+                       class="form-control input-sm" style="width:70px;text-align:right"
+                       placeholder="0" value="0">
+              </td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+        <input type="hidden" name="assay_count" id="assay_count" value="{{ initial_assays|length }}">
+      </div>
+    </div>
+
+    <div style="margin-top:1.5rem;display:flex;gap:1rem">
+      <button type="submit" class="btn btn-primary btn-lg">Calculate Reagents</button>
+      <a href="/coag" class="btn btn-ghost btn-lg">← SAI-Only Calculator</a>
+      <a href="/" class="btn btn-ghost btn-lg">← Home</a>
+    </div>
+
+  </form>
+</div>
+
+<script>
+// Assay availability by series — populated from server
+const ASSAY_AVAILABILITY = {{ assay_availability_json | safe }};
+
+function getSeriesForModel(modelCode) {
+  if (modelCode.startsWith('CN')) return 'CN-Series';
+  if (modelCode.startsWith('CS')) return 'CS-Series';
+  if (modelCode.startsWith('CA')) return 'CA-Series';
+  return 'CN-Series';
+}
+
+function updateAssayList() {
+  const sel   = document.getElementById('analyser_code');
+  const model = sel.value;
+  const series = getSeriesForModel(model);
+  const assays = ASSAY_AVAILABILITY[series] || [];
+  console.log('[OpEx] analyser=' + model + '  series=' + series + '  assays[0]=' + assays[0] + '  total=' + assays.length);
+
+  const tbody = document.getElementById('assay-body');
+  tbody.innerHTML = '';
+
+  assays.forEach((assayName, idx) => {
+    const tr = document.createElement('tr');
+    tr.dataset.assay = assayName;
+    tr.innerHTML = `
+      <td style="font-weight:500;font-size:.9rem">${assayName}</td>
+      <td style="text-align:right">
+        <input type="number" name="workload_${idx}" data-field="workload"
+               min="0" step="1" class="form-control input-sm"
+               style="width:100px;text-align:right" placeholder="0" value="0">
+        <input type="hidden" name="assay_name_${idx}" value="${assayName}">
+      </td>
+      <td style="text-align:right">
+        <input type="number" name="repeat_${idx}" min="0" max="50" step="0.1"
+               class="form-control input-sm" style="width:70px;text-align:right"
+               placeholder="5" value="5">
+      </td>
+      <td style="text-align:right">
+        <input type="number" name="qc_per_day_${idx}" min="0" step="1"
+               class="form-control input-sm" style="width:60px;text-align:right"
+               placeholder="2" value="2">
+      </td>
+      <td>
+        <select name="work_type_${idx}" class="form-control input-sm" style="width:110px">
+          <option value="routine" selected>Routine</option>
+          <option value="batch">Batch</option>
+        </select>
+      </td>
+      <td style="text-align:right">
+        <input type="number" name="batches_${idx}" min="0" step="1"
+               class="form-control input-sm" style="width:70px;text-align:right"
+               placeholder="0" value="0">
+      </td>`;
+    tbody.appendChild(tr);
+  });
+  document.getElementById('assay_count').value = assays.length;
+  const lbl = document.getElementById('assay-count-label');
+  if (lbl) lbl.textContent = assays.length + ' assays  ↕ scroll to see all';
+
+  // Reset scroll to row 1 (PT INN) — belt-and-suspenders
+  const tableWrap = document.getElementById('assay-table-wrap');
+  if (tableWrap) {
+    tableWrap.scrollTop = 0;
+    requestAnimationFrame(() => { tableWrap.scrollTop = 0; });
+    setTimeout(() => { tableWrap.scrollTop = 0; }, 80);
+  }
+}
+
+// Init on load
+updateAssayList();
+// ── Market / OUS mode ──────────────────────────────────────────────────────
+function updateProductName() {
+  const mkt  = document.getElementById('market_mode').value;
+  const pn   = document.getElementById('product_name');
+  // If product_name is empty or was auto-set, stamp it with the OUS suffix
+  if (mkt === 'OUS' && !pn.value.includes('OUS')) {
+    const code = document.getElementById('analyser_code').value;
+    pn.value = code + '-OUS Group';
+  } else if (mkt === 'US' && pn.value.endsWith('-OUS Group')) {
+    pn.value = '';
+  }
+}
+
+// Keep market dropdown in sync when product_name is typed manually
+document.addEventListener('DOMContentLoaded', function() {
+  const pn  = document.getElementById('product_name');
+  const mkt = document.getElementById('market_mode');
+  if (pn && mkt) {
+    pn.addEventListener('input', function() {
+      mkt.value = pn.value.toUpperCase().includes('OUS') ? 'OUS' : 'US';
+    });
+  }
+});
+</script>
+{% endblock %}

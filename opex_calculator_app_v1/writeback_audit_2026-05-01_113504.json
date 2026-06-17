@@ -1,0 +1,399 @@
+{
+  "timestamp": "2026-05-01_113504",
+  "config_id": "a38TP000008rCuTYAU",
+  "target_qty": 100,
+  "records": [
+    {
+      "Id": "a2ATP000002mbsE2AQ",
+      "product_type": "Consumables",
+      "item_code": "01412714",
+      "old_qty": 0.0,
+      "new_qty": 100
+    },
+    {
+      "Id": "a2ATP000002mbsJ2AQ",
+      "product_type": "Consumables",
+      "item_code": "90407219",
+      "old_qty": 0.0,
+      "new_qty": 100
+    },
+    {
+      "Id": "a2ATP000002mbsG2AQ",
+      "product_type": "Consumables",
+      "item_code": "AM197840",
+      "old_qty": 0.0,
+      "new_qty": 100
+    },
+    {
+      "Id": "a2ATP000002mbsR2AQ",
+      "product_type": "Consumables",
+      "item_code": "AX008688",
+      "old_qty": 0.0,
+      "new_qty": 100
+    },
+    {
+      "Id": "a2ATP000002mbsI2AQ",
+      "product_type": "Consumables",
+      "item_code": "CM221346",
+      "old_qty": 0.0,
+      "new_qty": 100
+    },
+    {
+      "Id": "a2ATP000002mbsF2AQ",
+      "product_type": "Consumables",
+      "item_code": "CR323182",
+      "old_qty": 0.0,
+      "new_qty": 100
+    },
+    {
+      "Id": "a2ATP000002mbt12AA",
+      "product_type": "Reagents",
+      "item_code": "10445967",
+      "old_qty": 0.0,
+      "new_qty": 100
+    },
+    {
+      "Id": "a2ATP000002mbse2AA",
+      "product_type": "Reagents",
+      "item_code": "10458687",
+      "old_qty": 0.0,
+      "new_qty": 100
+    },
+    {
+      "Id": "a2ATP000002mbsc2AA",
+      "product_type": "Reagents",
+      "item_code": "10461887",
+      "old_qty": 0.0,
+      "new_qty": 100
+    },
+    {
+      "Id": "a2ATP000002mbtI2AQ",
+      "product_type": "Reagents",
+      "item_code": "10873569",
+      "old_qty": 0.0,
+      "new_qty": 100
+    },
+    {
+      "Id": "a2ATP000002mbtH2AQ",
+      "product_type": "Reagents",
+      "item_code": "10873570",
+      "old_qty": 0.0,
+      "new_qty": 100
+    },
+    {
+      "Id": "a2ATP000002mbtF2AQ",
+      "product_type": "Reagents",
+      "item_code": "10873828",
+      "old_qty": 0.0,
+      "new_qty": 100
+    },
+    {
+      "Id": "a2ATP000002mbtE2AQ",
+      "product_type": "Reagents",
+      "item_code": "10873830",
+      "old_qty": 0.0,
+      "new_qty": 100
+    },
+    {
+      "Id": "a2ATP000002mbtD2AQ",
+      "product_type": "Reagents",
+      "item_code": "10873831",
+      "old_qty": 0.0,
+      "new_qty": 100
+    },
+    {
+      "Id": "a2ATP000002mbtB2AQ",
+      "product_type": "Reagents",
+      "item_code": "10873833",
+      "old_qty": 0.0,
+      "new_qty": 100
+    },
+    {
+      "Id": "a2ATP000002mbtA2AQ",
+      "product_type": "Reagents",
+      "item_code": "10873834",
+      "old_qty": 0.0,
+      "new_qty": 100
+    },
+    {
+      "Id": "a2ATP000002mbt82AA",
+      "product_type": "Reagents",
+      "item_code": "10873837",
+      "old_qty": 0.0,
+      "new_qty": 100
+    },
+    {
+      "Id": "a2ATP000002mbt52AA",
+      "product_type": "Reagents",
+      "item_code": "10873840",
+      "old_qty": 0.0,
+      "new_qty": 100
+    },
+    {
+      "Id": "a2ATP000002mbt02AA",
+      "product_type": "Reagents",
+      "item_code": "10873852",
+      "old_qty": 0.0,
+      "new_qty": 100
+    },
+    {
+      "Id": "a2ATP000002mbsx2AA",
+      "product_type": "Reagents",
+      "item_code": "10873865",
+      "old_qty": 0.0,
+      "new_qty": 100
+    },
+    {
+      "Id": "a2ATP000002mbsM2AQ",
+      "product_type": "Reagents",
+      "item_code": "10873868",
+      "old_qty": 0.0,
+      "new_qty": 100
+    },
+    {
+      "Id": "a2ATP000002mbsw2AA",
+      "product_type": "Reagents",
+      "item_code": "10873871",
+      "old_qty": 0.0,
+      "new_qty": 100
+    },
+    {
+      "Id": "a2ATP000002mbsu2AA",
+      "product_type": "Reagents",
+      "item_code": "10873874",
+      "old_qty": 0.0,
+      "new_qty": 100
+    },
+    {
+      "Id": "a2ATP000002mbst2AA",
+      "product_type": "Reagents",
+      "item_code": "10873876",
+      "old_qty": 0.0,
+      "new_qty": 100
+    },
+    {
+      "Id": "a2ATP000002mbss2AA",
+      "product_type": "Reagents",
+      "item_code": "10873877",
+      "old_qty": 0.0,
+      "new_qty": 100
+    },
+    {
+      "Id": "a2ATP000002mbsr2AA",
+      "product_type": "Reagents",
+      "item_code": "10873878",
+      "old_qty": 0.0,
+      "new_qty": 100
+    },
+    {
+      "Id": "a2ATP000002mbsq2AA",
+      "product_type": "Reagents",
+      "item_code": "10873879",
+      "old_qty": 0.0,
+      "new_qty": 100
+    },
+    {
+      "Id": "a2ATP000002mbsp2AA",
+      "product_type": "Reagents",
+      "item_code": "10873880",
+      "old_qty": 0.0,
+      "new_qty": 100
+    },
+    {
+      "Id": "a2ATP000002mbso2AA",
+      "product_type": "Reagents",
+      "item_code": "10873881",
+      "old_qty": 0.0,
+      "new_qty": 100
+    },
+    {
+      "Id": "a2ATP000002mbsn2AA",
+      "product_type": "Reagents",
+      "item_code": "10873882",
+      "old_qty": 0.0,
+      "new_qty": 100
+    },
+    {
+      "Id": "a2ATP000002mbsm2AA",
+      "product_type": "Reagents",
+      "item_code": "10873883",
+      "old_qty": 0.0,
+      "new_qty": 100
+    },
+    {
+      "Id": "a2ATP000002mbsl2AA",
+      "product_type": "Reagents",
+      "item_code": "10873884",
+      "old_qty": 0.0,
+      "new_qty": 100
+    },
+    {
+      "Id": "a2ATP000002mbsk2AA",
+      "product_type": "Reagents",
+      "item_code": "10873885",
+      "old_qty": 0.0,
+      "new_qty": 100
+    },
+    {
+      "Id": "a2ATP000002mbsj2AA",
+      "product_type": "Reagents",
+      "item_code": "10873889",
+      "old_qty": 0.0,
+      "new_qty": 100
+    },
+    {
+      "Id": "a2ATP000002mbsi2AA",
+      "product_type": "Reagents",
+      "item_code": "10873891",
+      "old_qty": 0.0,
+      "new_qty": 100
+    },
+    {
+      "Id": "a2ATP000002mbsh2AA",
+      "product_type": "Reagents",
+      "item_code": "10873892",
+      "old_qty": 0.0,
+      "new_qty": 100
+    },
+    {
+      "Id": "a2ATP000002mbsg2AA",
+      "product_type": "Reagents",
+      "item_code": "10873893",
+      "old_qty": 0.0,
+      "new_qty": 100
+    },
+    {
+      "Id": "a2ATP000002mbsf2AA",
+      "product_type": "Reagents",
+      "item_code": "10873894",
+      "old_qty": 0.0,
+      "new_qty": 100
+    },
+    {
+      "Id": "a2ATP000002mbsd2AA",
+      "product_type": "Reagents",
+      "item_code": "10873903",
+      "old_qty": 0.0,
+      "new_qty": 100
+    },
+    {
+      "Id": "a2ATP000002mbsb2AA",
+      "product_type": "Reagents",
+      "item_code": "10873906",
+      "old_qty": 0.0,
+      "new_qty": 100
+    },
+    {
+      "Id": "a2ATP000002mbsZ2AQ",
+      "product_type": "Reagents",
+      "item_code": "10873909",
+      "old_qty": 0.0,
+      "new_qty": 100
+    },
+    {
+      "Id": "a2ATP000002mbsY2AQ",
+      "product_type": "Reagents",
+      "item_code": "10873910",
+      "old_qty": 0.0,
+      "new_qty": 100
+    },
+    {
+      "Id": "a2ATP000002mbsX2AQ",
+      "product_type": "Reagents",
+      "item_code": "10873911",
+      "old_qty": 0.0,
+      "new_qty": 100
+    },
+    {
+      "Id": "a2ATP000002mbsL2AQ",
+      "product_type": "Reagents",
+      "item_code": "10873915",
+      "old_qty": 0.0,
+      "new_qty": 100
+    },
+    {
+      "Id": "a2ATP000002mbsW2AQ",
+      "product_type": "Reagents",
+      "item_code": "10873921",
+      "old_qty": 0.0,
+      "new_qty": 100
+    },
+    {
+      "Id": "a2ATP000002mbtS2AQ",
+      "product_type": "Reagents",
+      "item_code": "10873925",
+      "old_qty": 0.0,
+      "new_qty": 100
+    },
+    {
+      "Id": "a2ATP000002mbtR2AQ",
+      "product_type": "Reagents",
+      "item_code": "10873926",
+      "old_qty": 0.0,
+      "new_qty": 100
+    },
+    {
+      "Id": "a2ATP000002mbtQ2AQ",
+      "product_type": "Reagents",
+      "item_code": "10873927",
+      "old_qty": 0.0,
+      "new_qty": 100
+    },
+    {
+      "Id": "a2ATP000002mbtP2AQ",
+      "product_type": "Reagents",
+      "item_code": "10873928",
+      "old_qty": 0.0,
+      "new_qty": 100
+    },
+    {
+      "Id": "a2ATP000002mbtO2AQ",
+      "product_type": "Reagents",
+      "item_code": "10873929",
+      "old_qty": 0.0,
+      "new_qty": 100
+    },
+    {
+      "Id": "a2ATP000002mbtN2AQ",
+      "product_type": "Reagents",
+      "item_code": "10873930",
+      "old_qty": 0.0,
+      "new_qty": 100
+    },
+    {
+      "Id": "a2ATP000002mbtM2AQ",
+      "product_type": "Reagents",
+      "item_code": "10873931",
+      "old_qty": 0.0,
+      "new_qty": 100
+    },
+    {
+      "Id": "a2ATP000002mbtL2AQ",
+      "product_type": "Reagents",
+      "item_code": "10873932",
+      "old_qty": 0.0,
+      "new_qty": 100
+    },
+    {
+      "Id": "a2ATP000002mbtJ2AQ",
+      "product_type": "Reagents",
+      "item_code": "10873934",
+      "old_qty": 0.0,
+      "new_qty": 100
+    },
+    {
+      "Id": "a2ATP000002mbsS2AQ",
+      "product_type": "Reagents",
+      "item_code": "96406119",
+      "old_qty": 0.0,
+      "new_qty": 100
+    },
+    {
+      "Id": "a2ATP000002mbsT2AQ",
+      "product_type": "Reagents",
+      "item_code": "BT565104",
+      "old_qty": 0.0,
+      "new_qty": 100
+    }
+  ]
+}

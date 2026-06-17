@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% block title %}New Stability Row — Admin{% endblock %}
+{% block content %}
+<div class="container">
+  <div class="page-header flex justify-between items-center">
+    <h1>New Stability Row</h1>
+    <a href="{{ url_for('admin.coag_stability') }}" class="btn btn-ghost btn-sm">← Back</a>
+  </div>
+  <div class="card">
+    <div class="card-body">
+    <form method="POST">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;max-width:680px">
+        <div style="grid-column:1/-1">
+          <label class="form-label">SKU <span style="color:red">*</span></label>
+          <input name="sku" type="text" class="form-control" placeholder="SAI_B4219-1" required>
+        </div>
+        {% for g in range(1,6) %}
+        <div>
+          <label class="form-label">On-board G{{ g }} (hrs)</label>
+          <input name="onboard_hrs_g{{ g }}" type="number" step="any" class="form-control">
+        </div>
+        {% endfor %}
+        <div>
+          <label class="form-label">Refrigerated (hrs)</label>
+          <input name="refrigerated_hrs" type="number" step="any" class="form-control">
+        </div>
+        <div>
+          <label class="form-label">Frozen (hrs)</label>
+          <input name="frozen_hrs" type="number" step="any" class="form-control">
+        </div>
+        <div>
+          <label class="form-label">Routine Storage</label>
+          <input name="routine_storage" list="storage-list" class="form-control" placeholder="On-Board">
+          <datalist id="storage-list"><option value="On-Board"><option value="Refrigerated"></datalist>
+        </div>
+        <div>
+          <label class="form-label">Batch Storage</label>
+          <input name="batch_storage" list="storage-list" class="form-control">
+        </div>
+        <div>
+          <label class="form-label">Vials/Batch</label>
+          <input name="vials_per_batch" type="number" class="form-control">
+        </div>
+        <div>
+          <label class="form-label">Default Batches/Yr</label>
+          <input name="default_batches_yr" type="number" class="form-control" placeholder="26">
+        </div>
+      </div>
+      <div style="margin-top:1.25rem;display:flex;gap:.75rem">
+        <button type="submit" class="btn btn-primary">Add</button>
+        <a href="{{ url_for('admin.coag_stability') }}" class="btn btn-ghost">Cancel</a>
+      </div>
+    </form>
+    </div>
+  </div>
+</div>
+{% endblock %}

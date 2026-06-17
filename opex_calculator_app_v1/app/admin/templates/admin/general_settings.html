@@ -1,0 +1,107 @@
+{% extends "base.html" %}
+{% block title %}General Settings — Admin{% endblock %}
+{% block content %}
+<div class="container">
+
+  <div class="page-header flex justify-between items-center">
+    <div>
+      <h1>General Settings</h1>
+      <p class="text-muted">Global defaults for all instrument groups</p>
+    </div>
+    <a href="{{ url_for('admin.dashboard') }}" class="btn btn-ghost btn-sm">← Admin</a>
+  </div>
+
+  <form method="POST">
+
+    {# ── Coagulation defaults ───────────────────────────────────────────── #}
+    <div class="card mb-3">
+      <div class="card-header"><h2>Coagulation Defaults</h2></div>
+      <div class="card-body" style="display:grid;gap:1.25rem;max-width:520px">
+
+        <div>
+          <label class="form-label">Working Hours / Day
+            <span class="text-muted" style="font-size:.8rem">(affects stability mode: &lt;12h → Refrigerated)</span>
+          </label>
+          <input name="hours_per_day" type="number" min="1" max="24"
+                 value="{{ settings.hours_per_day }}"
+                 class="form-control" style="width:120px">
+        </div>
+
+        <div>
+          <label class="form-label">Default Annual Batches
+            <span class="text-muted" style="font-size:.8rem">(used when assay doesn't specify batch frequency)</span>
+          </label>
+          <input name="default_batches" type="number" min="1" max="365"
+                 value="{{ settings.default_batches }}"
+                 class="form-control" style="width:120px">
+        </div>
+
+        <div>
+          <label class="form-label">Default Repeat Rate %
+            <span class="text-muted" style="font-size:.8rem">(used when not supplied by form)</span>
+          </label>
+          <input name="repeat_rate_pct" type="number" min="0" max="100" step="0.5"
+                 value="{{ settings.repeat_rate_pct }}"
+                 class="form-control" style="width:120px">
+        </div>
+
+      </div>
+    </div>
+
+    {# ── XLSM Bridge ────────────────────────────────────────────────────── #}
+    <div class="card mb-3">
+      <div class="card-header"><h2>XLSM Bridge</h2></div>
+      <div class="card-body" style="max-width:620px">
+
+        <div style="display:flex;align-items:flex-start;gap:1rem;margin-bottom:1rem">
+          <label class="form-label" style="margin:0;padding-top:2px;min-width:200px">
+            Enable XLSM side-by-side comparison
+          </label>
+          <div style="display:flex;gap:1.5rem;align-items:center">
+            <label style="display:flex;align-items:center;gap:.4rem;cursor:pointer">
+              <input type="radio" name="xlsm_enabled" value="1"
+                     {% if settings.xlsm_enabled %}checked{% endif %}>
+              <span>Enabled</span>
+            </label>
+            <label style="display:flex;align-items:center;gap:.4rem;cursor:pointer">
+              <input type="radio" name="xlsm_enabled" value="0"
+                     {% if not settings.xlsm_enabled %}checked{% endif %}>
+              <span>Disabled</span>
+            </label>
+          </div>
+        </div>
+
+        <div style="padding:.75rem;background:var(--surface,#f8f9fa);border-radius:4px;
+                    font-size:.82rem;color:var(--muted);border:1px solid var(--border)">
+          <strong>Requirements:</strong> Windows only · pywin32 installed ·
+          <code>OPEX_XLSM_PATH</code> environment variable set to the full path of
+          <code>OrigOpex.xlsm</code> (or <code>COAG_ALL.xlsm</code>).<br><br>
+          When enabled, every coag calculation also drives the XLSM workbook via Excel COM
+          and shows quantities side-by-side so you can spot discrepancies instantly.<br><br>
+          {% if settings.xlsm_enabled %}
+            {% set env_path = config.get('OPEX_XLSM_PATH') or config.get('COAG_XLSM_PATH') %}
+            {% if env_path %}
+            <span style="color:var(--green,green)">✅ Path configured:
+              <code>{{ env_path }}</code></span>
+            {% else %}
+            <span style="color:var(--orange,orange)">⚠️ Enabled but
+              <code>OPEX_XLSM_PATH</code> is not set — bridge will be inactive.
+              Add it to your <code>.env</code> file.</span>
+            {% endif %}
+          {% endif %}
+        </div>
+
+      </div>
+    </div>
+
+    {# ── Future sections go here ─────────────────────────────────────────── #}
+    {# e.g. Hematology defaults, API settings, etc. #}
+
+    <div style="padding:.5rem 0">
+      <button type="submit" class="btn btn-primary">Save Settings</button>
+      <a href="{{ url_for('admin.dashboard') }}" class="btn btn-ghost" style="margin-left:.5rem">Cancel</a>
+    </div>
+
+  </form>
+</div>
+{% endblock %}

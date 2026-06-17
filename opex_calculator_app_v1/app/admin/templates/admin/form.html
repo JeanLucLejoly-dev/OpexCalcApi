@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% block title %}{{ title }} — Admin{% endblock %}
+{% block content %}
+<div class="container-narrow">
+  <div class="page-header flex justify-between items-center">
+    <h1>{{ title }}</h1>
+    <button onclick="history.back()" class="btn btn-ghost btn-sm">← Back</button>
+  </div>
+
+  <div class="card">
+    <div class="card-body">
+      <form method="POST">
+        {% for field in fields %}
+        <div class="form-group mb-2">
+          <label>{{ field.label }}{% if field.get('required') %} <span style="color:var(--error)">*</span>{% endif %}</label>
+
+          {% if field.type == 'textarea' %}
+            <textarea name="{{ field.name }}" class="form-control"
+              {% if field.get('required') %}required{% endif %}>{{ field.get('value', '') or '' }}</textarea>
+
+          {% elif field.type == 'checkbox' %}
+            <div class="checkbox-group">
+              <input type="checkbox" name="{{ field.name }}" id="{{ field.name }}"
+                {% if field.get('value') %}checked{% endif %}>
+              <label for="{{ field.name }}" style="text-transform:none;letter-spacing:normal;font-size:13px;color:var(--text)">
+                {{ field.label }}
+              </label>
+            </div>
+
+          {% elif field.type == 'select' %}
+            <select name="{{ field.name }}" class="form-control">
+              {% for opt in field.options %}
+              <option value="{{ opt }}" {% if opt == (field.get('value', '')|string) %}selected{% endif %}>
+                {{ opt }}
+              </option>
+              {% endfor %}
+            </select>
+
+          {% else %}
+            <input type="{{ field.type }}" name="{{ field.name }}" class="form-control"
+              value="{{ field.get('value', '') if field.get('value') is not none else '' }}"
+              {% if field.get('step') %}step="{{ field.step }}"{% endif %}
+              {% if field.get('required') %}required{% endif %}
+              {% if field.get('readonly') %}readonly style="background:var(--light);color:var(--muted)"{% endif %}>
+          {% endif %}
+
+          {% if field.get('hint') %}
+            <span class="form-hint">{{ field.hint }}</span>
+          {% endif %}
+        </div>
+        {% endfor %}
+
+        <div class="flex justify-between mt-3">
+          <button onclick="history.back()" type="button" class="btn btn-outline">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}

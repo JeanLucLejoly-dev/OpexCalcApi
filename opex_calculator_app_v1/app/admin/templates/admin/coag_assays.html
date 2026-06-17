@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+{% block title %}Coag Assays — Admin{% endblock %}
+{% block content %}
+<div class="container">
+  <div class="admin-header">
+    <div class="flex justify-between items-center"><h2>Coag Assays</h2><a href="{{ url_for('admin.add_coag_assay') }}" class="btn btn-primary btn-sm">+ Add New</a></div>
+  </div>
+
+  <p style="color:#666;font-size:.9rem;margin-bottom:1rem">
+    Reference constants read from <strong>non-SUK (SAI Only) rows 15-24 and 27-35</strong>.
+    You can edit tests/kit values here if they change between workbook versions.
+    The flag columns (QC groups, OVB, SHP, etc.) reflect formula logic and are set by the seeder only.
+    Re-run <code>seed_coag.py</code> to reload all values from the workbook.
+  </p>
+
+  <table class="admin-table">
+    <thead>
+      <tr>
+        <th>Key</th>
+        <th>Display Name</th>
+        <th>Primary SKU</th>
+        <th>Material #</th>
+        <th style="text-align:right">Tests/Kit<br><span style="font-weight:normal;font-size:.75rem">Small</span></th>
+        <th style="text-align:right">Med</th>
+        <th style="text-align:right">Lrg</th>
+        <th style="text-align:center">Ctrl N</th>
+        <th style="text-align:center">Ctrl P</th>
+        <th style="text-align:center">Hep Ctrl</th>
+        <th style="text-align:center">ProC</th>
+        <th style="text-align:center">Apix</th>
+        <th style="text-align:center">OVB</th>
+        <th style="text-align:center">SHP</th>
+        <th style="text-align:center">Cuv.</th>
+        <th style="text-align:right">Clean%</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for item in items %}
+      <tr>
+        <td style="font-family:monospace;font-size:.8rem;color:var(--blue)">{{ item.assay_key }}</td>
+        <td style="font-weight:500">{{ item.display_name }}</td>
+        <td style="font-family:monospace;font-size:.8rem">{{ item.reagent_sku }}</td>
+        <td style="font-family:monospace;font-size:.8rem;color:#666">{{ item.mat_number }}</td>
+        <td style="text-align:right;font-family:monospace">{{ item.tests_per_kit }}</td>
+        <td style="text-align:right;font-family:monospace;color:#999">{{ item.tests_per_kit_medium or '—' }}</td>
+        <td style="text-align:right;font-family:monospace;color:#999">{{ item.tests_per_kit_large or '—' }}</td>
+        {% for flag in [item.ctrl_n_applies, item.ctrl_p_applies, item.hep_ctrl_applies, item.proc_ctrl_applies, item.apix_ctrl_applies, item.needs_ovb, item.needs_shp, item.uses_cuvettes] %}
+        <td style="text-align:center;color:{% if flag %}var(--blue){% else %}#ccc{% endif %}">{{ '✓' if flag else '—' }}</td>
+        {% endfor %}
+        <td style="text-align:right;font-family:monospace">{{ "%.0f%%"|format(item.clean_fraction*100) }}</td>
+        <td class="actions" style="white-space:nowrap">
+          <a href="{{ url_for('admin.edit_coag_assay', id=item.id) }}" class="btn btn-sm btn-outline">Edit</a>
+          <form method="POST" action="{{ url_for('admin.delete_coag_assay', id=item.id) }}" style="display:inline"
+                onsubmit="return confirm('Delete ' + item.assay_key + '?');">
+            <button type="submit" class="btn btn-sm btn-outline"
+                    style="color:var(--red,#c00);border-color:var(--red,#c00)">Delete</button>
+          </form>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  <p style="color:#666;margin-top:.5rem">{{ items|length }} assays. Flag columns (✓/—) are read-only — re-seed to change.</p>
+</div>
+{% endblock %}

@@ -1,0 +1,108 @@
+{% extends "base.html" %}
+{% block title %}Coag Protocols — Admin{% endblock %}
+{% block content %}
+<div class="container">
+  <div class="admin-header" style="display:flex;justify-content:space-between;align-items:center">
+    <h2>Test Protocols (Coag)</h2>
+    <div style="display:flex;gap:.5rem;align-items:center">
+      <a href="{{ url_for('admin.coag_assay_chain_index') }}" class="btn btn-outline btn-sm" style="font-size:.8rem">🔗 Assay Chain View</a>
+      <a href="{{ url_for('admin.coag_er_diagram') }}" class="btn btn-outline btn-sm" style="font-size:.8rem">📊 ER Diagram</a>
+      <a href="{{ url_for('admin.add_coag_protocol') }}" class="btn btn-primary btn-sm">+ Add New</a>
+    </div>
+  </div>
+
+  {% if selected_assay %}
+  <!-- Relationship panel: shown when filtered to one assay -->
+  <div style="background:#f0f7ff;border:1px solid #bfdbfe;border-radius:var(--radius);
+              padding:.75rem 1rem;margin-bottom:1rem;font-size:.82rem">
+    <div style="display:flex;align-items:center;gap:.75rem;flex-wrap:wrap">
+      <strong style="color:#1d4ed8">🔗 {{ selected_assay }} — Linked products:</strong>
+      <a href="{{ url_for('admin.coag_assay_chain', assay_name=selected_assay) }}"
+         style="color:var(--blue);font-weight:600">View full product chain →</a>
+      &nbsp;·&nbsp;
+      <a href="{{ url_for('admin.coag_reagent_consumables', protocol=items[0].protocol_name if items else '') }}"
+         style="color:var(--blue)">CoagReagentConsumable rows</a>
+      &nbsp;·&nbsp;
+      <a href="{{ url_for('admin.consumables', category='coagulation') }}?assay_key={{ selected_assay }}"
+         style="color:var(--blue)">QC / Calibrators / Accessories</a>
+    </div>
+  </div>
+  {% endif %}
+
+  <p style="color:#666;font-size:.9rem;margin-bottom:.75rem">
+    Seeded from <strong>Test Protocols (Coag)</strong> sheet rows 10–133.
+    Each row = one assay × one pack-size variant.  Multiple rows per assay name = different
+    SKU sizes (smallest first, marked <strong>Default</strong>).
+    <code>tests_per_kit</code> (col N) = floor((vial_vol − dead_vol) / vol_per_test) × vials/kit.
+    <br>
+    <span style="color:#e07b00">⚠</span>
+    The <strong>non-SUK engine</strong> uses the values in <em>Coag Assays → tests_per_kit</em>
+    (from non-SUK rows 15-24), which differ slightly from the protocol-level values here.
+    Both are sourced from the workbook; the non-SUK values include operational adjustments
+    (e.g. Heparin = 180 = 2 × 90 to enforce a 2-kit minimum).
+  </p>
+
+  <div class="filter-bar" style="margin-bottom:1rem;display:flex;align-items:center;gap:.5rem;flex-wrap:wrap">
+    <strong>Filter by assay:</strong>
+    <a href="{{ url_for('admin.coag_protocols') }}"
+       class="btn btn-sm {% if not selected_assay %}btn-primary{% else %}btn-outline{% endif %}">All ({{ items|length if not selected_assay else '' }})</a>
+    {% for name in assay_names %}
+    <a href="{{ url_for('admin.coag_protocols', assay=name) }}"
+       class="btn btn-sm {% if name == selected_assay %}btn-primary{% else %}btn-outline{% endif %}"
+       style="white-space:nowrap">{{ name }}</a>
+    {% endfor %}
+  </div>
+
+  {% if items %}
+  <div style="overflow-x:auto">
+    <table class="admin-table">
+      <thead>
+        <tr>
+          <th style="text-align:right">Row</th>
+          <th>Assay</th>
+          <th>Protocol Name</th>
+          <th>R1 SKU</th>
+          <th style="text-align:right">Vol/test<br><span style="font-weight:normal;font-size:.7rem">µL</span></th>
+          <th style="text-align:right">Vial<br><span style="font-weight:normal;font-size:.7rem">µL</span></th>
+          <th style="text-align:right">Dead<br><span style="font-weight:normal;font-size:.7rem">µL</span></th>
+          <th style="text-align:right">Tests/<br>vial</th>
+          <th style="text-align:right">Vials/<br>kit</th>
+          <th style="text-align:right;font-weight:700">Tests/<br>kit</th>
+          <th>R2 SKU</th>
+          <th style="text-align:right">R2 tpk</th>
+          <th>R3 SKU</th>
+          <th style="text-align:center">Default</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for item in items %}
+        <tr {% if item.is_default %}style="font-weight:600;background:var(--light)"{% endif %}>
+          <td style="text-align:right;color:#999;font-size:.8rem">{{ item.source_row }}</td>
+          <td>{{ item.assay_name }}</td>
+          <td style="font-size:.8rem;color:#666;font-family:monospace">{{ item.protocol_name or '—' }}</td>
+          <td style="font-family:monospace;font-size:.85rem;color:var(--blue)">{{ item.r1_sku or '—' }}</td>
+          <td style="text-align:right;font-family:monospace">{{ item.r1_vol_ul or '—' }}</td>
+          <td style="text-align:right;font-family:monospace">{{ "{:,.0f}".format(item.r1_vial_ul) if item.r1_vial_ul else '—' }}</td>
+          <td style="text-align:right;font-family:monospace">{{ item.r1_dead_ul or '—' }}</td>
+          <td style="text-align:right;font-family:monospace">{{ "%.1f"|format(item.r1_tests_per_vial) if item.r1_tests_per_vial else '—' }}</td>
+          <td style="text-align:right;font-family:monospace">{{ item.r1_vials_per_kit or '—' }}</td>
+          <td style="text-align:right;font-family:monospace;font-weight:700;color:var(--blue)">
+            {{ "%.0f"|format(item.r1_tests_per_kit) if item.r1_tests_per_kit else '—' }}
+          </td>
+          <td style="font-family:monospace;font-size:.8rem;color:#666">{{ item.r2_sku or '—' }}</td>
+          <td style="text-align:right;font-family:monospace;font-size:.85rem">{{ "%.0f"|format(item.r2_tests_per_kit) if item.r2_tests_per_kit else '—' }}</td>
+          <td style="font-family:monospace;font-size:.8rem;color:#666">{{ item.r3_sku or '—' }}</td>
+          <td style="text-align:center">{% if item.is_default %}✓{% endif %}</td>
+          <td style="white-space:nowrap"><a href="{{ url_for('admin.coag_protocol_edit', id=item.id) }}" style="font-size:.8rem;color:var(--blue)">Edit</a> &nbsp;<form method="POST" action="{{ url_for('admin.delete_coag_protocol', id=item.id) }}" style="display:inline" onsubmit="return confirm('Delete protocol ' + item.protocol_name + '?');"><button type="submit" class="btn btn-sm btn-outline" style="font-size:.75rem;color:var(--red,#c00);border-color:var(--red,#c00)">Delete</button></form></td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  <p style="color:#666;margin-top:.5rem">{{ items|length }} protocol rows{% if selected_assay %} for <strong>{{ selected_assay }}</strong>{% endif %}.</p>
+  {% else %}
+  <p>No protocols found. Run <code>python seed_coag.py</code> to populate.</p>
+  {% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block title %}New Reagent Consumable Row — Admin{% endblock %}
+{% block content %}
+<div class="container">
+  <div class="page-header flex justify-between items-center">
+    <h1>New Reagent Consumable Row</h1>
+    <a href="{{ url_for('admin.coag_reagent_consumables') }}" class="btn btn-ghost btn-sm">← Back</a>
+  </div>
+  <div class="card">
+    <div class="card-body">
+    <form method="POST">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;max-width:680px">
+        <div style="grid-column:1/-1">
+          <label class="form-label">Protocol Name <span style="color:red">*</span></label>
+          <input name="protocol_name" list="proto-list" class="form-control" required>
+          <datalist id="proto-list">{% for p in protocols %}<option value="{{ p }}">{% endfor %}</datalist>
+        </div>
+        <div>
+          <label class="form-label">Analyser Code <span style="color:red">*</span></label>
+          <input name="analyser_code" list="analyser-list" class="form-control" required>
+          <datalist id="analyser-list">{% for a in analysers %}<option value="{{ a }}">{% endfor %}</datalist>
+        </div>
+        <div>
+          <label class="form-label">Consumable No <small class="text-muted">(1 or 2)</small></label>
+          <input name="consumable_no" type="number" class="form-control" value="1">
+        </div>
+        <div style="grid-column:1/-1">
+          <label class="form-label">SKU <span style="color:red">*</span></label>
+          <input name="sku" type="text" class="form-control" placeholder="SAI_96406313" required>
+        </div>
+        <div>
+          <label class="form-label">Vol/Test (µL)</label>
+          <input name="vol_per_test_ul" type="number" step="any" class="form-control" value="0">
+        </div>
+        <div>
+          <label class="form-label">Vol/Pack (mL)</label>
+          <input name="vol_per_pack_ml" type="number" step="any" class="form-control">
+        </div>
+        <div>
+          <label class="form-label">Annual Base Rinse (µL) <small class="text-muted">rinse+shutdown</small></label>
+          <input name="annual_base_rinse_ul" type="number" step="any" class="form-control" value="0">
+        </div>
+        <div>
+          <label class="form-label">Startup µL/Assay/Yr</label>
+          <input name="startup_ul_per_assay_yr" type="number" step="any" class="form-control" value="0">
+        </div>
+      </div>
+      <div style="margin-top:1.25rem;display:flex;gap:.75rem">
+        <button type="submit" class="btn btn-primary">Add</button>
+        <a href="{{ url_for('admin.coag_reagent_consumables') }}" class="btn btn-ghost">Cancel</a>
+      </div>
+    </form>
+    </div>
+  </div>
+</div>
+{% endblock %}

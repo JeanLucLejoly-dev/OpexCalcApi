@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+{% block title %}Coag Settings — Admin{% endblock %}
+{% block content %}
+<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1.5rem">
+  <h1>Coag Calculator Settings</h1>
+  <a href="{{ url_for('admin.dashboard') }}" class="btn btn-ghost btn-sm">← Dashboard</a>
+</div>
+
+{% with messages = get_flashed_messages(with_categories=true) %}
+  {% for cat, msg in messages %}
+  <div class="alert alert-{{ cat }}" style="margin-bottom:1rem">{{ msg }}</div>
+  {% endfor %}
+{% endwith %}
+
+<div class="card" style="max-width:560px">
+  <div class="card-header"><h2>Global Defaults</h2></div>
+  <form method="POST" style="padding:1.5rem;display:flex;flex-direction:column;gap:1.25rem">
+
+    <div>
+      <label style="font-weight:600;display:block;margin-bottom:.3rem">
+        Working Hours / Day
+      </label>
+      <input name="hours_per_day" type="number" min="1" max="24"
+             value="{{ settings.hours_per_day }}"
+             style="width:120px;padding:.5rem;border:1px solid var(--border);border-radius:4px">
+      <div style="font-size:.8rem;color:var(--muted);margin-top:.3rem">
+        Controls reagent storage mode selection.<br>
+        <strong>&lt; 12 h</strong> → Refrigerated stability used (e.g. ORHO37: 192 h → 5 kits/yr at 1 000 tests/yr).<br>
+        <strong>≥ 12 h</strong> → On-Board stability used (group-specific from Reagent Master).
+      </div>
+    </div>
+
+    <div>
+      <label style="font-weight:600;display:block;margin-bottom:.3rem">
+        Default Batches / Year
+      </label>
+      <input name="default_batches" type="number" min="1" max="365"
+             value="{{ settings.default_batches }}"
+             style="width:120px;padding:.5rem;border:1px solid var(--border);border-radius:4px">
+      <div style="font-size:.8rem;color:var(--muted);margin-top:.3rem">
+        Used when an assay has no defined batch frequency (Test Protocols col CA = #N/A).<br>
+        Default 26 = every 2 weeks.
+      </div>
+    </div>
+
+    <div>
+      <label style="font-weight:600;display:block;margin-bottom:.3rem">
+        Default Repeat Rate (%)
+      </label>
+      <input name="repeat_rate_pct" type="number" min="0" max="100" step="0.5"
+             value="{{ settings.repeat_rate_pct }}"
+             style="width:120px;padding:.5rem;border:1px solid var(--border);border-radius:4px">
+      <div style="font-size:.8rem;color:var(--muted);margin-top:.3rem">
+        Pre-fills the repeat rate field in the calculator when not specified.
+      </div>
+    </div>
+
+    <div style="padding-top:.5rem;border-top:1px solid var(--border);display:flex;gap:1rem">
+      <button type="submit" class="btn btn-primary">Save Settings</button>
+    </div>
+  </form>
+</div>
+
+<div style="margin-top:2rem;color:var(--muted);font-size:.8rem">
+  <strong>Stability group assignments:</strong>
+  CN-6000/6500/3000/3500 + CS-5100 = Group 1 &nbsp;·&nbsp;
+  CS-2500/2400 = Group 2 &nbsp;·&nbsp;
+  CS-1600 = Group 3 &nbsp;·&nbsp;
+  CA-600 / CA-660 = Group 4<br>
+  View per-product stability data at
+  <a href="{{ url_for('admin.coag_stability') }}">Coag Stability</a>.
+</div>
+{% endblock %}

@@ -1,0 +1,4 @@
+# Dependencies for sf_test.py
+# Install with:  pip install -r requirements-sf-test.txt
+simple-salesforce>=1.12.5
+python-dotenv>=1.0.0

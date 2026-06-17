@@ -1,0 +1,272 @@
+{% extends "base.html" %}
+{% block title %}Coag ER Diagram — Admin{% endblock %}
+{% block content %}
+<div class="container" style="max-width:1100px">
+  <div style="display:flex;align-items:center;gap:1rem;margin-bottom:1.25rem">
+    <a href="{{ url_for('admin.coag_assay_chain_index') }}" style="color:var(--muted);text-decoration:none;font-size:.8rem">← Assay Chain</a>
+    <h2 style="margin:0">Coag Tables — Entity Relationship</h2>
+  </div>
+
+  <div style="background:#fff;border:1px solid var(--border);border-radius:var(--radius);padding:1.5rem;overflow-x:auto">
+    <svg viewBox="0 0 1020 640" xmlns="http://www.w3.org/2000/svg"
+         style="width:100%;max-width:1020px;font-family:'DM Sans',system-ui,sans-serif;font-size:12px">
+
+      <defs>
+        <marker id="arr" markerWidth="8" markerHeight="8" refX="7" refY="3.5" orient="auto">
+          <path d="M0,0 L8,3.5 L0,7 L1.5,3.5 Z" fill="#005baa"/>
+        </marker>
+        <marker id="arr-muted" markerWidth="8" markerHeight="8" refX="7" refY="3.5" orient="auto">
+          <path d="M0,0 L8,3.5 L0,7 L1.5,3.5 Z" fill="#94a3b8"/>
+        </marker>
+        <marker id="crow" markerWidth="12" markerHeight="8" refX="0" refY="4" orient="auto">
+          <path d="M0,4 L6,0 M0,4 L6,8 M6,4 L12,0 M6,4 L12,8" stroke="#005baa" stroke-width="1.2" fill="none"/>
+        </marker>
+        <filter id="shadow">
+          <feDropShadow dx="0" dy="2" stdDeviation="3" flood-opacity="0.08"/>
+        </filter>
+      </defs>
+
+      <!-- ═══════════════════════════════════════════════════════════════
+           TABLE: CoagProtocol  (top-left)
+      ══════════════════════════════════════════════════════════════════ -->
+      <g filter="url(#shadow)">
+        <rect x="20" y="30" width="270" height="350" rx="6" fill="white" stroke="#dde3ec" stroke-width="1.5"/>
+        <rect x="20" y="30" width="270" height="34" rx="6" fill="#0d1b2e"/>
+        <rect x="20" y="50" width="270" height="14" rx="0" fill="#0d1b2e"/>
+        <text x="34" y="52" fill="white" font-weight="700" font-size="13">CoagProtocol</text>
+        <text x="220" y="52" fill="#94a3b8" font-size="10">coag_protocols</text>
+
+        <!-- PK -->
+        <text x="34" y="82" fill="#f47920" font-weight="600">PK</text>
+        <text x="58" y="82" fill="#1a2840">id</text>
+        <text x="200" y="82" fill="#6b7a96" font-size="10">INTEGER</text>
+
+        <!-- Fields -->
+        {% set cp_fields = [
+          ('assay_name',        'TEXT',    'Engine lookup key'),
+          ('protocol_name',     'TEXT',    'FK → CoagReagentConsumable'),
+          ('r1_sku',            'TEXT',    'FK → Consumable.sku (R1)'),
+          ('r1_tests_per_kit',  'REAL',    'Reagent packs formula'),
+          ('r2_sku',            'TEXT',    'FK → Consumable.sku (R2)'),
+          ('r2_tests_per_kit',  'REAL',    ''),
+          ('r3_sku',            'TEXT',    'FK → Consumable.sku (R3)'),
+          ('cal_sku',           'TEXT',    'FK → Consumable.sku (cal)'),
+          ('cal_vials_per_run', 'REAL',    ''),
+          ('n_qc_levels',       'INTEGER', 'BW col from TP'),
+          ('replications',      'INTEGER', 'TP col D'),
+          ('is_default',        'BOOLEAN', 'DEFAULT flag'),
+          ('bundle_mat_number', 'TEXT',    'Apttus output mat override'),
+        ] %}
+        {% for name, dtype, hint in cp_fields %}
+        <text x="34" y="{{ 100 + loop.index0*19 }}" fill="#1a2840">{{ name }}</text>
+        <text x="200" y="{{ 100 + loop.index0*19 }}" fill="#94a3b8" font-size="10">{{ dtype }}</text>
+        {% if 'FK' in hint %}
+        <rect x="26" y="{{ 91  + loop.index0*19 }}" width="4" height="10" rx="2" fill="#005baa"/>
+        {% endif %}
+        {% endfor %}
+        <line x1="20" y1="92" x2="290" y2="92" stroke="#dde3ec"/>
+      </g>
+
+      <!-- ═══════════════════════════════════════════════════════════════
+           TABLE: Consumable  (top-right)
+      ══════════════════════════════════════════════════════════════════ -->
+      <g filter="url(#shadow)">
+        <rect x="380" y="30" width="280" height="390" rx="6" fill="white" stroke="#dde3ec" stroke-width="1.5"/>
+        <rect x="380" y="30" width="280" height="34" rx="6" fill="#005baa"/>
+        <rect x="380" y="50" width="280" height="14" rx="0" fill="#005baa"/>
+        <text x="394" y="52" fill="white" font-weight="700" font-size="13">Consumable</text>
+        <text x="570" y="52" fill="#bfdbfe" font-size="10">consumables</text>
+
+        <text x="394" y="82" fill="#f47920" font-weight="600">PK</text>
+        <text x="418" y="82" fill="#1a2840">id</text>
+        <text x="560" y="82" fill="#6b7a96" font-size="10">INTEGER</text>
+
+        {% set cons_fields = [
+          ('sku',                'TEXT',    'UK — matched by CoagProtocol'),
+          ('mat_number',         'TEXT',    'Apttus/SAP material number'),
+          ('product_name',       'TEXT',    ''),
+          ('instrument_category','TEXT',    '"coagulation"'),
+          ('instrument_family',  'TEXT',    'CA / CS / CN / coag'),
+          ('consumable_type',    'TEXT',    'reagent_kit / qc_control / calibrator / accessory'),
+          ('assay_key',          'TEXT',    'NULL = analyser-wide'),
+          ('scaling_rule',       'TEXT',    'fixed / tests / cal_runs / weekly / daily'),
+          ('vol_per_pack_units', 'REAL',    'Pack size (mL or qty)'),
+          ('vials_per_pack',     'REAL',    'For calibrator/QC'),
+          ('vials_per_run',      'REAL',    'Calibrator vials per run'),
+          ('vials_per_qc_run',   'REAL',    'QC vials per run'),
+          ('qc_frequency',       'TEXT',    '"daily" or "per_run"'),
+          ('role',               'TEXT',    'Engine lookup key'),
+        ] %}
+        {% for name, dtype, hint in cons_fields %}
+        <text x="394" y="{{ 100 + loop.index0*19 }}" fill="#1a2840">{{ name }}</text>
+        <text x="560" y="{{ 100 + loop.index0*19 }}" fill="#94a3b8" font-size="10">{{ dtype }}</text>
+        {% endfor %}
+        <line x1="380" y1="92" x2="660" y2="92" stroke="#dde3ec"/>
+
+        <!-- UK indicator on sku -->
+        <rect x="372" y="91" width="4" height="10" rx="2" fill="#f47920"/>
+        <text x="369" y="100" fill="#f47920" font-size="8" font-weight="700">UK</text>
+      </g>
+
+      <!-- ═══════════════════════════════════════════════════════════════
+           TABLE: CoagReagentConsumable  (bottom-left)
+      ══════════════════════════════════════════════════════════════════ -->
+      <g filter="url(#shadow)">
+        <rect x="20" y="430" width="290" height="185" rx="6" fill="white" stroke="#dde3ec" stroke-width="1.5"/>
+        <rect x="20" y="430" width="290" height="34" rx="6" fill="#6b7a96"/>
+        <rect x="20" y="450" width="290" height="14" rx="0" fill="#6b7a96"/>
+        <text x="34" y="452" fill="white" font-weight="700" font-size="13">CoagReagentConsumable</text>
+        <text x="34" y="465" fill="#e2e8f0" font-size="9">coag_reagent_consumables</text>
+
+        <text x="34" y="482" fill="#f47920" font-weight="600">PK</text>
+        <text x="58" y="482" fill="#1a2840">id</text>
+
+        {% set rc_fields = [
+          ('protocol_name',        'TEXT', 'FK → CoagProtocol.protocol_name'),
+          ('analyser_code',        'TEXT', 'e.g. CS-5100'),
+          ('sku',                  'TEXT', 'FK → Consumable.sku'),
+          ('vol_per_test_ul',      'REAL', 'µL consumed per patient test'),
+          ('vol_per_pack_ml',      'REAL', 'mL per pack for qty calc'),
+          ('annual_base_rinse_ul', 'REAL', 'Fixed rinse vol regardless of workload'),
+          ('startup_ul_per_assay_yr','REAL','Startup volume per year'),
+        ] %}
+        {% for name, dtype, hint in rc_fields %}
+        <text x="34" y="{{ 500 + loop.index0*17 }}" fill="#1a2840">{{ name }}</text>
+        <text x="220" y="{{ 500 + loop.index0*17 }}" fill="#94a3b8" font-size="10">{{ dtype }}</text>
+        {% if 'FK' in hint %}
+        <rect x="26" y="{{ 491 + loop.index0*17 }}" width="4" height="10" rx="2" fill="#005baa"/>
+        {% endif %}
+        {% endfor %}
+        <line x1="20" y1="492" x2="310" y2="492" stroke="#dde3ec"/>
+      </g>
+
+      <!-- ═══════════════════════════════════════════════════════════════
+           TABLE: CoagProductStability  (bottom-right)
+      ══════════════════════════════════════════════════════════════════ -->
+      <g filter="url(#shadow)">
+        <rect x="720" y="30" width="280" height="310" rx="6" fill="white" stroke="#dde3ec" stroke-width="1.5"/>
+        <rect x="720" y="30" width="280" height="34" rx="6" fill="#16a34a"/>
+        <rect x="720" y="50" width="280" height="14" rx="0" fill="#16a34a"/>
+        <text x="734" y="52" fill="white" font-weight="700" font-size="13">CoagProductStability</text>
+        <text x="860" y="52" fill="#bbf7d0" font-size="9">coag_product_stability</text>
+
+        <text x="734" y="82" fill="#f47920" font-weight="600">PK</text>
+        <text x="758" y="82" fill="#1a2840">id</text>
+
+        {% set stab_fields = [
+          ('sku',             'TEXT', 'UK — FK from CoagProtocol.r1_sku'),
+          ('refrigerated_hrs','REAL', 'Used for stab_min calculation'),
+          ('onboard_hrs_g1',  'REAL', 'Group 1: CN/CS-5100'),
+          ('onboard_hrs_g2',  'REAL', 'Group 2: CS-2500/2400'),
+          ('onboard_hrs_g3',  'REAL', 'Group 3: CS-1600'),
+          ('onboard_hrs_g4',  'REAL', 'Group 4: CA-600/660'),
+          ('frozen_hrs',      'REAL', ''),
+          ('routine_storage', 'TEXT', '"On-Board" or "Refrigerated"'),
+          ('batch_storage',   'TEXT', ''),
+          ('vials_per_batch', 'INTEGER','RM col V — stability factor'),
+          ('default_batches_yr','INTEGER',''),
+        ] %}
+        {% for name, dtype, hint in stab_fields %}
+        <text x="734" y="{{ 100 + loop.index0*19 }}" fill="#1a2840">{{ name }}</text>
+        <text x="900" y="{{ 100 + loop.index0*19 }}" fill="#94a3b8" font-size="10">{{ dtype }}</text>
+        {% endfor %}
+        <line x1="720" y1="92" x2="1000" y2="92" stroke="#dde3ec"/>
+
+        <rect x="712" y="91" width="4" height="10" rx="2" fill="#f47920"/>
+        <text x="709" y="100" fill="#f47920" font-size="8" font-weight="700">UK</text>
+      </g>
+
+      <!-- ═══════════════════════════════════════════════════════════════
+           RELATIONSHIPS  (arrows)
+      ══════════════════════════════════════════════════════════════════ -->
+
+      <!-- CoagProtocol.r1_sku → Consumable.sku -->
+      <path d="M290,157 Q340,157 380,138" stroke="#005baa" stroke-width="1.5" fill="none" marker-end="url(#arr)" stroke-dasharray="4,3"/>
+      <text x="305" y="152" fill="#005baa" font-size="9">r1_sku</text>
+
+      <!-- CoagProtocol.r2_sku → Consumable.sku -->
+      <path d="M290,195 Q340,195 380,158" stroke="#005baa" stroke-width="1.5" fill="none" marker-end="url(#arr)" stroke-dasharray="4,3"/>
+      <text x="305" y="191" fill="#005baa" font-size="9">r2_sku</text>
+
+      <!-- CoagProtocol.cal_sku → Consumable.sku -->
+      <path d="M290,252 Q340,252 380,178" stroke="#005baa" stroke-width="1.5" fill="none" marker-end="url(#arr)" stroke-dasharray="4,3"/>
+      <text x="305" y="248" fill="#005baa" font-size="9">cal_sku</text>
+
+      <!-- CoagProtocol.r1_sku → CoagProductStability.sku -->
+      <path d="M290,138 Q550,100 720,100" stroke="#16a34a" stroke-width="1.5" fill="none" marker-end="url(#arr)" stroke-dasharray="5,3"/>
+      <text x="450" y="94" fill="#16a34a" font-size="9">r1_sku → stab.sku</text>
+
+      <!-- CoagProtocol.protocol_name → CoagReagentConsumable.protocol_name -->
+      <path d="M155,380 L155,430" stroke="#6b7a96" stroke-width="1.5" fill="none" marker-end="url(#arr)"/>
+      <text x="160" y="408" fill="#6b7a96" font-size="9">protocol_name</text>
+
+      <!-- CoagReagentConsumable.sku → Consumable.sku -->
+      <path d="M310,516 Q345,516 380,270" stroke="#005baa" stroke-width="1.5" fill="none" marker-end="url(#arr)" stroke-dasharray="4,3"/>
+      <text x="315" y="512" fill="#005baa" font-size="9">RC.sku</text>
+
+      <!-- ═══════════════════════════════════════════════════════════════
+           ENGINE LOGIC NOTES
+      ══════════════════════════════════════════════════════════════════ -->
+      <rect x="20" y="635" width="980" height="1" fill="#dde3ec"/>
+
+    </svg>
+  </div>
+
+  <!-- Legend + engine steps below the diagram -->
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:1.25rem;margin-top:1.25rem">
+
+    <!-- Legend -->
+    <div style="background:#fff;border:1px solid var(--border);border-radius:var(--radius);padding:1rem">
+      <h3 style="font-size:.85rem;margin-bottom:.75rem">Legend</h3>
+      <div style="display:flex;flex-direction:column;gap:.5rem;font-size:.82rem">
+        <div style="display:flex;align-items:center;gap:.6rem">
+          <svg width="32" height="14"><path d="M0,7 L28,7" stroke="#005baa" stroke-width="1.5" stroke-dasharray="4,3" marker-end="url(#arr)"/></svg>
+          FK join — engine reads Consumable to resolve mat# and description
+        </div>
+        <div style="display:flex;align-items:center;gap:.6rem">
+          <svg width="32" height="14"><path d="M0,7 L28,7" stroke="#16a34a" stroke-width="1.5" stroke-dasharray="5,3" marker-end="url(#arr)"/></svg>
+          Stability lookup — used to compute stab_min floor
+        </div>
+        <div style="display:flex;align-items:center;gap:.6rem">
+          <svg width="32" height="14"><path d="M0,7 L28,7" stroke="#6b7a96" stroke-width="1.5" marker-end="url(#arr)"/></svg>
+          String join — protocol_name is not a DB foreign key, matched by string equality
+        </div>
+        <div style="display:flex;align-items:center;gap:.6rem">
+          <span style="background:#f47920;color:#fff;font-size:.7rem;font-weight:700;padding:.1rem .35rem;border-radius:3px">PK</span>
+          Primary key
+        </div>
+        <div style="display:flex;align-items:center;gap:.6rem">
+          <span style="background:#f47920;color:#fff;font-size:.7rem;font-weight:700;padding:.1rem .35rem;border-radius:3px">UK</span>
+          Unique key (effectively referenced as FK by the engine)
+        </div>
+      </div>
+    </div>
+
+    <!-- Engine join steps -->
+    <div style="background:#fff;border:1px solid var(--border);border-radius:var(--radius);padding:1rem">
+      <h3 style="font-size:.85rem;margin-bottom:.75rem">Engine join order (coag_general.py)</h3>
+      <ol style="font-size:.8rem;color:#374151;padding-left:1.1rem;display:flex;flex-direction:column;gap:.45rem">
+        <li><strong>CoagProtocol</strong> WHERE assay_name=X AND is_default=True → gives R1/R2 SKUs, n_qc_levels, replications</li>
+        <li><strong>Consumable</strong> WHERE sku=r1_sku → mat_number, product_name for output</li>
+        <li><strong>CoagProductStability</strong> WHERE sku=r1_sku → refrigerated_hrs, vials_per_batch → stab_min floor</li>
+        <li><strong>CoagReagentConsumable</strong> WHERE protocol_name=X AND analyser_code=Y → extra liquid volumes (Clean I/II, rinse)</li>
+        <li><strong>Consumable</strong> WHERE consumable_type='qc_control' AND (assay_key=X OR assay_key IS NULL) → QC materials</li>
+        <li><strong>Consumable</strong> WHERE consumable_type='calibrator' AND assay_key=X → explicit calibrators</li>
+        <li><strong>Consumable</strong> WHERE consumable_type='accessory' AND (assay_key=X OR NULL) AND instrument_family matches → accessories</li>
+        <li>Fixed CPQ items hardcoded in engine (CW742798, CC907148, AW152784, CR323182, ORKL17)</li>
+      </ol>
+    </div>
+  </div>
+
+  <div style="background:#fffbeb;border:1px solid #fde68a;border-radius:var(--radius);padding:.75rem 1rem;margin-top:.75rem;font-size:.8rem;color:#92400e">
+    <strong>Key design notes:</strong>
+    <ul style="margin-top:.35rem;padding-left:1.1rem;display:flex;flex-direction:column;gap:.3rem">
+      <li><strong>QC controls have no assay_key</strong> — all coag QC is analyser-wide (Ci-Trol runs once daily for the whole instrument). assay_key=NULL in the QC rows means "applies to all assays".</li>
+      <li><strong>CoagReagentConsumable joins by protocol_name string</strong> (not a DB FK) — no referential integrity enforced. If a protocol is renamed/deleted, orphaned RC rows won't cascade-delete.</li>
+      <li><strong>Consumable.instrument_family</strong> gates accessories — same mat# exists as separate rows for each analyser family (CA-600, CS-5100, etc.).</li>
+      <li><strong>CoagProtocol.bundle_mat_number</strong> overrides the mat_number output for the Apttus integration (e.g. APTT FSL small and large packs both output as 10873832 in Salesforce).</li>
+      <li><strong>stab_min formula:</strong> ceil(8760 / (refrigerated_hrs × vials_per_batch)) — uses refrigerated_hrs always, regardless of instrument type, because all production bundles have Refrigerate_Reagents=Yes in CPQ.</li>
+    </ul>
+  </div>
+</div>
+{% endblock %}

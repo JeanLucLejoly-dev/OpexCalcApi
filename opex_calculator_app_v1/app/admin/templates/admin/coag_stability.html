@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+{% block title %}Coag Stability Data — Admin{% endblock %}
+{% block content %}
+<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1.5rem">
+  <h1>Coag Product Stability</h1>
+  <div style="display:flex;gap:.5rem">
+    <a href="{{ url_for('admin.add_coag_stability') }}" class="btn btn-primary btn-sm">+ Add New</a>
+    <a href="{{ url_for('admin.dashboard') }}" class="btn btn-ghost btn-sm">← Dashboard</a>
+  </div>
+</div>
+
+<div class="card mb-3">
+  <div style="padding:1rem;border-bottom:1px solid var(--border);display:flex;gap:1rem;align-items:center">
+    <form method="GET" style="display:flex;gap:.5rem;align-items:center">
+      <input name="sku" value="{{ sku_filter }}" placeholder="Filter by SKU…"
+             style="padding:.4rem .75rem;border:1px solid var(--border);border-radius:4px;width:260px">
+      <button type="submit" class="btn btn-primary btn-sm">Filter</button>
+      {% if sku_filter %}
+      <a href="{{ url_for('admin.coag_stability') }}" class="btn btn-ghost btn-sm">Clear</a>
+      {% endif %}
+    </form>
+    <span style="color:var(--muted);font-size:.85rem">{{ items|length }} rows</span>
+  </div>
+
+  <div style="overflow-x:auto">
+    <table class="admin-table" style="font-size:.82rem">
+      <thead>
+        <tr>
+          <th>SKU</th>
+          <th style="text-align:right">G1 (h)</th>
+          <th style="text-align:right">G2 (h)</th>
+          <th style="text-align:right">G3 (h)</th>
+          <th style="text-align:right">G4 (h)</th>
+          <th style="text-align:right">G5 (h)</th>
+          <th style="text-align:right">Refrig (h)</th>
+          <th style="text-align:right">Frozen (h)</th>
+          <th>Routine</th>
+          <th>Batch</th>
+          <th style="text-align:right">Vials/Batch</th>
+          <th style="text-align:right">Batches/Yr</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for item in items %}
+        <tr>
+          <td style="font-family:monospace;font-size:.8rem;color:var(--blue)">{{ item.sku }}</td>
+          <td style="text-align:right;font-family:monospace">{{ item.onboard_hrs_g1 or '—' }}</td>
+          <td style="text-align:right;font-family:monospace">{{ item.onboard_hrs_g2 or '—' }}</td>
+          <td style="text-align:right;font-family:monospace">{{ item.onboard_hrs_g3 or '—' }}</td>
+          <td style="text-align:right;font-family:monospace">{{ item.onboard_hrs_g4 or '—' }}</td>
+          <td style="text-align:right;font-family:monospace">{{ item.onboard_hrs_g5 or '—' }}</td>
+          <td style="text-align:right;font-family:monospace;color:var(--blue)">{{ item.refrigerated_hrs or '—' }}</td>
+          <td style="text-align:right;font-family:monospace">{{ item.frozen_hrs or '—' }}</td>
+          <td style="font-size:.78rem">{{ item.routine_storage or '—' }}</td>
+          <td style="font-size:.78rem">{{ item.batch_storage or '—' }}</td>
+          <td style="text-align:right;font-family:monospace">{{ item.vials_per_batch or '—' }}</td>
+          <td style="text-align:right;font-family:monospace">{{ item.default_batches_yr or '—' }}</td>
+          <td>
+            <form method="POST" action="{{ url_for('admin.delete_coag_stability', id=item.id) }}" style="display:inline" onsubmit="return confirm('Delete ' + item.sku + '?');">
+              <button type="submit" class="btn btn-sm btn-outline" style="color:var(--red,#c00);border-color:var(--red,#c00)">Delete</button>
+            </form>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<div style="color:var(--muted);font-size:.8rem;margin-top:.5rem">
+  <strong>Groups:</strong> G1=CN-6000/6500/3000/3500/CS-5100 · G2=CS-2500/2400 · G3=CS-1600 · G4=CA-600/CA-660<br>
+  <strong>Storage mode</strong> is selected at runtime: hours/day &lt; 12 → Refrigerated stability; ≥ 12 → On-Board (group-specific).<br>
+  Stability minimum formula: <code>ceil(8760 / (stability_hrs × vials_per_kit))</code>
+</div>
+{% endblock %}

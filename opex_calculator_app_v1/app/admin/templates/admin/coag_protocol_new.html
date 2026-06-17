@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+{% block title %}New Coag Protocol — Admin{% endblock %}
+{% block content %}
+<div class="container">
+  <div class="page-header flex justify-between items-center">
+    <h1>New Coag Protocol</h1>
+    <a href="{{ url_for('admin.coag_protocols') }}" class="btn btn-ghost btn-sm">← Back</a>
+  </div>
+  <div class="card">
+    <div class="card-body">
+    <form method="POST">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;max-width:680px">
+        <div>
+          <label class="form-label">Assay Name <span style="color:red">*</span></label>
+          <input name="assay_name" list="assay-list" class="form-control" required>
+          <datalist id="assay-list">{% for n in assay_names %}<option value="{{ n }}">{% endfor %}</datalist>
+        </div>
+        <div>
+          <label class="form-label">Protocol Name</label>
+          <input name="protocol_name" type="text" class="form-control" placeholder="APTT FSL SAI_B4219-1">
+        </div>
+        <div>
+          <label class="form-label">R1 SKU</label>
+          <input name="r1_sku" type="text" class="form-control" placeholder="SAI_B4219-1">
+        </div>
+        <div>
+          <label class="form-label">R1 Tests/Kit</label>
+          <input name="r1_tests_per_kit" type="number" step="any" class="form-control">
+        </div>
+        <div>
+          <label class="form-label">R1 Vials/Kit</label>
+          <input name="r1_vials_per_kit" type="number" step="any" class="form-control">
+        </div>
+        <div>
+          <label class="form-label">Bundle Mat # <small class="text-muted">(output override)</small></label>
+          <input name="bundle_mat_number" type="text" class="form-control" placeholder="10873832">
+        </div>
+        <div>
+          <label class="form-label">Cal SKU</label>
+          <input name="cal_sku" type="text" class="form-control" placeholder="SAI_ORKL17">
+        </div>
+        <div>
+          <label class="form-label">Cal Vials/Run</label>
+          <input name="cal_vials_per_run" type="number" step="any" class="form-control">
+        </div>
+        <div>
+          <label class="form-label">Cal Vials/Kit</label>
+          <input name="cal_vials_per_kit" type="number" step="any" class="form-control">
+        </div>
+        <div>
+          <label class="form-label">Default Cal Runs/Yr</label>
+          <input name="default_cal_runs_yr" type="number" step="any" class="form-control">
+        </div>
+        <div>
+          <label class="form-label">N QC Levels</label>
+          <input name="n_qc_levels" type="number" class="form-control" value="1">
+        </div>
+        <div style="padding-top:1.5rem">
+          <label style="display:flex;align-items:center;gap:.5rem;cursor:pointer">
+            <input type="checkbox" name="is_default" value="1"> Is Default Protocol
+          </label>
+        </div>
+      </div>
+      <div style="margin-top:1.25rem;display:flex;gap:.75rem">
+        <button type="submit" class="btn btn-primary">Add</button>
+        <a href="{{ url_for('admin.coag_protocols') }}" class="btn btn-ghost">Cancel</a>
+      </div>
+    </form>
+    </div>
+  </div>
+</div>
+{% endblock %}

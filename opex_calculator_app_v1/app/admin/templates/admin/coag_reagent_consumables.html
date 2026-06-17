@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+{% block title %}Reagent Consumables — Admin{% endblock %}
+{% block content %}
+<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1.5rem">
+  <h1>Coag Reagent Consumables</h1>
+  <div style="display:flex;gap:.5rem">
+    <a href="{{ url_for('admin.add_coag_reagent_consumable') }}" class="btn btn-primary btn-sm">+ Add New</a>
+    <a href="{{ url_for('admin.dashboard') }}" class="btn btn-ghost btn-sm">← Dashboard</a>
+  </div>
+</div>
+
+<div class="card mb-3">
+  <div style="padding:1rem;border-bottom:1px solid var(--border);display:flex;gap:.75rem;align-items:center;flex-wrap:wrap">
+    <form method="GET" style="display:flex;gap:.5rem;align-items:center;flex-wrap:wrap">
+      <select name="analyser" style="padding:.4rem .75rem;border:1px solid var(--border);border-radius:4px">
+        <option value="">All analysers</option>
+        {% for a in analysers %}
+        <option value="{{ a }}" {% if a==analyser_filter %}selected{% endif %}>{{ a }}</option>
+        {% endfor %}
+      </select>
+      <input name="assay" value="{{ assay_filter }}" placeholder="Filter protocol…"
+             style="padding:.4rem .75rem;border:1px solid var(--border);border-radius:4px;width:220px">
+      <button type="submit" class="btn btn-primary btn-sm">Filter</button>
+      {% if analyser_filter or assay_filter %}
+      <a href="{{ url_for('admin.coag_reagent_consumables') }}" class="btn btn-ghost btn-sm">Clear</a>
+      {% endif %}
+    </form>
+    <span style="color:var(--muted);font-size:.85rem">{{ items|length }} rows</span>
+  </div>
+
+  <div style="overflow-x:auto">
+    <table class="admin-table" style="font-size:.82rem">
+      <thead>
+        <tr>
+          <th>Protocol Name</th>
+          <th>Analyser</th>
+          <th style="text-align:center">Cons#</th>
+          <th>SKU</th>
+          <th style="text-align:right">µL / Test</th>
+          <th style="text-align:right">mL / Pack</th>
+          <th style="text-align:right">Base Rinse µL/yr</th>
+          <th style="text-align:right">Startup µL/assay/yr</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for item in items %}
+        <tr>
+          <td style="font-size:.78rem">{{ item.protocol_name }}</td>
+          <td style="font-family:monospace;font-size:.8rem;font-weight:600">{{ item.analyser_code }}</td>
+          <td style="text-align:center;color:var(--muted)">{{ item.consumable_no }}</td>
+          <td style="font-family:monospace;font-size:.8rem;color:var(--blue)">{{ item.sku }}</td>
+          <td style="text-align:right;font-family:monospace;
+              {% if item.vol_per_test_ul and item.vol_per_test_ul > 0 %}font-weight:600;color:var(--blue){% endif %}">
+            {{ item.vol_per_test_ul or '0' }}
+          </td>
+          <td style="text-align:right;font-family:monospace">{{ item.vol_per_pack_ml or '—' }}</td>
+          <td style="text-align:right;font-family:monospace;color:var(--muted)">{{ item.annual_base_rinse_ul | int if item.annual_base_rinse_ul else '—' }}</td>
+          <td style="text-align:right;font-family:monospace;color:var(--muted)">{{ item.startup_ul_per_assay_yr | int if item.startup_ul_per_assay_yr else '—' }}</td>
+          <td><a href="{{ url_for('admin.coag_reagent_consumable_edit', id=item.id) }}"
+                 style="font-size:.8rem;color:var(--blue)">Edit</a>&nbsp;<form method="POST" action="{{ url_for('admin.delete_coag_reagent_consumable', id=item.id) }}" style="display:inline" onsubmit="return confirm('Delete this consumable row?');"><button type="submit" class="btn btn-sm btn-outline" style="font-size:.75rem;color:var(--red,#c00);border-color:var(--red,#c00)">Delete</button></form></td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+<div style="color:var(--muted);font-size:.8rem">
+  Source: Test Protocols (Coag) cols HG–IW. Per-analyser reagent consumable SKU and volume (µL per test run).
+  <strong>µL / Test &gt; 0</strong> = proportional demand per test. <strong>0</strong> = base weekly instrument clean only.
+  CA-660 resolves to CA-600.
+</div>
+{% endblock %}

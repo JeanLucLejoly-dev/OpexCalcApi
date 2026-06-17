@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block title %}Coag Products — Admin{% endblock %}
+{% block content %}
+<div class="container">
+  <div class="admin-header">
+    <h2>Coag Accessory Products</h2>
+  </div>
+
+  <p style="color:#666;font-size:.9rem;margin-bottom:1rem">
+    SKUs and material numbers for all accessory products — controls, calibrators,
+    cleaning solutions, cuvettes, and Apixaban extras.
+    Accessory and consumable products used by the Hemostasis Calculator.
+    The <strong>role</strong> is the engine lookup key and cannot be changed here.
+    Edit SKU or material number if a product is superseded by a new catalogue number.
+  </p>
+
+  <table class="admin-table">
+    <thead>
+      <tr>
+        <th>Role (engine key)</th>
+        <th>SAI SKU</th>
+        <th>Material #</th>
+        <th>Product Name</th>
+        <th style="text-align:right">Source Row</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for item in items %}
+      <tr>
+        <td style="font-family:monospace;font-size:.8rem;color:var(--blue)">{{ item.role }}</td>
+        <td style="font-family:monospace;font-size:.85rem">{{ item.sku }}</td>
+        <td style="font-family:monospace;font-size:.85rem;color:#666">{{ item.mat_number or '—' }}</td>
+        <td style="font-weight:500">{{ item.product_name }}</td>
+        <td style="text-align:right;color:#999;font-size:.8rem">{{ item.source_row }}</td>
+        <td class="actions">
+          <a href="{{ url_for('admin.edit_coag_product', id=item.id) }}" class="btn btn-sm btn-outline">Edit</a>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  <p style="color:#666;margin-top:.5rem">{{ items|length }} products.
+  <span style="font-size:.8rem">Note: rows without a SAI_ prefix are stored as MAT_&lt;mat_number&gt;.</span></p>
+</div>
+{% endblock %}

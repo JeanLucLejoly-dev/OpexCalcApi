@@ -1,0 +1,192 @@
+================================================================================
+PATCH INSTRUCTIONS — apply these surgical edits to existing files
+================================================================================
+
+The new files (app/sf/*.py, app/templates/_sf_*.html) drop in cleanly. The
+existing files need small additions to wire everything together. Each section
+below is a complete replacement-block or insertion you can paste verbatim.
+
+================================================================================
+1. requirements.txt  — APPEND
+================================================================================
+
+simple-salesforce>=1.12.5
+python-dotenv>=1.0.0
+
+
+================================================================================
+2. app/calculator/routes.py  — TWO EDITS
+================================================================================
+
+EDIT A — In the `coag_full_form()` function, find this line (near line 174):
+
+    return render_template('calculator/coag_general_form.html',
+                           analysers=analysers,
+                           initial_assays=initial_assays,
+                           assay_availability_json=json.dumps(avail))
+
+REPLACE WITH (just adds sf_calculator_type kwarg):
+
+    return render_template('calculator/coag_general_form.html',
+                           analysers=analysers,
+                           initial_assays=initial_assays,
+                           assay_availability_json=json.dumps(avail),
+                           sf_calculator_type='hemo')
+
+
+EDIT B — In `coag_full_calculate()`, find the first line of the function:
+
+    def coag_full_calculate():
+        import json
+        from app.models import CoagProtocol, CoagAssayAvailability
+
+REPLACE WITH (also pulls sf_session_id off the form):
+
+    def coag_full_calculate():
+        import json
+        from app.models import CoagProtocol, CoagAssayAvailability
+
+        # SF integration: optional session id, threads through to the
+        # results page so the writeback panel knows which session to use.
+        sf_session_id = None
+        try:
+            v = (request.form.get('sf_session_id') or '').strip()
+            sf_session_id = int(v) if v else None
+        except ValueError:
+            sf_session_id = None
+
+
+EDIT C — At the very end of `coag_full_calculate()`, find the final return:
+
+    return render_template('calculator/coag_general_results.html',
+                           inputs=inputs,
+                           assay_summary=assay_summary,
+                           coag_results=coag_results,
+                           reagent_size=reagent_size,
+                           notes=coag_results.calculation_notes,
+                           coag_xl_vals=coag_xl_vals,
+                           coag_xl_available=_xlsm_on,
+                           flask_time_ms=round(_t_flask * 1000),
+                           coag_xl_time_s=coag_xl_time_s)
+
+REPLACE WITH (adds two new kwargs for the writeback panel):
+
+    # Build the writeback payload: { mat_number: packs }
+    sf_writeback_data = {}
+    if sf_session_id and coag_results and coag_results.line_items:
+        for item in coag_results.line_items:
+            mat = (item.mat_number or '').strip()
+            if mat and item.packs > 0:
+                sf_writeback_data[mat] = item.packs
+
+    return render_template('calculator/coag_general_results.html',
+                           inputs=inputs,
+                           assay_summary=assay_summary,
+                           coag_results=coag_results,
+                           reagent_size=reagent_size,
+                           notes=coag_results.calculation_notes,
+                           coag_xl_vals=coag_xl_vals,
+                           coag_xl_available=_xlsm_on,
+                           flask_time_ms=round(_t_flask * 1000),
+                           coag_xl_time_s=coag_xl_time_s,
+                           sf_session_id=sf_session_id,
+                           sf_writeback_data=sf_writeback_data)
+
+
+EDIT D — In the `index()` and `calculate()` routes (the XN form), the
+mirror edit is optional. The XN auto-fill is stubbed for now, but the
+panel will still work for visual confirmation that auth succeeds. To
+include the panel in the XN form, in `index()` change:
+
+    return render_template('calculator/index.html', instruments=instruments)
+
+To:
+
+    return render_template('calculator/index.html',
+                           instruments=instruments,
+                           sf_calculator_type='xn')
+
+
+================================================================================
+3. app/calculator/templates/calculator/coag_general_form.html  — ONE INSERTION
+================================================================================
+
+Find the form opening tag (around line 11):
+
+    <form method="POST" action="/coag/full/calculate" id="coag-full-form">
+
+INSERT IMMEDIATELY AFTER THAT LINE:
+
+        {% include "_sf_panel.html" %}
+
+
+================================================================================
+4. app/calculator/templates/calculator/coag_general_results.html  — ONE INSERTION
+================================================================================
+
+Find the page-header div (around line 6):
+
+    <div class="page-header flex justify-between items-center">
+
+INSERT BEFORE THAT LINE (so the writeback panel renders at the very top):
+
+    {% include "_sf_writeback_panel.html" %}
+
+
+================================================================================
+5. app/calculator/templates/calculator/index.html  — ONE INSERTION (optional)
+================================================================================
+
+Find the form opening tag:
+
+    <form method="POST" action="{{ url_for('calculator.calculate') }}" id="calc-form">
+
+INSERT IMMEDIATELY AFTER THAT LINE:
+
+        {% include "_sf_panel.html" %}
+
+
+================================================================================
+6. app/models.py  — APPEND
+================================================================================
+
+Append the contents of models_append.py to the bottom of app/models.py.
+The three new classes (SfSession, SfSessionLine, SfSessionArtifact) will
+auto-create their tables on next app startup via db.create_all().
+
+
+================================================================================
+SETUP CHECKLIST
+================================================================================
+
+1. Install new dependencies:
+       pip install -r requirements.txt
+
+2. Verify .env exists at project root with:
+       SF_USERNAME, SF_PASSWORD, SF_SECURITY_TOKEN, SF_DOMAIN
+
+3. Start the app — db.create_all() creates the three new tables on first run.
+
+4. Test:
+       Open http://localhost:5000/coag/full
+       Enter Q-00057915 in the panel, click GetData.
+       Confirm form fields auto-fill, click Calculate.
+       Click "Write to Salesforce" on the results page.
+       Verify by re-running:
+           python sf_test.py load a38TP000008rCuTYAU
+
+
+================================================================================
+WHAT EACH FILE DOES
+================================================================================
+
+app/sf/client.py            — Salesforce auth (.env-driven)
+app/sf/loader.py            — Q-number resolve + load with Saved/Finalized fallback
+app/sf/writeback.py         — calc results -> SF Quantity__c updates + audit
+app/sf/field_mapping.py     — SF data -> calculator form inputs
+app/sf/routes.py            — Flask endpoints: /sf/get-data, /sf/writeback, /sf/revert
+
+app/templates/_sf_panel.html           — top-of-form GetData panel (Jinja partial)
+app/templates/_sf_writeback_panel.html — top-of-results writeback panel (Jinja partial)
+
+app/models.py SfSession, SfSessionLine, SfSessionArtifact — persistence layer

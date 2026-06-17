@@ -1,0 +1,65 @@
+{% extends 'base.html' %}
+{% block title %}Instrument Packs — {{ selected_family }}{% endblock %}
+{% block content %}
+<div class="admin-header">
+  <h2>Instrument Packs</h2>
+  <a href="{{ url_for('admin.add_instrument_pack') }}" class="btn btn-primary">+ Add Pack</a>
+</div>
+
+<div class="filter-bar" style="margin-bottom:1rem;">
+  <strong>Family:</strong>
+  {% for f in families %}
+    <a href="{{ url_for('admin.instrument_packs', family=f) }}"
+       class="btn btn-sm {% if f == selected_family %}btn-primary{% else %}btn-outline{% endif %}"
+       style="margin-right:4px;">{{ f }}</a>
+  {% endfor %}
+</div>
+
+<p style="color:#666;font-size:.9rem;">
+  One row per pack-size variant. Multiple rows with the same product name but different volumes are valid.
+  <strong>Primary</strong> = this variant is used in default calculations.
+  Reagent names here must match reagent names in the Consumption Rates table.
+</p>
+
+{% if items %}
+<table class="admin-table">
+  <thead>
+    <tr>
+      <th>Product Name</th>
+      <th style="text-align:right">Pack Vol (mL)</th>
+      <th style="text-align:right">Utilization</th>
+      <th style="text-align:right">Usable (mL)</th>
+      <th style="text-align:right">Min/Yr</th>
+      <th>Type</th>
+      <th>Primary</th>
+      <th>Actions</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for item in items %}
+    <tr {% if item.is_primary %}style="font-weight:600"{% endif %}>
+      <td>{{ item.product_name }}</td>
+      <td style="text-align:right;font-family:monospace">{{ item.pack_volume_ml or '—' }}</td>
+      <td style="text-align:right;font-family:monospace">
+        {% if item.utilization_pct %}{{ "%.0f%%"|format(item.utilization_pct*100) }}{% else %}—{% endif %}
+      </td>
+      <td style="text-align:right;font-family:monospace">{{ item.usable_volume_ml or '—' }}</td>
+      <td style="text-align:right">{{ item.min_qty_per_year or 0 }}</td>
+      <td style="color:#666;font-size:.85rem">{{ item.reagent_type or '' }}</td>
+      <td style="text-align:center">{% if item.is_primary %}✓{% endif %}</td>
+      <td class="actions">
+        <a href="{{ url_for('admin.edit_instrument_pack', id=item.id) }}" class="btn btn-sm btn-outline">Edit</a>
+        <form method="POST" action="{{ url_for('admin.delete_instrument_pack', id=item.id) }}"
+              onsubmit="return confirm('Delete this pack?');" style="display:inline">
+          <button type="submit" class="btn btn-sm btn-danger">Del</button>
+        </form>
+      </td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+<p style="color:#666;margin-top:.5rem;">{{ items|length }} packs for family <strong>{{ selected_family }}</strong>.</p>
+{% else %}
+<p>No packs found for <strong>{{ selected_family }}</strong>. <a href="{{ url_for('admin.add_instrument_pack') }}">Add one</a> or re-run <code>seed.py</code>.</p>
+{% endif %}
+{% endblock %}

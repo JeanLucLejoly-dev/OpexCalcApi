@@ -1,0 +1,66 @@
+{% extends 'base.html' %}
+{% block title %}System Configs — {{ selected_family }}{% endblock %}
+{% block content %}
+<div class="admin-header">
+  <h2>System Configurations</h2>
+  <a href="{{ url_for('admin.add_system_config') }}" class="btn btn-primary">+ Add Model</a>
+</div>
+
+<div class="filter-bar" style="margin-bottom:1rem;">
+  <strong>Family:</strong>
+  {% for f in families %}
+    <a href="{{ url_for('admin.system_configs', family=f) }}"
+       class="btn btn-sm {% if f == selected_family %}btn-primary{% else %}btn-outline{% endif %}"
+       style="margin-right:4px;">{{ f }}</a>
+  {% endfor %}
+</div>
+
+<p style="color:#666;font-size:.9rem;">
+  Each row maps a Sysmex system model code to its component counts.
+  <strong>Total analyzers</strong> (XN-10 + XN-20) scales startup, shutdown, and QC consumption.
+  <strong># SP</strong> scales SP-50/SP-10 reagent consumption.
+  Select a model code in the calculator form to apply these counts automatically.
+</p>
+
+{% if items %}
+<table class="admin-table">
+  <thead>
+    <tr>
+      <th>Model Code</th>
+      <th style="text-align:right">XN-10</th>
+      <th style="text-align:right">XN-20</th>
+      <th style="text-align:right">Total</th>
+      <th style="text-align:right"># SP</th>
+      <th style="text-align:right">QC/yr (3)</th>
+      <th style="text-align:right">QC/yr (6)</th>
+      <th style="text-align:right">QC/yr (9)</th>
+      <th>Actions</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for item in items %}
+    <tr>
+      <td style="font-family:monospace;font-size:.9rem">{{ item.model_code }}</td>
+      <td style="text-align:right">{{ item.xn10_modules }}</td>
+      <td style="text-align:right">{{ item.xn20_count }}</td>
+      <td style="text-align:right;font-weight:600">{{ item.total_analyzers }}</td>
+      <td style="text-align:right">{{ item.sp_count }}</td>
+      <td style="text-align:right;color:#666">{{ item.qc_sets_3 }}</td>
+      <td style="text-align:right;color:#666">{{ item.qc_sets_6 }}</td>
+      <td style="text-align:right;color:#666">{{ item.qc_sets_9 }}</td>
+      <td class="actions">
+        <a href="{{ url_for('admin.edit_system_config', id=item.id) }}" class="btn btn-sm btn-outline">Edit</a>
+        <form method="POST" action="{{ url_for('admin.delete_system_config', id=item.id) }}"
+              onsubmit="return confirm('Delete {{ item.model_code }}?');" style="display:inline">
+          <button type="submit" class="btn btn-sm btn-danger">Del</button>
+        </form>
+      </td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+<p style="color:#666;margin-top:.5rem;">{{ items|length }} models for family <strong>{{ selected_family }}</strong>.</p>
+{% else %}
+<p>No system configs found. <a href="{{ url_for('admin.add_system_config') }}">Add one</a> or re-run <code>seed.py</code>.</p>
+{% endif %}
+{% endblock %}

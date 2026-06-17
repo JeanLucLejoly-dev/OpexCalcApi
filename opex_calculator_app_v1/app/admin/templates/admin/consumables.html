@@ -1,0 +1,99 @@
+{% extends "base.html" %}
+{% block title %}Consumables — Admin{% endblock %}
+{% block content %}
+<div class="container">
+  <div class="admin-header flex justify-between items-center">
+    <h2>Consumables</h2>
+    <a href="{{ url_for('admin.add_consumable', category=category) }}" class="btn btn-primary btn-sm">+ Add New</a>
+  </div>
+
+  {# ── Category tabs ── #}
+  <div style="display:flex;gap:.5rem;margin-bottom:1rem">
+    <a href="{{ url_for('admin.consumables', category='hematology') }}"
+       class="btn btn-sm {% if category=='hematology' %}btn-primary{% else %}btn-outline{% endif %}">
+      🔬 Hematology
+    </a>
+    <a href="{{ url_for('admin.consumables', category='coagulation') }}"
+       class="btn btn-sm {% if category=='coagulation' %}btn-primary{% else %}btn-outline{% endif %}">
+      🩸 Coagulation
+    </a>
+  </div>
+
+  {# ── Filters ── #}
+  <div style="display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:1rem;align-items:center">
+    <strong>Family:</strong>
+    <a href="{{ url_for('admin.consumables', category=category) }}"
+       class="btn btn-sm {% if not selected_family %}btn-primary{% else %}btn-outline{% endif %}">All</a>
+    {% for f in families %}
+    <a href="{{ url_for('admin.consumables', category=category, family=f) }}"
+       class="btn btn-sm {% if f==selected_family %}btn-primary{% else %}btn-outline{% endif %}">{{ f }}</a>
+    {% endfor %}
+
+    <span style="margin-left:1rem"><strong>Type:</strong></span>
+    <a href="{{ url_for('admin.consumables', category=category, family=selected_family) }}"
+       class="btn btn-sm {% if not selected_ctype %}btn-primary{% else %}btn-outline{% endif %}">All</a>
+    {% for t in ctypes %}
+    <a href="{{ url_for('admin.consumables', category=category, family=selected_family, ctype=t) }}"
+       class="btn btn-sm {% if t==selected_ctype %}btn-primary{% else %}btn-outline{% endif %}">{{ t }}</a>
+    {% endfor %}
+  </div>
+
+  <div style="overflow-x:auto">
+    <table class="admin-table">
+      <thead>
+        <tr>
+          <th>Family</th>
+          <th>Product Name</th>
+          <th>SKU</th>
+          <th>Mat #</th>
+          <th>Type</th>
+          {% if category == 'hematology' %}
+          <th style="text-align:right">Pack Vol (mL)</th>
+          <th style="text-align:right">Util %</th>
+          <th style="text-align:right">Usable (mL)</th>
+          <th style="text-align:right">Min/Yr</th>
+          {% else %}
+          <th>Assay Key</th>
+          <th>Role</th>
+          <th style="text-align:right">Tests/Kit</th>
+          {% endif %}
+          <th style="text-align:center">Primary</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for item in items %}
+        <tr {% if item.is_primary %}style="font-weight:500"{% endif %}>
+          <td style="font-family:monospace;font-size:.8rem">{{ item.instrument_family }}</td>
+          <td>{{ item.product_name }}</td>
+          <td style="font-family:monospace;font-size:.8rem;color:var(--blue)">{{ item.sku or '—' }}</td>
+          <td style="font-family:monospace;font-size:.8rem;color:var(--muted)">{{ item.mat_number or '—' }}</td>
+          <td><span style="font-size:.75rem;padding:2px 6px;background:var(--light);border-radius:4px">{{ item.consumable_type }}</span></td>
+          {% if category == 'hematology' %}
+          <td style="text-align:right;font-family:monospace">{{ "{:,.0f}".format(item.pack_volume_ml) if item.pack_volume_ml else '—' }}</td>
+          <td style="text-align:right;font-family:monospace">{{ "{:.0f}%".format(item.utilization_pct*100) if item.utilization_pct else '—' }}</td>
+          <td style="text-align:right;font-family:monospace">{{ "{:,.0f}".format(item.usable_volume_ml) if item.usable_volume_ml else '—' }}</td>
+          <td style="text-align:right;font-family:monospace">{{ item.min_qty_per_year if item.min_qty_per_year is not none else '—' }}</td>
+          {% else %}
+          <td style="font-family:monospace;font-size:.8rem;color:var(--blue)">{{ item.assay_key or '—' }}</td>
+          <td style="font-family:monospace;font-size:.8rem;color:#888">{{ item.role or '—' }}</td>
+          <td style="text-align:right;font-family:monospace;font-weight:{% if item.tests_per_kit %}600{% else %}400{% endif %}">{{ item.tests_per_kit or '—' }}</td>
+          {% endif %}
+          <td style="text-align:center">{% if item.is_primary %}✓{% endif %}</td>
+          <td class="actions" style="white-space:nowrap">
+            <a href="{{ url_for('admin.edit_consumable', id=item.id) }}" class="btn btn-sm btn-outline">Edit</a>
+            <form method="POST" action="{{ url_for('admin.delete_consumable', id=item.id) }}"
+                  style="display:inline"
+                  onsubmit="return confirm('Delete {{ item.product_name }}?');">
+              <button type="submit" class="btn btn-sm btn-outline"
+                      style="color:var(--red,#c00);border-color:var(--red,#c00)">Delete</button>
+            </form>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  <p style="color:#666;margin-top:.5rem">{{ items|length }} rows.</p>
+</div>
+{% endblock %}
